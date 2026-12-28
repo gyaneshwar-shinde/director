@@ -51,3 +51,9 @@ FREESOUND_API_KEY=
 ## Requirements
 
 macOS on Apple Silicon (as tested), Homebrew `ffmpeg-full`, Node 18+, Python 3.11+ with the packages in `.venv`. The render engine is Remotion, which is free for individuals and for companies of up to 3 people and needs a company licence beyond that.
+
+## Licence
+
+DIRECTOR's own code and documentation are released under the [MIT licence](LICENSE).
+
+That licence does not cover third-party material: Remotion (its own licence, see Requirements), the other dependencies, and the NASA footage in the example video (public domain; NASA does not endorse this project).

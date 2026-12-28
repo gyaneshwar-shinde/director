@@ -1,0 +1,34 @@
+{
+ "meta": {"title": "Engine self-test", "platform": "youtube"},
+ "theme": {"fontHeading": "Poppins", "accent": "#5CC8FF"},
+ "framing": {"mode": "fill"},
+ "captions": {"enabled": false},
+ "aroll": [
+  {"id": "e1", "in": 0.6, "out": 4.6},
+  {"id": "e2", "in": 6.4, "out": 10.4, "transition": {"type": "whip", "dur": 0.3}},
+  {"id": "e3", "in": 12.2, "out": 16.2, "speed": 1.25, "transition": {"type": "zoom", "dur": 0.3}},
+  {"id": "e4", "in": 16.4, "out": 19.6, "transition": {"type": "glitch", "dur": 0.3}},
+  {"id": "g", "gap": 20}
+ ],
+ "layers": [
+  {"id": "title", "type": "Title", "at": 0.3, "dur": 2.5, "props": {"kicker": "Self-test", "text": "Horizontal 16:9 title", "highlight": ["16:9"]}},
+  {"id": "src", "type": "SourceTag", "at": 0.3, "dur": 3, "props": {"text": "Synthetic test pattern"}},
+  {"id": "pb", "type": "ProgressBar", "at": 0, "until": "end", "props": {}},
+  {"id": "img", "type": "Image", "at": 4.6, "dur": 2.2, "props": {"src": "assets/test_image.jpg", "frame": "right-half", "credit": "test"}, "covers": false},
+  {"id": "call", "type": "Callout", "at": 5.0, "dur": 2.0, "props": {"text": "Timecode", "target": {"x": 0.12, "y": 0.1}, "label": {"x": 0.3, "y": 0.3}}},
+  {"id": "lb", "type": "Letterbox", "at": 8.2, "dur": 2.5, "props": {"ratio": 2.39}},
+  {"id": "leak", "type": "LightLeak", "at": 8.0, "dur": 1.0, "props": {}},
+  {"id": "kin", "type": "KineticText", "at": 11.5, "dur": 2.5, "props": {"lines": ["BIG", "KINETIC TYPE"], "highlight": ["kinetic"]}},
+  {"id": "map", "type": "Map", "at": 14.4, "dur": 3, "props": {"style": "globe", "focus": {"lon": 78, "lat": 22, "scale": 2.2}, "from": {"lon": -80, "lat": 28, "scale": 1}, "highlight": ["India"], "pins": [{"lon": 77.2, "lat": 28.6, "label": "Delhi"}], "arcs": [{"from": [-80.6, 28.5], "to": [77.2, 28.6]}], "title": "Globe map"}, "covers": true},
+  {"id": "bar", "type": "BarChart", "at": 17.4, "dur": 2.5, "props": {"title": "Bar chart", "data": [{"label": "A", "value": 12}, {"label": "B", "value": 30, "highlight": true}, {"label": "C", "value": 21}], "unit": "%", "source": "test data"}},
+  {"id": "line", "type": "LineChart", "at": 19.9, "dur": 2.5, "props": {"title": "Line chart", "series": [{"name": "x", "points": [[2019, 3], [2020, 5], [2021, 4], [2022, 9], [2023, 14]]}], "annotate": [{"x": 2022, "label": "jump"}], "area": true, "source": "test data"}},
+  {"id": "tl", "type": "Timeline", "at": 22.4, "dur": 2.5, "props": {"title": "Timeline", "events": [{"date": "1961", "label": "First human in space"}, {"date": "1969", "label": "Moon landing"}, {"date": "1981", "label": "First Shuttle flight"}], "interval": 0.5}},
+  {"id": "cmp", "type": "Comparison", "at": 24.9, "dur": 2.2, "props": {"title": "Comparison", "left": {"title": "Before", "value": "40%"}, "right": {"title": "After", "value": "72%"}}},
+  {"id": "dia", "type": "Diagram", "at": 27.1, "dur": 2.4, "props": {"title": "Diagram", "nodes": [{"id": "a", "label": "Input", "x": 0.15, "y": 0.5}, {"id": "b", "label": "Process", "x": 0.5, "y": 0.5, "highlight": true}, {"id": "c", "label": "Output", "x": 0.85, "y": 0.5}], "edges": [{"from": "a", "to": "b"}, {"from": "b", "to": "c", "label": "result"}], "interval": 0.4}},
+  {"id": "quo", "type": "Quote", "at": 29.5, "dur": 2.0, "props": {"text": "A test quotation for layout only.", "author": "Test Author"}},
+  {"id": "list", "type": "List", "at": 31.5, "dur": 1.6, "props": {"title": "List", "items": ["First point", "Second point", "Third point"], "numbered": true, "interval": 0.3}},
+  {"id": "cta", "type": "CTA", "at": 33.1, "until": "end", "props": {"text": "Follow for more", "handle": "@handle"}},
+  {"id": "stars", "type": "Particles", "at": 14.4, "until": "end", "track": -5, "props": {"count": 60}}
+ ],
+ "audio": {"music": [], "sfx": []}
+}

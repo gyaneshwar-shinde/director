@@ -1,0 +1,53 @@
+# DIRECTOR
+
+An autonomous video production studio for Claude: raw talking-head footage in, a researched, captioned, sound-designed, QA-checked video out.
+
+- **The skill** (what Claude follows): [skill/SKILL.md](skill/SKILL.md) and [skill/references/](skill/references/)
+- **What actually works**, with evidence: [docs/CAPABILITIES.md](docs/CAPABILITIES.md)
+- **How it is built**: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
+- **What comes next**: [docs/ROADMAP.md](docs/ROADMAP.md)
+- **A finished example**: [examples/crippen/](examples/crippen/)
+
+## Install
+
+Written from the build on one Mac; not yet re-run on a clean machine.
+
+```bash
+git clone https://github.com/gyaneshwar-shinde/director.git && cd director
+brew install ffmpeg-full
+uv venv --python 3.13 .venv && uv pip install --python .venv/bin/python -r requirements.txt
+(cd engine && npm install)
+ln -s "$PWD/skill" ~/.claude/skills/director     # makes /director available in Claude Code
+bin/director doctor
+```
+
+The speech model (about 1.6 GB) and a headless browser for rendering download on first use.
+
+## Use
+
+In Claude Code, give it footage and a brief:
+
+> /director make a 45 second reel from ~/Movies/talk.mp4, here is a reference: <link>
+
+By hand:
+
+```bash
+bin/director doctor
+bin/director init myvideo --footage ~/Movies/talk.mp4 --platform reels --duration 45
+bin/director understand myvideo          # then write projects/myvideo/plan/storyboard.json
+bin/director render myvideo --draft
+bin/director qa myvideo
+bin/director render myvideo && bin/director qa myvideo && bin/director cover myvideo && bin/director export myvideo
+```
+
+Optional free API keys for better stock footage and sound effects go in `.env` at this folder's root:
+
+```
+PEXELS_API_KEY=
+PIXABAY_API_KEY=
+FREESOUND_API_KEY=
+```
+
+## Requirements
+
+macOS on Apple Silicon (as tested), Homebrew `ffmpeg-full`, Node 18+, Python 3.11+ with the packages in `.venv`. The render engine is Remotion, which is free for individuals and for companies of up to 3 people and needs a company licence beyond that.

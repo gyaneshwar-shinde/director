@@ -1,0 +1,30 @@
+{
+  "_doc": "Catalogue of built-in motion-graphics components (engine/src/graphics). These are building blocks, not templates: every look is driven by props + plan.theme. Anything not covered here is written per project as custom/<Name>.tsx (default export React.FC, uses useG() from '../lib/ctx'). Common layer keys: id, type, at (anchor), dur | until (anchor), track (z-order; <0 renders BEHIND the a-roll), enter/exit {type: fade|slide-up|slide-down|slide-left|slide-right|scale|zoom|blur|wipe|wipe-up|none, dur}, claims [claim ids backing any fact shown], covers (true if it hides the speaker). pos accepts: full|safe|top|upper|center|lower|bottom|lower-third|top-half|bottom-half or {x,y,w,h} fractions. bg accepts: none|solid|dim|gradient|blur|card|<css colour>.",
+  "components": {
+    "Title": {"covers": false, "props": "text, kicker, sub, mode(rise|slam|type|blur), align, pos, bg, size, highlight[words], rule(bool)", "use": "Hook title, chapter card, section header."},
+    "KineticText": {"covers": false, "props": "text | lines[], mode(slam|rise|type|blur), size, color, highlight[words], pos, bg, stagger(frames), font, weight, stroke{color,width}", "use": "Punctuate a key spoken phrase with big type. Use sparingly: one idea per card."},
+    "LowerThird": {"covers": false, "props": "name, role, align, style(bar|card), pos", "use": "Introduce the speaker or a quoted person."},
+    "Quote": {"covers": true, "props": "text, author, role, pos, bg, size, serif", "use": "Verbatim quotations only (must be a verified claim)."},
+    "List": {"covers": false, "props": "title, items[], numbered, pos, bg, interval(sec), size, card", "use": "Steps, reasons, takeaways revealed as they are spoken."},
+    "SourceTag": {"covers": false, "props": "text, corner(bottom-left|bottom-right|top-left|top-right), prefix", "use": "On-screen citation for any researched fact."},
+    "CTA": {"covers": true, "props": "text, handle, sub, bg, pos", "use": "End card."},
+    "Stat": {"covers": false, "props": "value(number), from, prefix, suffix, decimals, label, sub, source, pos, bg, size, color, countDur, text(override)", "use": "One number that matters. Must cite a verified claim."},
+    "BarChart": {"covers": true, "props": "title, data[{label,value,color?,highlight?}], unit, prefix, decimals, horizontal, max, source, pos, bg(card default)", "use": "Compare a few categories."},
+    "LineChart": {"covers": true, "props": "title, series[{name,color,points[[x,y]]}], unit, prefix, decimals, annotate[{x,label}], yMin, yMax, area, drawDur, source, pos, bg", "use": "Change over time."},
+    "Timeline": {"covers": true, "props": "title, events[{date,label}], interval(sec), source, pos, bg", "use": "Historical sequence."},
+    "Comparison": {"covers": true, "props": "title, left{title,value,sub,color}, right{...}, vs, source, pos, bg", "use": "A vs B."},
+    "Diagram": {"covers": true, "props": "title, nodes[{id,label,x,y,color?,highlight?}] (x,y 0..1), edges[{from,to,label?}], interval(sec), aspect, source, pos, bg", "use": "Process, cause-effect, system explainer."},
+    "Map": {"covers": true, "props": "style(globe|flat|mercator), focus{lon,lat,scale}, from{lon,lat,scale}, highlight[country names|ISO numeric ids], pins[{lon,lat,label,color?}], arcs[{from:[lon,lat],to:[lon,lat],color?}], title, source, detail(110|50), pos, bg, moveDur", "use": "Geography: where something is, routes, regions. Natural Earth data (public domain)."},
+    "Video": {"covers": true, "props": "src, startFrom(sec), playbackRate, frame(full|card|card-low|pip|top-half|bottom-half|left-half|right-half|{x,y,w,h}), fit, focus{x,y}, kenburns{from{scale,x,y},to{...}}|false, grade{}, dim, credit", "use": "B-roll footage. Set covers:false for card/pip/half frames."},
+    "Image": {"covers": true, "props": "src, frame(as Video), fit(cover|contain), focus{x,y}, kenburns{from{scale,x,y},to{...}}|false, grade{}, dim, caption, credit, blurFill", "use": "Photographs, archival stills, documents, generated art."},
+    "Backdrop": {"covers": false, "props": "color | gradient[colours], angle, radial, opacity, blur, pos", "use": "Plate under text; tint; full-colour beat. Put on a negative track to sit behind the speaker."},
+    "Particles": {"covers": false, "props": "count, color, speed, size, direction(up|down|left|right|out), glow, seed, opacity, twinkle", "use": "Atmosphere: dust, stars, data."},
+    "ProgressBar": {"covers": false, "props": "color, height, position(top|bottom)", "use": "Retention device for list / countdown videos."},
+    "Callout": {"covers": false, "props": "text, target{x,y}, label{x,y}, ring, color", "use": "Point at something in frame."},
+    "LightLeak": {"covers": false, "props": "color, color2, intensity, seed", "use": "Organic transition accent / warmth."},
+    "Flash": {"covers": false, "props": "color, intensity", "use": "Beat hit on a cut."},
+    "Letterbox": {"covers": false, "props": "ratio, color", "use": "Cinematic emphasis for a passage."}
+  },
+  "transitions": {"_doc": "Set on an aroll entry as transition:{type,dur}; applies at that entry's start.", "types": ["cut (default, omit)", "flash", "dip", "zoom", "whip", "whip-up", "push", "slide", "fade", "blur", "glitch", "punch"]},
+  "fonts": ["Inter", "Montserrat", "Poppins (Latin + Devanagari)", "Anton", "Bebas Neue", "Playfair Display", "JetBrains Mono", "Noto Sans Devanagari"]
+}

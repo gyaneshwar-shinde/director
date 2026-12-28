@@ -1,0 +1,5 @@
+#!/bin/bash
+# DIRECTOR launcher: runs the CLI inside the project's own Python environment.
+HERE="$(cd "$(dirname "$(readlink -f "$0" 2>/dev/null || echo "$0")")/.." && pwd)"
+export PYTHONPATH="$HERE${PYTHONPATH:+:$PYTHONPATH}"
+exec "$HERE/.venv/bin/python" -m director.cli "$@"

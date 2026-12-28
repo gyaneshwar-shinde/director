@@ -1,0 +1,89 @@
+# Capabilities: what has been tested
+
+Last updated 2026-12-28. Machine: Apple M5, 16 GB RAM, macOS, Node 22, Python 3.13, ffmpeg-full 9.1, Remotion 4.0.551.
+
+Status words mean exactly this:
+
+- **Verified**: run on real input, and the result was measured or looked at.
+- **Ran**: executed without error; the output was not inspected closely enough to vouch for quality.
+- **Untested**: code exists, never exercised.
+- **Not built**: no code.
+
+Nobody has listened to any audio this system produced. Every audio claim below rests on measurement (loudness, stems, re-transcription, sync pattern), not on a human ear.
+
+## End-to-end production
+
+**Verified.** `examples/crippen`: a raw 2 min 23 s NASA interview (1280×720, 59.94 fps, pillarboxed webcam picture) became a 44.8 s 1080×1920 reel with a reordered hook, 7 spine segments, 5 licensed b-roll inserts, a lower third, two count-up stats, a dated title, a custom animated Earth to Moon to Mars diagram, word-highlight captions, a generated music bed, 8 sound effects, a grade, an end card and a cover. Four on-screen facts are backed by verbatim quotes from NASA and Astronomy magazine. Six renders; final QA verdict PASS. Full-resolution render time about 40 s.
+
+Defects found and fixed along the way (by the automated checks, the sync test pattern, or viewing the sheets): wrong b-roll in-point (0.7 s of black), two b-roll clips crossing a shot change, captions hidden under a graphic, cuts landing 40 ms inside words, a 29 ms audio delay from filter latency, an over-enlarged speaker (2.7x), a broken cover frame.
+
+## By capability
+
+| area | status | evidence / limits |
+|------|--------|-------------------|
+| Ingest: CFR mezzanine, audio extraction, black-bar removal | Verified | 59.94 fps source, grey pillarbox bars detected and cropped to 960×720 |
+| HDR to SDR tonemap, rotated phone footage, variable frame rate | Untested | code paths exist; no such footage was available |
+| English transcription with word timestamps (mlx-whisper large-v3-turbo) | Verified | all spoken words matched NASA's own subtitle file on a 93 s clip; 26 s to process |
+| Hindi transcription (Devanagari) | Verified, with errors | synthetic voice clip: 5 of 37 words wrong before correction. Real Hindi speech and code-switched Hinglish audio are untested |
+| Roman-script Hinglish model (Oriserve fine-tune via whisper.cpp) | Not installed | identified in research; needs download and a test |
+| Transcript correction (`retext`) | Verified | English and Hindi |
+| Speech analysis: sentences, pauses, fillers, pace | Verified | 339 words, 20 sentences, 30 s of removable pause found |
+| Retake / repeat detection | Ran | the test footage contained no clear retakes, so accuracy is unknown |
+| Face tracking and vertical reframing | Verified | one speaker, 79% face coverage. Two or more speakers: untested |
+| Storyboard resolve: word ranges, anchors, pause and filler removal | Verified | |
+| Cut placement at the quietest point between words | Verified | moved two cuts that were inside words; QA cut check then passed |
+| Remotion render, 1080×1920 @ 30 fps | Verified | |
+| Remotion render, 1920×1080 | Verified at draft resolution | `examples/selftest`; charts needed a height fix, now applied |
+| 4K, square, 4:5, 60 fps output | Untested | presets exist |
+| Long form (over 3 min) | Untested | |
+| Multiple sources / multicam | Untested | supported by the schema |
+| Speaker-in-card layout with blurred backdrop | Verified | used in the final reel |
+| Zoom moves, punch-ins on contiguous words | Verified | |
+| Transitions: flash | Verified | |
+| Transitions: whip, zoom, glitch | Ran | rendered in the self-test; not inspected frame by frame |
+| Transitions: dip, whip-up, push, slide, fade, blur, punch | Untested | |
+| Speed change with pitch-preserving audio | Verified | audio leads picture by about 15 ms in sped-up segments (below one frame) |
+| Components: Title, KineticText, LowerThird, Stat, Video, Image, Particles, Backdrop, CTA, Quote, List, BarChart, LineChart, Timeline, Comparison, Diagram, Map, ProgressBar, Callout, SourceTag | Verified | each rendered and viewed at least once |
+| Components: LightLeak, Letterbox | Ran | rendered; not clearly visible in the frames sampled |
+| Component: Flash (as a layer) | Untested | |
+| Custom per-project components | Verified | `examples/crippen/custom/MoonToMars.tsx` |
+| True 3D (three.js / Blender) | Not built | 2D, SVG and CSS-perspective motion only |
+| Captions: page mode with active-word highlight, emphasis, clause-aware breaks, safe zones | Verified | sync against re-transcribed audio: median 0 ms, 90% within 27 ms |
+| Captions: `word` and `build` modes | Untested | |
+| Devanagari captions and titles | Verified | conjuncts and matras shape correctly after a leading fix |
+| Subtitle files: SRT, VTT, ASS | Ran | written; not loaded into a player |
+| Dialogue chain: high-pass, denoise, EQ, compression, de-ess, limiter | Verified by measurement | re-transcription word error rate 2.0% on the final mix; never listened to |
+| Filter latency compensation | Verified | flash-and-beep pattern: audio on the exact frame after the fix (was 29 ms late) |
+| Music ducking and mix | Verified by measurement | speech 25 dB over music while talking |
+| Loudness mastering | Verified | −14.0 LUFS, −1.0 dBTP on every render |
+| Procedural sound effects (13 kinds) | Ran | 8 used in the reel; character not judged by ear |
+| Generative music beds (7 moods) | Ran | one mood used; functional, not memorable |
+| Beat detection | Verified on the generated bed | not tested on commercial music |
+| Colour grade | Verified | highlight roll-off fixed after first test; no LUT support |
+| Person matte (Apple Vision), text behind subject, background replacement | Verified | 16 s of the interview, viewed in stills; soft edges on low-resolution source; macOS only |
+| Rotoscoping of arbitrary objects, object tracking | Not built | |
+| Stabilisation (vid.stab) | Ran | on a static synthetic clip only; not validated on shaky footage |
+| Asset search: NASA, Wikimedia, Openverse, ccMixter, Internet Archive | Verified | licence classification shown per result |
+| Asset fetch with ledger entry | Verified for NASA | fetch from the other keyless providers: untested |
+| Pexels, Pixabay, Freesound | Untested | need free API keys in `.env` |
+| Licence gate in QA and export, credits file | Verified | 9 assets, all on record |
+| Research lookups: OpenAlex, Crossref DOI, Wikipedia, World Bank | Verified | each returned correct data |
+| Claims ledger, fact gate in QA, citations file | Verified | 4 claims; the "false claim still spoken" path is untested |
+| Reference analysis from a file and from a YouTube URL | Verified | cuts, dissolves, pacing curve, palette, loudness, tempo, sheets |
+| Reference analysis from Instagram or TikTok links | Untested | depends on yt-dlp and on the link being public |
+| Automated QA (27 checks) and contact sheets | Verified | caught real defects in the test production: black b-roll, shot changes inside clips, cuts inside words, hidden captions, over-enlargement |
+| Cover / thumbnail | Verified | |
+| Timeline export: OTIO, EDL, FCPXML, FCP7 XML | Ran | written and read back with OpenTimelineIO; not opened in Premiere, Resolve or Final Cut |
+| Audio stems, manifest, post text, deliverables folder | Verified | |
+| Lite renderer (ffmpeg only) | Verified | cuts, reframing, burned-in highlighted captions, mixed audio; no layers or grade |
+| Creative profile memory | Verified (mechanics) | learn and show work; no real preference history yet |
+| `director setup` | Untested | dependencies were installed by hand during the build |
+| Generative AI media (Higgsfield etc.) | Not wired | documented as an asset source; would spend account credits |
+
+## Known limits
+
+- Remotion requires a paid company licence for organisations with more than 3 people.
+- Stock b-roll is limited to NASA, Wikimedia, Internet Archive and Openverse until Pexels and Pixabay keys are added.
+- Hindi and Hinglish need a human or agent pass over the transcript before captions are trustworthy.
+- The agent cannot hear. Music choice and effect levels are conservative and measured, and deserve a human listen before publishing.
+- Disk: models, node modules and the Python environment take about 4 GB; each project adds mezzanine and renders.

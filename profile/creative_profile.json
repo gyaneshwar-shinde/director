@@ -1,0 +1,27 @@
+{
+  "_doc": "Creative profile for DIRECTOR. Facts here override generic defaults. Empty sections mean 'no stated preference yet': decide from the brief and references, do not invent a house style.",
+  "identity": {
+    "creator": "",
+    "channel": "",
+    "niche": "",
+    "audience": "",
+    "languages": [],
+    "tone": ""
+  },
+  "brand": {
+    "colors": {},
+    "fonts": {},
+    "logo": "",
+    "handle": ""
+  },
+  "captions": {},
+  "pacing": {},
+  "grade": {},
+  "sound": {},
+  "graphics": {},
+  "platform_defaults": {},
+  "do": [],
+  "dont": [],
+  "approved_decisions": [],
+  "updated": "2026-12-28T15:54:28+0530"
+}

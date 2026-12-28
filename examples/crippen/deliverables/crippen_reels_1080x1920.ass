@@ -1,0 +1,163 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Montserrat,70,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,-1,0,0,0,100,100,0,0,1,5,2,5,65,130,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.07,0:00:00.43,Cap,,0,0,0,,{\pos(540,1386)}{\c&H003DC5FF}and{\c&H00FFFFFF} it was only
+Dialogue: 0,0:00:00.43,0:00:00.70,Cap,,0,0,0,,{\pos(540,1386)}and {\c&H003DC5FF}it{\c&H00FFFFFF} was only
+Dialogue: 0,0:00:00.70,0:00:00.87,Cap,,0,0,0,,{\pos(540,1386)}and it {\c&H003DC5FF}was{\c&H00FFFFFF} only
+Dialogue: 0,0:00:00.87,0:00:01.07,Cap,,0,0,0,,{\pos(540,1386)}and it was {\c&H003DC5FF}only{\c&H00FFFFFF}
+Dialogue: 0,0:00:01.07,0:00:01.27,Cap,,0,0,0,,{\pos(540,1386)}{\c&H003DC5FF}when{\c&H00FFFFFF} the\Ncount got
+Dialogue: 0,0:00:01.27,0:00:01.37,Cap,,0,0,0,,{\pos(540,1386)}when {\c&H003DC5FF}the{\c&H00FFFFFF}\Ncount got
+Dialogue: 0,0:00:01.37,0:00:01.63,Cap,,0,0,0,,{\pos(540,1386)}when the\N{\c&H003DC5FF}count{\c&H00FFFFFF} got
+Dialogue: 0,0:00:01.63,0:00:01.83,Cap,,0,0,0,,{\pos(540,1386)}when the\Ncount {\c&H003DC5FF}got{\c&H00FFFFFF}
+Dialogue: 0,0:00:01.83,0:00:02.20,Cap,,0,0,0,,{\pos(540,1386)}{\c&H003DC5FF}inside{\c&H00FFFFFF} of\Nabout a
+Dialogue: 0,0:00:02.20,0:00:02.47,Cap,,0,0,0,,{\pos(540,1386)}inside {\c&H003DC5FF}of{\c&H00FFFFFF}\Nabout a
+Dialogue: 0,0:00:02.47,0:00:02.67,Cap,,0,0,0,,{\pos(540,1386)}inside of\N{\c&H003DC5FF}about{\c&H00FFFFFF} a
+Dialogue: 0,0:00:02.67,0:00:02.83,Cap,,0,0,0,,{\pos(540,1386)}inside of\Nabout {\c&H003DC5FF}a{\c&H00FFFFFF}
+Dialogue: 0,0:00:02.83,0:00:03.03,Cap,,0,0,0,,{\pos(540,1386)}{\c&H003DC5FF}minute{\c&H00FFFFFF} that\NI turned
+Dialogue: 0,0:00:03.03,0:00:03.27,Cap,,0,0,0,,{\pos(540,1386)}minute {\c&H003DC5FF}that{\c&H00FFFFFF}\NI turned
+Dialogue: 0,0:00:03.27,0:00:03.40,Cap,,0,0,0,,{\pos(540,1386)}minute that\N{\c&H003DC5FF}I{\c&H00FFFFFF} turned
+Dialogue: 0,0:00:03.40,0:00:03.67,Cap,,0,0,0,,{\pos(540,1386)}minute that\NI {\c&H003DC5FF}turned{\c&H00FFFFFF}
+Dialogue: 0,0:00:03.67,0:00:03.87,Cap,,0,0,0,,{\pos(540,1386)}{\c&H003DC5FF}to{\c&H00FFFFFF} John
+Dialogue: 0,0:00:03.87,0:00:04.10,Cap,,0,0,0,,{\pos(540,1386)}to {\c&H003DC5FF}John{\c&H00FFFFFF}
+Dialogue: 0,0:00:04.10,0:00:04.37,Cap,,0,0,0,,{\pos(540,1386)}{\c&H003DC5FF}I{\c&H00FFFFFF} said
+Dialogue: 0,0:00:04.37,0:00:04.60,Cap,,0,0,0,,{\pos(540,1386)}I {\c&H003DC5FF}said{\c&H00FFFFFF}
+Dialogue: 0,0:00:04.60,0:00:05.27,Cap,,0,0,0,,{\pos(540,1386)}{\c&H003DC5FF}I{\c&H00FFFFFF} think we might
+Dialogue: 0,0:00:05.27,0:00:05.50,Cap,,0,0,0,,{\pos(540,1386)}I {\c&H003DC5FF}think{\c&H00FFFFFF} we might
+Dialogue: 0,0:00:05.50,0:00:05.67,Cap,,0,0,0,,{\pos(540,1386)}I think {\c&H003DC5FF}we{\c&H00FFFFFF} might
+Dialogue: 0,0:00:05.67,0:00:06.20,Cap,,0,0,0,,{\pos(540,1386)}I think we {\c&H003DC5FF}might{\c&H00FFFFFF}
+Dialogue: 0,0:00:06.20,0:00:06.53,Cap,,0,0,0,,{\pos(540,1386)}{\c&H003DC5FF}really{\c&H00FFFFFF} do it
+Dialogue: 0,0:00:06.53,0:00:06.73,Cap,,0,0,0,,{\pos(540,1386)}really {\c&H003DC5FF}do{\c&H00FFFFFF} it
+Dialogue: 0,0:00:06.73,0:00:06.97,Cap,,0,0,0,,{\pos(540,1386)}really do {\c&H003DC5FF}it{\c&H00FFFFFF}
+Dialogue: 0,0:00:06.97,0:00:07.37,Cap,,0,0,0,,{\pos(540,1386)}{\c&H003DC5FF}and{\c&H00FFFFFF} I think it
+Dialogue: 0,0:00:07.37,0:00:07.93,Cap,,0,0,0,,{\pos(540,1386)}and {\c&H003DC5FF}I{\c&H00FFFFFF} think it
+Dialogue: 0,0:00:07.93,0:00:08.10,Cap,,0,0,0,,{\pos(540,1386)}and I {\c&H003DC5FF}think{\c&H00FFFFFF} it
+Dialogue: 0,0:00:08.10,0:00:08.23,Cap,,0,0,0,,{\pos(540,1386)}and I think {\c&H003DC5FF}it{\c&H00FFFFFF}
+Dialogue: 0,0:00:08.23,0:00:08.33,Cap,,0,0,0,,{\pos(540,1386)}{\c&H003DC5FF}was{\c&H00FFFFFF} at\Nthat point
+Dialogue: 0,0:00:08.33,0:00:08.53,Cap,,0,0,0,,{\pos(540,1386)}was {\c&H003DC5FF}at{\c&H00FFFFFF}\Nthat point
+Dialogue: 0,0:00:08.53,0:00:08.67,Cap,,0,0,0,,{\pos(540,1386)}was at\N{\c&H003DC5FF}that{\c&H00FFFFFF} point
+Dialogue: 0,0:00:08.67,0:00:08.90,Cap,,0,0,0,,{\pos(540,1386)}was at\Nthat {\c&H003DC5FF}point{\c&H00FFFFFF}
+Dialogue: 0,0:00:08.90,0:00:09.13,Cap,,0,0,0,,{\pos(540,1386)}{\c&H003DC5FF}my{\c&H00FFFFFF} heart\Nrate went
+Dialogue: 0,0:00:09.13,0:00:09.33,Cap,,0,0,0,,{\pos(540,1386)}my {\c&H003DC5FF}heart{\c&H00FFFFFF}\Nrate went
+Dialogue: 0,0:00:09.33,0:00:09.53,Cap,,0,0,0,,{\pos(540,1386)}my heart\N{\c&H003DC5FF}rate{\c&H00FFFFFF} went
+Dialogue: 0,0:00:09.53,0:00:09.73,Cap,,0,0,0,,{\pos(540,1386)}my heart\Nrate {\c&H003DC5FF}went{\c&H00FFFFFF}
+Dialogue: 0,0:00:09.73,0:00:09.87,Cap,,0,0,0,,{\pos(540,1386)}{\c&H003DC5FF}up{\c&H00FFFFFF} to about 130
+Dialogue: 0,0:00:09.87,0:00:09.97,Cap,,0,0,0,,{\pos(540,1386)}up {\c&H003DC5FF}to{\c&H00FFFFFF} about 130
+Dialogue: 0,0:00:09.97,0:00:10.17,Cap,,0,0,0,,{\pos(540,1386)}up to {\c&H003DC5FF}about{\c&H00FFFFFF} 130
+Dialogue: 0,0:00:10.17,0:00:10.67,Cap,,0,0,0,,{\pos(540,1386)}up to about {\c&H003DC5FF}130{\c&H00FFFFFF}
+Dialogue: 0,0:00:10.67,0:00:10.97,Cap,,0,0,0,,{\pos(540,1386)}{\c&H003DC5FF}it{\c&H00FFFFFF} was\Nprobably one
+Dialogue: 0,0:00:10.97,0:00:11.13,Cap,,0,0,0,,{\pos(540,1386)}it {\c&H003DC5FF}was{\c&H00FFFFFF}\Nprobably one
+Dialogue: 0,0:00:11.13,0:00:12.00,Cap,,0,0,0,,{\pos(540,1386)}it was\N{\c&H003DC5FF}probably{\c&H00FFFFFF} one
+Dialogue: 0,0:00:12.00,0:00:12.23,Cap,,0,0,0,,{\pos(540,1386)}it was\Nprobably {\c&H003DC5FF}one{\c&H00FFFFFF}
+Dialogue: 0,0:00:12.23,0:00:12.33,Cap,,0,0,0,,{\pos(540,1386)}{\c&H003DC5FF}of{\c&H00FFFFFF} the most\Nexciting
+Dialogue: 0,0:00:12.33,0:00:12.43,Cap,,0,0,0,,{\pos(540,1386)}of {\c&H003DC5FF}the{\c&H00FFFFFF} most\Nexciting
+Dialogue: 0,0:00:12.43,0:00:12.63,Cap,,0,0,0,,{\pos(540,1386)}of the {\c&H003DC5FF}most{\c&H00FFFFFF}\Nexciting
+Dialogue: 0,0:00:12.63,0:00:13.13,Cap,,0,0,0,,{\pos(540,1386)}of the most\N{\c&H003DC5FF}exciting{\c&H00FFFFFF}
+Dialogue: 0,0:00:13.13,0:00:13.67,Cap,,0,0,0,,{\pos(540,1386)}{\c&H003DC5FF}moments{\c&H00FFFFFF}\Nof my life
+Dialogue: 0,0:00:13.67,0:00:13.83,Cap,,0,0,0,,{\pos(540,1386)}moments\N{\c&H003DC5FF}of{\c&H00FFFFFF} my life
+Dialogue: 0,0:00:13.83,0:00:13.97,Cap,,0,0,0,,{\pos(540,1386)}moments\Nof {\c&H003DC5FF}my{\c&H00FFFFFF} life
+Dialogue: 0,0:00:13.97,0:00:14.47,Cap,,0,0,0,,{\pos(540,1386)}moments\Nof my {\c&H003DC5FF}life{\c&H00FFFFFF}
+Dialogue: 0,0:00:14.47,0:00:15.07,Cap,,0,0,0,,{\pos(540,1386)}{\c&H003DC5FF}STS-1{\c&H00FFFFFF} was a pure
+Dialogue: 0,0:00:15.07,0:00:15.80,Cap,,0,0,0,,{\pos(540,1386)}STS-1 {\c&H003DC5FF}was{\c&H00FFFFFF} a pure
+Dialogue: 0,0:00:15.80,0:00:16.30,Cap,,0,0,0,,{\pos(540,1386)}STS-1 was {\c&H003DC5FF}a{\c&H00FFFFFF} pure
+Dialogue: 0,0:00:16.30,0:00:16.57,Cap,,0,0,0,,{\pos(540,1386)}STS-1 was a {\c&H003DC5FF}pure{\c&H00FFFFFF}
+Dialogue: 0,0:00:16.57,0:00:16.90,Cap,,0,0,0,,{\pos(540,1386)}{\c&H003DC5FF}test{\c&H00FFFFFF} mission
+Dialogue: 0,0:00:16.90,0:00:17.30,Cap,,0,0,0,,{\pos(540,1386)}test {\c&H003DC5FF}mission{\c&H00FFFFFF}
+Dialogue: 0,0:00:17.30,0:00:18.20,Cap,,0,0,0,,{\pos(540,1386)}{\c&H003DC5FF}and{\c&H00FFFFFF} all\Nwe really
+Dialogue: 0,0:00:18.20,0:00:18.53,Cap,,0,0,0,,{\pos(540,1386)}and {\c&H003DC5FF}all{\c&H00FFFFFF}\Nwe really
+Dialogue: 0,0:00:18.53,0:00:18.73,Cap,,0,0,0,,{\pos(540,1386)}and all\N{\c&H003DC5FF}we{\c&H00FFFFFF} really
+Dialogue: 0,0:00:18.73,0:00:19.00,Cap,,0,0,0,,{\pos(540,1386)}and all\Nwe {\c&H003DC5FF}really{\c&H00FFFFFF}
+Dialogue: 0,0:00:19.00,0:00:19.27,Cap,,0,0,0,,{\pos(540,1386)}{\c&H003DC5FF}wanted{\c&H00FFFFFF} to do was
+Dialogue: 0,0:00:19.27,0:00:19.47,Cap,,0,0,0,,{\pos(540,1386)}wanted {\c&H003DC5FF}to{\c&H00FFFFFF} do was
+Dialogue: 0,0:00:19.47,0:00:19.73,Cap,,0,0,0,,{\pos(540,1386)}wanted to {\c&H003DC5FF}do{\c&H00FFFFFF} was
+Dialogue: 0,0:00:19.73,0:00:20.20,Cap,,0,0,0,,{\pos(540,1386)}wanted to do {\c&H003DC5FF}was{\c&H00FFFFFF}
+Dialogue: 0,0:00:20.20,0:00:20.40,Cap,,0,0,0,,{\pos(540,1386)}{\c&H003DC5FF}to{\c&H00FFFFFF} prove\Nthat the
+Dialogue: 0,0:00:20.40,0:00:20.70,Cap,,0,0,0,,{\pos(540,1386)}to {\c&H003DC5FF}prove{\c&H00FFFFFF}\Nthat the
+Dialogue: 0,0:00:20.70,0:00:20.90,Cap,,0,0,0,,{\pos(540,1386)}to prove\N{\c&H003DC5FF}that{\c&H00FFFFFF} the
+Dialogue: 0,0:00:20.90,0:00:21.03,Cap,,0,0,0,,{\pos(540,1386)}to prove\Nthat {\c&H003DC5FF}the{\c&H00FFFFFF}
+Dialogue: 0,0:00:21.03,0:00:21.33,Cap,,0,0,0,,{\pos(540,1386)}{\c&H003DC5FF}system{\c&H00FFFFFF}\Nwould work
+Dialogue: 0,0:00:21.33,0:00:21.57,Cap,,0,0,0,,{\pos(540,1386)}system\N{\c&H003DC5FF}would{\c&H00FFFFFF} work
+Dialogue: 0,0:00:21.57,0:00:22.03,Cap,,0,0,0,,{\pos(540,1386)}system\Nwould {\c&H003DC5FF}work{\c&H00FFFFFF}
+Dialogue: 0,0:00:22.03,0:00:22.37,Cap,,0,0,0,,{\pos(540,1386)}{\c&H003DC5FF}We{\c&H00FFFFFF} do need to
+Dialogue: 0,0:00:22.37,0:00:22.53,Cap,,0,0,0,,{\pos(540,1386)}We {\c&H003DC5FF}do{\c&H00FFFFFF} need to
+Dialogue: 0,0:00:22.53,0:00:22.73,Cap,,0,0,0,,{\pos(540,1386)}We do {\c&H003DC5FF}need{\c&H00FFFFFF} to
+Dialogue: 0,0:00:22.73,0:00:22.97,Cap,,0,0,0,,{\pos(540,1386)}We do need {\c&H003DC5FF}to{\c&H00FFFFFF}
+Dialogue: 0,0:00:22.97,0:00:23.33,Cap,,0,0,0,,{\pos(540,1386)}{\c&H003DC5FF}get{\c&H00FFFFFF} out of Earth
+Dialogue: 0,0:00:23.33,0:00:23.53,Cap,,0,0,0,,{\pos(540,1386)}get {\c&H003DC5FF}out{\c&H00FFFFFF} of Earth
+Dialogue: 0,0:00:23.53,0:00:23.67,Cap,,0,0,0,,{\pos(540,1386)}get out {\c&H003DC5FF}of{\c&H00FFFFFF} Earth
+Dialogue: 0,0:00:23.67,0:00:23.83,Cap,,0,0,0,,{\pos(540,1386)}get out of {\c&H003DC5FF}Earth{\c&H00FFFFFF}
+Dialogue: 0,0:00:23.83,0:00:24.40,Cap,,0,0,0,,{\pos(540,1386)}{\c&H003DC5FF}orbit{\c&H00FFFFFF}
+Dialogue: 0,0:00:24.40,0:00:24.83,Cap,,0,0,0,,{\pos(540,1386)}{\c&H003DC5FF}We{\c&H00FFFFFF} need to go
+Dialogue: 0,0:00:24.83,0:00:25.00,Cap,,0,0,0,,{\pos(540,1386)}We {\c&H003DC5FF}need{\c&H00FFFFFF} to go
+Dialogue: 0,0:00:25.00,0:00:25.13,Cap,,0,0,0,,{\pos(540,1386)}We need {\c&H003DC5FF}to{\c&H00FFFFFF} go
+Dialogue: 0,0:00:25.13,0:00:25.27,Cap,,0,0,0,,{\pos(540,1386)}We need to {\c&H003DC5FF}go{\c&H00FFFFFF}
+Dialogue: 0,0:00:25.27,0:00:25.47,Cap,,0,0,0,,{\pos(540,1386)}{\c&H003DC5FF}back{\c&H00FFFFFF} to the moon
+Dialogue: 0,0:00:25.47,0:00:25.67,Cap,,0,0,0,,{\pos(540,1386)}back {\c&H003DC5FF}to{\c&H00FFFFFF} the moon
+Dialogue: 0,0:00:25.67,0:00:25.77,Cap,,0,0,0,,{\pos(540,1386)}back to {\c&H003DC5FF}the{\c&H00FFFFFF} moon
+Dialogue: 0,0:00:25.77,0:00:26.13,Cap,,0,0,0,,{\pos(540,1386)}back to the {\c&H003DC5FF}moon{\c&H00FFFFFF}
+Dialogue: 0,0:00:26.13,0:00:26.33,Cap,,0,0,0,,{\pos(540,1386)}{\c&H003DC5FF}A{\c&H00FFFFFF} lot of people
+Dialogue: 0,0:00:26.33,0:00:26.43,Cap,,0,0,0,,{\pos(540,1386)}A {\c&H003DC5FF}lot{\c&H00FFFFFF} of people
+Dialogue: 0,0:00:26.43,0:00:26.50,Cap,,0,0,0,,{\pos(540,1386)}A lot {\c&H003DC5FF}of{\c&H00FFFFFF} people
+Dialogue: 0,0:00:26.50,0:00:26.70,Cap,,0,0,0,,{\pos(540,1386)}A lot of {\c&H003DC5FF}people{\c&H00FFFFFF}
+Dialogue: 0,0:00:26.70,0:00:26.90,Cap,,0,0,0,,{\pos(540,1386)}{\c&H003DC5FF}say{\c&H00FFFFFF} we've\Nbeen there
+Dialogue: 0,0:00:26.90,0:00:27.13,Cap,,0,0,0,,{\pos(540,1386)}say {\c&H003DC5FF}we've{\c&H00FFFFFF}\Nbeen there
+Dialogue: 0,0:00:27.13,0:00:27.23,Cap,,0,0,0,,{\pos(540,1386)}say we've\N{\c&H003DC5FF}been{\c&H00FFFFFF} there
+Dialogue: 0,0:00:27.23,0:00:27.63,Cap,,0,0,0,,{\pos(540,1386)}say we've\Nbeen {\c&H003DC5FF}there{\c&H00FFFFFF}
+Dialogue: 0,0:00:27.63,0:00:27.77,Cap,,0,0,0,,{\pos(540,1386)}{\c&H003DC5FF}we've{\c&H00FFFFFF} done that
+Dialogue: 0,0:00:27.77,0:00:27.87,Cap,,0,0,0,,{\pos(540,1386)}we've {\c&H003DC5FF}done{\c&H00FFFFFF} that
+Dialogue: 0,0:00:27.87,0:00:28.17,Cap,,0,0,0,,{\pos(540,1386)}we've done {\c&H003DC5FF}that{\c&H00FFFFFF}
+Dialogue: 0,0:00:28.17,0:00:28.50,Cap,,0,0,0,,{\pos(540,1386)}{\c&H003DC5FF}But{\c&H00FFFFFF} really\Nthose were
+Dialogue: 0,0:00:28.50,0:00:29.33,Cap,,0,0,0,,{\pos(540,1386)}But {\c&H003DC5FF}really{\c&H00FFFFFF}\Nthose were
+Dialogue: 0,0:00:29.33,0:00:29.60,Cap,,0,0,0,,{\pos(540,1386)}But really\N{\c&H003DC5FF}those{\c&H00FFFFFF} were
+Dialogue: 0,0:00:29.60,0:00:29.83,Cap,,0,0,0,,{\pos(540,1386)}But really\Nthose {\c&H003DC5FF}were{\c&H00FFFFFF}
+Dialogue: 0,0:00:29.83,0:00:30.10,Cap,,0,0,0,,{\pos(540,1386)}{\c&H003DC5FF}like{\c&H00FFFFFF} six\Ncamping trips
+Dialogue: 0,0:00:30.10,0:00:30.47,Cap,,0,0,0,,{\pos(540,1386)}like {\c&H003DC5FF}six{\c&H00FFFFFF}\Ncamping trips
+Dialogue: 0,0:00:30.47,0:00:30.90,Cap,,0,0,0,,{\pos(540,1386)}like six\N{\c&H003DC5FF}camping{\c&H00FFFFFF} trips
+Dialogue: 0,0:00:30.90,0:00:31.40,Cap,,0,0,0,,{\pos(540,1386)}like six\Ncamping {\c&H003DC5FF}trips{\c&H00FFFFFF}
+Dialogue: 0,0:00:31.40,0:00:31.47,Cap,,0,0,0,,{\pos(540,1386)}{\c&H003DC5FF}They{\c&H00FFFFFF} didn't\Nlast very
+Dialogue: 0,0:00:31.47,0:00:31.70,Cap,,0,0,0,,{\pos(540,1386)}They {\c&H003DC5FF}didn't{\c&H00FFFFFF}\Nlast very
+Dialogue: 0,0:00:31.70,0:00:31.97,Cap,,0,0,0,,{\pos(540,1386)}They didn't\N{\c&H003DC5FF}last{\c&H00FFFFFF} very
+Dialogue: 0,0:00:31.97,0:00:32.23,Cap,,0,0,0,,{\pos(540,1386)}They didn't\Nlast {\c&H003DC5FF}very{\c&H00FFFFFF}
+Dialogue: 0,0:00:32.23,0:00:32.53,Cap,,0,0,0,,{\pos(540,1386)}{\c&H003DC5FF}long{\c&H00FFFFFF} and we need
+Dialogue: 0,0:00:32.53,0:00:32.70,Cap,,0,0,0,,{\pos(540,1386)}long {\c&H003DC5FF}and{\c&H00FFFFFF} we need
+Dialogue: 0,0:00:32.70,0:00:32.83,Cap,,0,0,0,,{\pos(540,1386)}long and {\c&H003DC5FF}we{\c&H00FFFFFF} need
+Dialogue: 0,0:00:32.83,0:00:33.00,Cap,,0,0,0,,{\pos(540,1386)}long and we {\c&H003DC5FF}need{\c&H00FFFFFF}
+Dialogue: 0,0:00:33.00,0:00:33.13,Cap,,0,0,0,,{\pos(540,1386)}{\c&H003DC5FF}to{\c&H00FFFFFF} go back and
+Dialogue: 0,0:00:33.13,0:00:33.27,Cap,,0,0,0,,{\pos(540,1386)}to {\c&H003DC5FF}go{\c&H00FFFFFF} back and
+Dialogue: 0,0:00:33.27,0:00:33.50,Cap,,0,0,0,,{\pos(540,1386)}to go {\c&H003DC5FF}back{\c&H00FFFFFF} and
+Dialogue: 0,0:00:33.50,0:00:33.73,Cap,,0,0,0,,{\pos(540,1386)}to go back {\c&H003DC5FF}and{\c&H00FFFFFF}
+Dialogue: 0,0:00:33.73,0:00:33.93,Cap,,0,0,0,,{\pos(540,1386)}{\c&H003DC5FF}learn{\c&H00FFFFFF} to live on
+Dialogue: 0,0:00:33.93,0:00:34.20,Cap,,0,0,0,,{\pos(540,1386)}learn {\c&H003DC5FF}to{\c&H00FFFFFF} live on
+Dialogue: 0,0:00:34.20,0:00:35.00,Cap,,0,0,0,,{\pos(540,1386)}learn to {\c&H003DC5FF}live{\c&H00FFFFFF} on
+Dialogue: 0,0:00:35.00,0:00:35.20,Cap,,0,0,0,,{\pos(540,1386)}learn to live {\c&H003DC5FF}on{\c&H00FFFFFF}
+Dialogue: 0,0:00:35.20,0:00:35.30,Cap,,0,0,0,,{\pos(540,1386)}{\c&H003DC5FF}the{\c&H00FFFFFF} moon\Nand then
+Dialogue: 0,0:00:35.30,0:00:35.57,Cap,,0,0,0,,{\pos(540,1386)}the {\c&H003DC5FF}moon{\c&H00FFFFFF}\Nand then
+Dialogue: 0,0:00:35.57,0:00:36.40,Cap,,0,0,0,,{\pos(540,1386)}the moon\N{\c&H003DC5FF}and{\c&H00FFFFFF} then
+Dialogue: 0,0:00:36.40,0:00:36.53,Cap,,0,0,0,,{\pos(540,1386)}the moon\Nand {\c&H003DC5FF}then{\c&H00FFFFFF}
+Dialogue: 0,0:00:36.53,0:00:37.00,Cap,,0,0,0,,{\pos(540,1386)}{\c&H003DC5FF}eventually{\c&H00FFFFFF}\Nfly on to
+Dialogue: 0,0:00:37.00,0:00:38.00,Cap,,0,0,0,,{\pos(540,1386)}eventually\N{\c&H003DC5FF}fly{\c&H00FFFFFF} on to
+Dialogue: 0,0:00:38.00,0:00:38.23,Cap,,0,0,0,,{\pos(540,1386)}eventually\Nfly {\c&H003DC5FF}on{\c&H00FFFFFF} to
+Dialogue: 0,0:00:38.23,0:00:38.37,Cap,,0,0,0,,{\pos(540,1386)}eventually\Nfly on {\c&H003DC5FF}to{\c&H00FFFFFF}
+Dialogue: 0,0:00:38.37,0:00:38.97,Cap,,0,0,0,,{\pos(540,1386)}{\c&H003DC5FF}Mars{\c&H00FFFFFF}
+Dialogue: 0,0:00:38.97,0:00:39.43,Cap,,0,0,0,,{\pos(540,1386)}{\c&H003DC5FF}That'll{\c&H00FFFFFF}\Nhappen someday
+Dialogue: 0,0:00:39.43,0:00:39.73,Cap,,0,0,0,,{\pos(540,1386)}That'll\N{\c&H003DC5FF}happen{\c&H00FFFFFF} someday
+Dialogue: 0,0:00:39.73,0:00:40.10,Cap,,0,0,0,,{\pos(540,1386)}That'll\Nhappen {\c&H003DC5FF}someday{\c&H00FFFFFF}
+Dialogue: 0,0:00:40.10,0:00:40.30,Cap,,0,0,0,,{\pos(540,1386)}{\c&H003DC5FF}I{\c&H00FFFFFF} don't\Nthink I'll
+Dialogue: 0,0:00:40.30,0:00:40.47,Cap,,0,0,0,,{\pos(540,1386)}I {\c&H003DC5FF}don't{\c&H00FFFFFF}\Nthink I'll
+Dialogue: 0,0:00:40.47,0:00:40.60,Cap,,0,0,0,,{\pos(540,1386)}I don't\N{\c&H003DC5FF}think{\c&H00FFFFFF} I'll
+Dialogue: 0,0:00:40.60,0:00:40.83,Cap,,0,0,0,,{\pos(540,1386)}I don't\Nthink {\c&H003DC5FF}I'll{\c&H00FFFFFF}
+Dialogue: 0,0:00:40.83,0:00:40.97,Cap,,0,0,0,,{\pos(540,1386)}{\c&H003DC5FF}be{\c&H00FFFFFF} around to see
+Dialogue: 0,0:00:40.97,0:00:41.27,Cap,,0,0,0,,{\pos(540,1386)}be {\c&H003DC5FF}around{\c&H00FFFFFF} to see
+Dialogue: 0,0:00:41.27,0:00:41.40,Cap,,0,0,0,,{\pos(540,1386)}be around {\c&H003DC5FF}to{\c&H00FFFFFF} see
+Dialogue: 0,0:00:41.40,0:00:41.57,Cap,,0,0,0,,{\pos(540,1386)}be around to {\c&H003DC5FF}see{\c&H00FFFFFF}
+Dialogue: 0,0:00:41.57,0:00:41.70,Cap,,0,0,0,,{\pos(540,1386)}{\c&H003DC5FF}it{\c&H00FFFFFF} though
+Dialogue: 0,0:00:41.70,0:00:42.13,Cap,,0,0,0,,{\pos(540,1386)}it {\c&H003DC5FF}though{\c&H00FFFFFF}

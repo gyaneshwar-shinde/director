@@ -1,0 +1,57 @@
+{
+  "_doc": "Delivery presets. safe = fraction of frame kept clear of platform UI (top, bottom, left, right). Captions and key graphics must stay inside. Values are conservative working defaults, not official platform numbers; override per project in the plan's meta.",
+  "reels": {
+    "label": "Instagram Reels", "width": 1080, "height": 1920, "fps": 30,
+    "safe": {"top": 0.14, "bottom": 0.22, "left": 0.06, "right": 0.12},
+    "max_duration": 180, "lufs": -14, "true_peak": -1.0, "video_bitrate": "12M", "audio_bitrate": "256k",
+    "cover": {"width": 1080, "height": 1920, "grid_safe": {"width": 1080, "height": 1350}}
+  },
+  "shorts": {
+    "label": "YouTube Shorts", "width": 1080, "height": 1920, "fps": 30,
+    "safe": {"top": 0.12, "bottom": 0.22, "left": 0.06, "right": 0.14},
+    "max_duration": 180, "lufs": -14, "true_peak": -1.0, "video_bitrate": "12M", "audio_bitrate": "256k",
+    "cover": {"width": 1080, "height": 1920}
+  },
+  "tiktok": {
+    "label": "TikTok", "width": 1080, "height": 1920, "fps": 30,
+    "safe": {"top": 0.13, "bottom": 0.25, "left": 0.06, "right": 0.14},
+    "max_duration": 600, "lufs": -14, "true_peak": -1.0, "video_bitrate": "12M", "audio_bitrate": "256k",
+    "cover": {"width": 1080, "height": 1920}
+  },
+  "youtube": {
+    "label": "YouTube long-form", "width": 1920, "height": 1080, "fps": 30,
+    "safe": {"top": 0.05, "bottom": 0.08, "left": 0.05, "right": 0.05},
+    "max_duration": 43200, "lufs": -14, "true_peak": -1.0, "video_bitrate": "16M", "audio_bitrate": "320k",
+    "cover": {"width": 1280, "height": 720}
+  },
+  "youtube4k": {
+    "label": "YouTube long-form 4K", "width": 3840, "height": 2160, "fps": 30,
+    "safe": {"top": 0.05, "bottom": 0.08, "left": 0.05, "right": 0.05},
+    "max_duration": 43200, "lufs": -14, "true_peak": -1.0, "video_bitrate": "45M", "audio_bitrate": "320k",
+    "cover": {"width": 1280, "height": 720}
+  },
+  "linkedin": {
+    "label": "LinkedIn video (4:5)", "width": 1080, "height": 1350, "fps": 30,
+    "safe": {"top": 0.06, "bottom": 0.10, "left": 0.06, "right": 0.06},
+    "max_duration": 600, "lufs": -14, "true_peak": -1.0, "video_bitrate": "10M", "audio_bitrate": "256k",
+    "cover": {"width": 1080, "height": 1350}
+  },
+  "square": {
+    "label": "Square 1:1 (feed / ads)", "width": 1080, "height": 1080, "fps": 30,
+    "safe": {"top": 0.06, "bottom": 0.10, "left": 0.06, "right": 0.06},
+    "max_duration": 600, "lufs": -14, "true_peak": -1.0, "video_bitrate": "10M", "audio_bitrate": "256k",
+    "cover": {"width": 1080, "height": 1080}
+  },
+  "ad_vertical": {
+    "label": "Promotional ad, vertical", "width": 1080, "height": 1920, "fps": 30,
+    "safe": {"top": 0.14, "bottom": 0.25, "left": 0.06, "right": 0.12},
+    "max_duration": 60, "lufs": -14, "true_peak": -1.0, "video_bitrate": "14M", "audio_bitrate": "256k",
+    "cover": {"width": 1080, "height": 1920}
+  },
+  "ad_horizontal": {
+    "label": "Promotional ad, horizontal", "width": 1920, "height": 1080, "fps": 30,
+    "safe": {"top": 0.05, "bottom": 0.08, "left": 0.05, "right": 0.05},
+    "max_duration": 60, "lufs": -14, "true_peak": -1.0, "video_bitrate": "16M", "audio_bitrate": "320k",
+    "cover": {"width": 1280, "height": 720}
+  }
+}

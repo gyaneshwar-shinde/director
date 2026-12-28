@@ -1,0 +1,559 @@
+{
+ "meta": {
+  "title": "The first Space Shuttle flight, in the pilot's words",
+  "platform": "reels",
+  "target_duration": 45
+ },
+ "theme": {
+  "fontHeading": "Montserrat",
+  "fontBody": "Inter",
+  "accent": "#FFC53D",
+  "accent2": "#5CC8FF",
+  "headingWeight": 800
+ },
+ "edit": {
+  "max_pause": 0.45,
+  "pad_in": 0.06,
+  "pad_out": 0.12
+ },
+ "grade": {
+  "exposure": 0.28,
+  "contrast": 1.1,
+  "saturation": 1.08,
+  "temperature": -0.03,
+  "shadows": 0.2,
+  "fx": {
+   "vignette": 0.0,
+   "grain": 0.04
+  }
+ },
+ "framing": {
+  "mode": "face",
+  "targetY": 0.44,
+  "rect": {
+   "x": 0.055,
+   "y": 0.13,
+   "w": 0.89,
+   "h": 0.47
+  },
+  "backdrop": "blur",
+  "radius": 34
+ },
+ "aroll": [
+  {
+   "id": "hook1",
+   "words": [
+    91,
+    108
+   ],
+   "framing": {
+    "zoom": 1.0,
+    "zoomTo": 1.04
+   },
+   "note": "cold open on the tension before launch"
+  },
+  {
+   "id": "hook2",
+   "words": [
+    109,
+    117
+   ],
+   "framing": {
+    "zoom": 1.14
+   },
+   "note": "punch in on the quoted line"
+  },
+  {
+   "id": "hook3",
+   "words": [
+    118,
+    145
+   ],
+   "framing": {
+    "zoom": 1.04,
+    "zoomTo": 1.1
+   },
+   "note": "payoff: heart rate + most exciting moment"
+  },
+  {
+   "id": "context",
+   "words": [
+    1,
+    22
+   ],
+   "transition": {
+    "type": "flash",
+    "dur": 0.25
+   },
+   "framing": {
+    "zoom": 1.0
+   },
+   "note": "what STS-1 was"
+  },
+  {
+   "id": "bridge",
+   "words": [
+    236,
+    252
+   ],
+   "framing": {
+    "zoom": 1.12
+   },
+   "note": "pivot to the future"
+  },
+  {
+   "id": "camping",
+   "words": [
+    281,
+    325
+   ],
+   "framing": {
+    "zoom": 1.0,
+    "zoomTo": 1.05
+   }
+  },
+  {
+   "id": "close",
+   "words": [
+    326,
+    338
+   ],
+   "framing": {
+    "zoom": 1.08,
+    "zoomTo": 1.2
+   },
+   "tail": 0.6,
+   "note": "let the last line breathe; no graphics"
+  },
+  {
+   "id": "end",
+   "gap": 2.2
+  }
+ ],
+ "layers": [
+  {
+   "id": "lt",
+   "type": "LowerThird",
+   "at": {
+    "word": 104,
+    "offset": 0.1
+   },
+   "dur": 3.2,
+   "props": {
+    "name": "Bob Crippen",
+    "role": "Pilot, STS-1 \u00b7 Space Shuttle Columbia",
+    "pos": {
+     "x": 0.1,
+     "y": 0.49,
+     "w": 0.8,
+     "h": 0.09
+    }
+   },
+   "claims": [
+    "c1"
+   ]
+  },
+  {
+   "id": "b_pad",
+   "type": "Video",
+   "at": 0,
+   "until": {
+    "word": 103
+   },
+   "props": {
+    "src": "assets/broll/nasa-sts-1-file-footage-for-40th-anniversary.mp4",
+    "startFrom": 29.84,
+    "focus": {
+     "x": 0.5,
+     "y": 0.5
+    },
+    "grade": {
+     "contrast": 1.1,
+     "saturation": 1.15
+    },
+    "credit": "NASA",
+    "playbackRate": 0.75
+   },
+   "enter": {
+    "type": "none"
+   },
+   "exit": {
+    "type": "none"
+   }
+  },
+  {
+   "id": "b_liftoff",
+   "type": "Video",
+   "at": {
+    "word": 114
+   },
+   "until": {
+    "word": 121
+   },
+   "props": {
+    "src": "assets/broll/nasa-sts-1-file-footage-for-40th-anniversary.mp4",
+    "startFrom": 35.3,
+    "grade": {
+     "contrast": 1.1,
+     "saturation": 1.2
+    },
+    "credit": "NASA"
+   },
+   "enter": {
+    "type": "none"
+   },
+   "exit": {
+    "type": "none"
+   }
+  },
+  {
+   "id": "stat130",
+   "type": "Stat",
+   "at": {
+    "word": 133,
+    "offset": -0.15
+   },
+   "props": {
+    "value": 130,
+    "from": 70,
+    "suffix": " bpm",
+    "label": "heart rate at liftoff",
+    "size": 96,
+    "pos": {
+     "x": 0.05,
+     "y": 0.613,
+     "w": 0.9,
+     "h": 0.08
+    },
+    "bg": "none",
+    "countDur": 0.7
+   },
+   "claims": [
+    "c3"
+   ],
+   "enter": {
+    "type": "scale",
+    "dur": 0.2
+   },
+   "until": {
+    "word": 137
+   }
+  },
+  {
+   "id": "b_ascent",
+   "type": "Video",
+   "at": {
+    "word": 137
+   },
+   "until": {
+    "word": 143
+   },
+   "props": {
+    "src": "assets/broll/nasa-sts-1-file-footage-for-40th-anniversary.mp4",
+    "startFrom": 46.5,
+    "grade": {
+     "contrast": 1.1,
+     "saturation": 1.2
+    },
+    "credit": "NASA"
+   },
+   "enter": {
+    "type": "none"
+   },
+   "exit": {
+    "type": "none"
+   }
+  },
+  {
+   "id": "b_crew",
+   "type": "Video",
+   "at": {
+    "seg": "context"
+   },
+   "until": {
+    "word": 8
+   },
+   "props": {
+    "src": "assets/broll/nasa-sts-1-file-footage-for-40th-anniversary.mp4",
+    "startFrom": 13.4,
+    "dim": 0.25,
+    "grade": {
+     "contrast": 1.08,
+     "saturation": 1.1
+    },
+    "credit": "NASA"
+   },
+   "enter": {
+    "type": "none"
+   },
+   "exit": {
+    "type": "none"
+   }
+  },
+  {
+   "id": "t_date",
+   "type": "Title",
+   "at": {
+    "seg": "context",
+    "offset": 0.15
+   },
+   "until": {
+    "word": 8,
+    "offset": -0.05
+   },
+   "props": {
+    "kicker": "April 12, 1981",
+    "text": "First flight of the Space Shuttle",
+    "size": 88,
+    "pos": {
+     "x": 0.07,
+     "y": 0.36,
+     "w": 0.86,
+     "h": 0.22
+    },
+    "align": "left",
+    "highlight": [
+     "first"
+    ]
+   },
+   "claims": [
+    "c1"
+   ],
+   "track": 30
+  },
+  {
+   "id": "b_landing",
+   "type": "Video",
+   "at": {
+    "word": 17
+   },
+   "until": {
+    "seg": "context",
+    "edge": "end"
+   },
+   "props": {
+    "src": "assets/broll/nasa-sts-1-file-footage-for-40th-anniversary.mp4",
+    "startFrom": 104.5,
+    "grade": {
+     "contrast": 1.1,
+     "saturation": 1.15
+    },
+    "credit": "NASA"
+   },
+   "enter": {
+    "type": "none"
+   },
+   "exit": {
+    "type": "none"
+   }
+  },
+  {
+   "id": "stat6",
+   "type": "Stat",
+   "at": {
+    "word": 298,
+    "offset": -0.12
+   },
+   "until": {
+    "word": 305,
+    "edge": "end"
+   },
+   "props": {
+    "value": 6,
+    "from": 0,
+    "label": "Apollo Moon landings",
+    "sub": "Longest stay on the surface: 75 hours",
+    "source": "NASA NSSDCA; NASA Apollo 17 mission details",
+    "size": 300,
+    "bg": "rgba(7,9,15,0.93)",
+    "pos": {
+     "x": 0.07,
+     "y": 0.16,
+     "w": 0.86,
+     "h": 0.42
+    },
+    "countDur": 0.6
+   },
+   "claims": [
+    "c4"
+   ],
+   "covers": true
+  },
+  {
+   "id": "m2m",
+   "type": "MoonToMars",
+   "at": {
+    "word": 312
+   },
+   "until": {
+    "word": 325,
+    "edge": "end",
+    "offset": 0.25
+   },
+   "props": {
+    "moonAt": 0.3,
+    "marsAt": 2.0
+   },
+   "covers": true,
+   "enter": {
+    "type": "fade",
+    "dur": 0.25
+   }
+  },
+  {
+   "id": "end_bg",
+   "type": "Particles",
+   "at": {
+    "seg": "end"
+   },
+   "dur": 2.2,
+   "props": {
+    "count": 70,
+    "speed": 0.4,
+    "opacity": 0.6
+   },
+   "enter": {
+    "type": "fade",
+    "dur": 0.4
+   }
+  },
+  {
+   "id": "end_card",
+   "type": "Title",
+   "at": {
+    "seg": "end",
+    "offset": 0.1
+   },
+   "dur": 2.1,
+   "props": {
+    "kicker": "STS-1 pilot",
+    "text": "Bob Crippen",
+    "sub": "Interview: NASA Kennedy Space Center, 2021",
+    "size": 110,
+    "rule": true
+   },
+   "exit": {
+    "type": "none"
+   }
+  }
+ ],
+ "captions": {
+  "enabled": true,
+  "style": {
+   "font": "Montserrat",
+   "weight": 800,
+   "size": 70,
+   "highlight": "#FFC53D",
+   "maxWords": 4,
+   "maxChars": 16,
+   "position": 0.722,
+   "stroke": {
+    "color": "#000000",
+    "width": 9
+   }
+  },
+  "auto_emphasis_numbers": true,
+  "hide_during": []
+ },
+ "audio": {
+  "music": [
+   {
+    "path": "assets/music/bed_documentary.wav",
+    "at": 0,
+    "gain_db": -19,
+    "fade_in": 0.8,
+    "fade_out": 2.0
+   }
+  ],
+  "sfx": [
+   {
+    "path": "assets/sfx/riser.wav",
+    "at": {
+     "word": 114
+    },
+    "align": "end",
+    "gain_db": -13
+   },
+   {
+    "path": "assets/sfx/impact.wav",
+    "at": {
+     "word": 114
+    },
+    "gain_db": -9
+   },
+   {
+    "path": "assets/sfx/pop.wav",
+    "at": {
+     "word": 133,
+     "offset": -0.15
+    },
+    "gain_db": -12
+   },
+   {
+    "path": "assets/sfx/whoosh.wav",
+    "at": {
+     "seg": "context"
+    },
+    "align": "peak",
+    "gain_db": -12
+   },
+   {
+    "path": "assets/sfx/pop.wav",
+    "at": {
+     "word": 298,
+     "offset": -0.12
+    },
+    "gain_db": -12
+   },
+   {
+    "path": "assets/sfx/shimmer.wav",
+    "at": {
+     "word": 312
+    },
+    "gain_db": -16
+   },
+   {
+    "path": "assets/sfx/swell.wav",
+    "at": {
+     "seg": "close"
+    },
+    "gain_db": -14
+   },
+   {
+    "path": "assets/sfx/sub_drop.wav",
+    "at": {
+     "seg": "end"
+    },
+    "gain_db": -12
+   }
+  ],
+  "dialogue": {
+   "denoise": "auto"
+  }
+ },
+ "cover": {
+  "title": "My heart rate hit 130",
+  "kicker": "First shuttle flight",
+  "highlight": [
+   "130"
+  ],
+  "src": "assets/broll/nasa-sts-1-file-footage-for-40th-anniversary.mp4",
+  "time": 31.0,
+  "focus": {
+   "x": 0.5,
+   "y": 0.5
+  },
+  "size": 132,
+  "zoom": 1.0
+ },
+ "post": {
+  "title": "The first Space Shuttle flight, in the pilot's words",
+  "description": "Bob Crippen flew Columbia's first mission, STS-1, on April 12, 1981. Forty years later he remembered the last minute of the countdown.",
+  "hashtags": [
+   "#spaceshuttle",
+   "#NASA",
+   "#STS1",
+   "#spacehistory"
+  ]
+ }
+}

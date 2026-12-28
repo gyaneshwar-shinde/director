@@ -1,0 +1,26 @@
+# environments, dependencies, models
+.venv/
+node_modules/
+cache/
+__pycache__/
+*.pyc
+.DS_Store
+
+# secrets
+.env
+.env.*
+
+# working data: footage, renders, per-project files (see examples/ for a curated project)
+projects/
+tests/footage/*.mp4
+!tests/footage/sync_pattern.mp4
+
+# generated at render time
+engine/src/_custom/*
+!engine/src/_custom/.gitkeep
+engine/public
+engine/build/
+engine/out/
+
+# personal creative memory
+profile/feedback.jsonl

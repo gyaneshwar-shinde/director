@@ -1,5 +1,5 @@
 {
- "_doc": "Catalogue of built-in motion-graphics components (engine/src/graphics). These are building blocks, not templates: every look is driven by props + plan.theme. Anything not covered here is written per project as custom/<Name>.tsx (default export React.FC, uses useG() from '../lib/ctx'). Common layer keys: id, type, at (anchor), dur | until (anchor), track (z-order; <0 renders BEHIND the a-roll), enter/exit {type: fade|slide-up|slide-down|slide-left|slide-right|scale|zoom|blur|wipe|wipe-up|none, dur}, claims [claim ids backing any fact shown], covers (true if it hides the speaker). pos accepts: full|safe|top|upper|center|lower|bottom|lower-third|top-half|bottom-half or {x,y,w,h} fractions. bg accepts: none|solid|dim|gradient|blur|card|<css colour>.",
+ "_doc": "Catalogue of built-in motion-graphics components (engine/src/graphics). These are building blocks, not templates: every look is driven by props + plan.theme. Anything not covered here is written per project as custom/<Name>.tsx (default export React.FC, uses useG() from '../lib/ctx'). Common layer keys: id, type, at (anchor), dur | until (anchor), track (z-order; <0 renders BEHIND the a-roll), enter/exit {type: fade|slide-up|slide-down|slide-left|slide-right|scale|zoom|blur|wipe|wipe-up|wipe-left|wipe-down|iris|diagonal|split|blinds|none, dur}, claims [claim ids backing any fact shown], covers (true if it hides the speaker). pos accepts: full|safe|top|upper|center|lower|bottom|lower-third|top-half|bottom-half or {x,y,w,h} fractions. bg accepts: none|solid|dim|gradient|blur|card|<css colour>.",
  "components": {
   "Title": {
    "covers": false,
@@ -73,7 +73,7 @@
   },
   "Video": {
    "covers": true,
-   "props": "src, startFrom(sec), playbackRate, frame(full|card|card-low|pip|top-half|bottom-half|left-half|right-half|{x,y,w,h}), fit, focus{x,y}, kenburns{from{scale,x,y},to{...}}|false, grade{}, dim, credit, shake(px at 1080 wide, 10-30), vignette(0..1), flashIn(0..1)",
+   "props": "src, startFrom(sec), playbackRate, ramp[{t: 0..1 of the layer, speed}] (speed ramp), frame(full|card|card-low|pip|top-half|bottom-half|left-half|right-half|{x,y,w,h}), fit, focus{x,y}, kenburns{from{scale,x,y},to{...}}|false, grade{}, dim, credit, shake(px at 1080 wide, 10-30), vignette(0..1), flashIn(0..1)",
    "use": "B-roll footage. Set covers:false for card/pip/half frames."
   },
   "Image": {
@@ -135,6 +135,74 @@
    "covers": false,
    "props": "src (assets/lottie/*.json), size(width as a fraction of the frame's shorter side; 1.78 fills a 16:9 frame), pos, align, loop, speed, startFrom(sec), fit(natural|stretch), colors{from:to}, tint, opacity, label, bg",
    "use": "A ready-made vector animation: a reaction, a celebration, an illustrated idea. Plays at its true speed."
+  },
+  "Parallax": {
+   "props": "bg (src), fg (cut-out PNG of the subject; without it: plain Ken Burns), layers[{src, depth 0..1}], direction(left|right|up|down|in|out), intensity(0..1), easing, blurBg(px), dim, focus{x,y}, credit",
+   "covers": true
+  },
+  "PaperCutout": {
+   "props": "src, x, y (centre 0..1), w (fraction of width), rotate, edge(px), shadow(0..1), stopmotion(steps/sec, 0 smooth), enter(drop|slide|pop|none), from(left|right|top|bottom), delay(sec), tape, label, treatment(none|mono), color"
+  },
+  "PaperWipe": {
+   "props": "direction(left|right|up|down), color, tooth(0..1), easing, shadow(0..1), seed. A torn sheet crosses the frame; put the cut at the midpoint of this layer"
+  },
+  "Print": {
+   "props": "src, mode(halftone|photocopy|duotone), dot(px), ink, paper, intensity(0..1), frame{x,y,w,h}, fit, focus{x,y}, kenburns{from,to}|false, rotate, credit",
+   "covers": true
+  },
+  "Newspaper": {
+   "props": "masthead, date, headline, deck, highlight[words], image, imageCaption, columns, body[paragraph per column] (grey bars if omitted), pull, rotate, zoom, paper, ink, marker, source, enter(drop|spin|slide|none). Real wording only: back it with a claim id"
+  },
+  "ArticleHighlight": {
+   "props": "src + boxes[{x,y,w,h}] (fractions of the picture) | text + highlight[words], cite, interval(sec), push(zoom), marker, paper, ink, rotate, width(0..1), dimRest"
+  },
+  "Board": {
+   "props": "items[{id, src | text, x, y, w, rotate, label, kind(photo|note|clip), aspect, color}], links[[idA,idB]], interval(sec), surface(dark|cork|paper), string, drift(0..1), title",
+   "covers": true
+  },
+  "Annotate": {
+   "props": "kind(circle|arrow|underline|bracket|box|cross|scribble), target{x,y,w,h}, from{x,y}, label, labelAt{x,y}, color, width, drawDur(sec), delay(sec), easing, boil(redraws/sec, 0 still), size, seed"
+  },
+  "FreezeFrame": {
+   "props": "src (video), time(sec in source), fit, focus{x,y}, zoom, desaturate(0..1), dim, flash(0..1), tint, frame{x,y,w,h}, label, sub, labelPos(top|bottom), credit",
+   "covers": true
+  },
+  "SplitScreen": {
+   "props": "panes[{src (video or image), startFrom, playbackRate, focus{x,y}, label, dim}] (2-4), layout(cols|rows|grid), gap(px), divider, enter(slide|wipe|none), stagger(frames), labelSize",
+   "covers": true
+  },
+  "Typewriter": {
+   "props": "text, cps, delay(sec), caret, font, size, weight, color, highlight[words], pos, align, bg, prefix"
+  },
+  "Scramble": {
+   "props": "text | lines[], dur(sec), delay(sec), charset, font, size, weight, tracking, color, scrambleColor, highlight[words], pos, align, bg"
+  },
+  "MaskReveal": {
+   "props": "text | lines[], direction(left|right|up|down), stagger(frames), dur(sec), easing, block, fill (image src inside the letters), font, size, weight, tracking, color, highlight[whole lines], pos, align, bg"
+  },
+  "Headline": {
+   "props": "kicker, headline, deck, byline, highlight[words], marker(bool), align, size, pos, bg(none|dim|paper|solid), ink, image"
+  },
+  "HeadlineMontage": {
+   "props": "items[{headline, publisher, date, highlight[]}], every(seconds per clipping), highlight[words], layout(pile|column), paper, ink, marker, dim, seed. NEEDS layer `evidence`: one id per item; headlines word for word"
+  },
+  "WordMatch": {
+   "props": "items[{headline, publisher, date}], word(shared by every headline), every(seconds), size, paper, ink, marker. NEEDS layer `evidence`"
+  },
+  "NewsCard": {
+   "props": "mode(headline|summary), publisher, date, headline | summary, quote, highlight[], source, label, variant(card|band|paper), accent, pos(center|upper|lower), dim. NEEDS layer `evidence`"
+  },
+  "DocumentReveal": {
+   "props": "issuer, title, date, kind(report|press release|research paper|filing|order|statement), authors, ref, passage(exact words), highlight[], page, src(licensed scan), focus{x,y}, zoom, rotate, paper, ink, marker, dim. NEEDS layer `evidence`"
+  },
+  "Citation": {
+   "props": "items[{publisher, date, title}] or publisher/date/title, style(tag|list), corner, heading, stagger, bg, color. NEEDS layer `evidence`"
+  },
+  "KeyFigures": {
+   "props": "title, period, rows[{label, value, prefix, suffix, decimals, change, up, note}], bars, source, accent, bg, color, pos. NEEDS layer `claims` or `evidence`"
+  },
+  "MediaLabel": {
+   "props": "kind(archive|reporting|document|illustrative|reconstruction|file), text, date, source, corner"
   }
  },
  "transitions": {

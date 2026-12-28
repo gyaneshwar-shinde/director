@@ -10,7 +10,9 @@ This is a working policy, not legal advice. For paid campaigns, recognisable peo
 |---------|----------------|--------|
 | Public domain, CC0 | yes | allowed; credit is courtesy |
 | CC BY | yes | allowed; **credit is required** (title, author, source, licence) in the post description or on screen |
-| Pexels licence, Pixabay licence | yes | allowed; no credit required; do not present the people shown as endorsing anything; do not resell the clip unaltered |
+| Pexels licence, Pixabay licence, Unsplash licence | yes | allowed; no credit required (Unsplash asks for one where possible); do not present the people shown as endorsing anything; do not resell the file unaltered |
+| A named stock site's own free licence (code `STOCK`: Burst, Kaboompics, Gratisography, Life of Pix…) | per its licence page | allowed only after reading that page on the day; record the licence name and the item page with `$D assets add` |
+| Paid libraries (Storyblocks, Unsplash+, premium tiers) | per the subscription | only when the user authorises it for the job; register as `OWNED` with the subscription and item URL; never use a watermarked preview |
 | Lucide icons (ISC) | yes | allowed; no credit required in a video |
 | Google animated emoji (CC BY 4.0) | yes | allowed; credit required in the post description |
 | Lottie Simple License (free LottieFiles animations, code `LOTTIE`) | yes | allowed, credit encouraged; modified copies of the animation file stay under the same licence; premium marketplace animations have a different licence, so check it |
@@ -31,14 +33,20 @@ $D assets search <slug> --q "…" --kind video|image|audio|lottie [--providers n
 $D assets fetch <slug> --id <provider:id> [--max-height 1080] [--allow-sa]
 $D assets add <slug> --file path --licence OWNED|ORIGINAL|CC-BY|… --source "url or description" --author "…" --title "…"
 $D assets ledger <slug>                               # check + credits text
+$D assets manifest <slug>                             # assets/manifest.csv: source, creator, licence, size, credit
 ```
+
+For pictures, follow `image-sourcing.md`: the libraries to search for each subject, how each one is reached, and the user's twelve standing rules.
 
 | provider | key | content | notes |
 |----------|-----|---------|-------|
 | `nasa` | none | space, science, Earth imagery, archival film | public domain; NASA logos and identifiable astronauts in ads need care |
 | `wikimedia` | none | photographs, diagrams, some video and audio | licence varies per file and is read from the file's own metadata |
 | `archive` | none | Prelinger and other public-domain film, audio | licence is uploader-asserted: sanity-check the item page |
-| `openverse` | none (about 10 anonymous searches a day) | CC images and audio aggregated from many sites | check the original page |
+| `openverse` | none (10 anonymous searches a day; free credentials lift that) | CC images and audio aggregated from many sites | check the original page |
+| `smithsonian`, `nypl`, `bhl`, `rawpixel`, `stocksnap`, `museums` | none | single libraries searched through Openverse (images) | share Openverse's daily limit |
+| `met`, `cleveland`, `wellcome` | none | museum open-access images: art, history, medicine | CC0 or public domain; Wellcome also CC BY |
+| `europeana`, `unsplash`, `flickrcommons` | free API key | European archives; modern photography; library and archive photographs with no known copyright restrictions | `EUROPEANA_API_KEY=`, `UNSPLASH_ACCESS_KEY=`, `FLICKR_API_KEY=` |
 | `ccmixter` | none | CC music | CC music can still trigger Content ID claims; keep the ledger entry as proof |
 | `pexels`, `pixabay` | free API key | modern stock video and photos, the best general b-roll source | put `PEXELS_API_KEY=` / `PIXABAY_API_KEY=` in `DIRECTOR_HOME/.env` |
 | `freesound` | free API key | sound effects and ambiences | `FREESOUND_API_KEY=`; per-file CC licences |
@@ -68,3 +76,7 @@ Media made with generative AI tools (images, video, music, voice) is registered 
 ## Credits
 
 `deliverables/credits.txt` separates required credits from courtesy credits. `post.txt` includes the required ones. If a required credit cannot fit the post, put it on screen (a `SourceTag` or the end card).
+
+## News and archive material
+
+News publishers' articles, pictures and footage are copyrighted: cite them in an original graphic (publication name, date, exact headline or labelled summary), never copy the page or clip. Agency and broadcaster footage (Reuters, AP Archive, BBC, British Pathé) needs a paid licence and the user's say-so. Free authentic film: `--providers newsreel,prelinger,usgov,nasa,wikimedia`. Full table: `news-and-archive.md`.

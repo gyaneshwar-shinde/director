@@ -61,6 +61,10 @@ Only verbatim words from a source you have opened, attributed to the right perso
 - Central claim is false or unsupported: stop and tell the user before building the video around it. This is one of the few cases where you must ask.
 - Never "fix" the speaker by splicing different words together.
 
+## News and archive evidence
+
+What will be *shown* as news or as a document (a headline, a clipping, a report page, a clip) is recorded separately in `research/evidence.json` and confirmed against the publisher's own page. Procedure, commands and integrity rules: `news-and-archive.md`. A significant claim should stand on two independent publishers or one primary document (`$D news verify`).
+
 ## In the deliverables
 
-`citations.md` lists every claim with its evidence; `post.txt` may include a short sources line. Anything stated in the title, description or cover follows the same standard as the video.
+`citations.md` lists every claim with its evidence; `evidence_manifest.csv` lists every report, document and clip shown, with source, date, timestamp, licence and attribution; `post.txt` may include a short sources line. Anything stated in the title, description or cover follows the same standard as the video.

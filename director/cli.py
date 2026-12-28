@@ -93,13 +93,30 @@ def main(argv=None):
     sp.add_argument("--tags", default=""); sp.add_argument("--url", default=""); sp.add_argument("--per", type=int, default=4)
     sp.add_argument("--no-trim", action="store_true"); sp.add_argument("--min-dur", type=float); sp.add_argument("--parts", help="JSON list of sections for arrange"); sp.add_argument("--pick", help="exact Mixkit item numbers from `library browse`, comma separated")
 
+    sp = sub.add_parser("effects", help="effects registry: list, show <id>, kit <profile>, check <project>, preview <project>, plate <project> --file photo.jpg")
+    sp.add_argument("action", choices=["list", "show", "kit", "check", "preview", "plate"]); sp.add_argument("name", nargs="?"); sp.add_argument("--file")
+    sp.add_argument("--family", choices=["documentary", "news", "fast-cut", "filter", "typography", "sound"]); sp.add_argument("--status"); sp.add_argument("--scale", type=float, default=0.4)
+    sp = sub.add_parser("trends", help="dated trend registry: list, add, stale")
+    sp.add_argument("action", choices=["list", "add", "stale"]); sp.add_argument("--q"); sp.add_argument("--source"); sp.add_argument("--url"); sp.add_argument("--published")
+    sp.add_argument("--techniques", nargs="+"); sp.add_argument("--categories", nargs="+"); sp.add_argument("--evidence"); sp.add_argument("--evidence-type", default="editorial opinion")
+    sp.add_argument("--notes"); sp.add_argument("--days", type=int, default=120)
+    sp = sub.add_parser("news", help="news and archive research: search sources, keep the evidence file, check the plan against it")
+    sp.add_argument("action", choices=["sources", "queries", "search", "add", "confirm", "classify", "verify", "check", "manifest", "list"])
+    sp.add_argument("project", nargs="?"); sp.add_argument("--q"); sp.add_argument("--providers"); sp.add_argument("--limit", type=int, default=8)
+    sp.add_argument("--from", dest="date_from"); sp.add_argument("--to", dest="date_to"); sp.add_argument("--country"); sp.add_argument("--claim")
+    sp.add_argument("--hit", type=int); sp.add_argument("--url"); sp.add_argument("--publisher"); sp.add_argument("--date"); sp.add_argument("--headline")
+    sp.add_argument("--kind", default="article"); sp.add_argument("--quote"); sp.add_argument("--timestamp"); sp.add_argument("--asset"); sp.add_argument("--class", dest="media_class")
+    sp.add_argument("--licence"); sp.add_argument("--attribution"); sp.add_argument("--primary", action="store_true"); sp.add_argument("--note"); sp.add_argument("--id"); sp.add_argument("--manual")
+
     sp = sub.add_parser("assets", help="search / preview / fetch licensed media; manage the licence ledger")
-    sp.add_argument("action", choices=["search", "fetch", "ledger", "providers", "add"])
+    sp.add_argument("action", choices=["search", "fetch", "ledger", "providers", "add", "manifest"])
     sp.add_argument("project", nargs="?"); sp.add_argument("--q"); sp.add_argument("--kind", default="video", choices=["video", "image", "audio", "lottie"])
     sp.add_argument("--providers"); sp.add_argument("--limit", type=int, default=8); sp.add_argument("--orientation")
     sp.add_argument("--id", nargs="+"); sp.add_argument("--allow-sa", action="store_true"); sp.add_argument("--sheet", action="store_true")
     sp.add_argument("--file"); sp.add_argument("--licence"); sp.add_argument("--source"); sp.add_argument("--author"); sp.add_argument("--title")
     sp.add_argument("--max-height", type=int, default=1080)
+    sp.add_argument("--topic", choices=["general", "history", "art", "space", "science", "medicine", "nature"], help="images: which family of libraries to search (guessed from --q when omitted)")
+    sp.add_argument("--licence-name"); sp.add_argument("--licence-url")
 
     sp = sub.add_parser("icons", help="find a Lucide icon by meaning")
     sp.add_argument("--q", nargs="+", required=True); sp.add_argument("--limit", type=int, default=10)
@@ -145,6 +162,39 @@ def main(argv=None):
         meta = music_bed(Path(a.out), a.mood, a.dur, a.bpm, a.key, a.seed)
         write_json(Path(a.out).with_suffix(".json"), meta)
         print(json.dumps({k: v for k, v in meta.items() if k != "beats"})); return
+    if cmd == "effects":
+        from . import effects as fxm
+        if a.action == "list":
+            fxm.show_list(a.family, a.status); return
+        if a.action == "show":
+            fxm.show_one(a.name or ""); return
+        if a.action == "kit":
+            fxm.kit(a.name); return
+        from .common import PROJECTS
+        proj = PROJECTS / (a.name or "")
+        if not (proj / "project.json").exists():
+            raise SystemExit(f"no such project: {a.name}")
+        if a.action == "check":
+            res = fxm.check(proj)
+            for level, msg in res:
+                print(f"{level:<5} {msg}")
+            raise SystemExit(1 if any(l == "FAIL" for l, _ in res) else 0)
+        if a.action == "plate":
+            print("cut-out: %s\nbackground: %s" % fxm.plate(proj, a.file or "")); return
+        for p_ in fxm.preview(proj, a.scale):
+            print(p_)
+        return
+    if cmd == "trends":
+        from . import trends as tr
+        if a.action == "list":
+            tr.show(a.q); return
+        if a.action == "add":
+            print(json.dumps(tr.add(a.source, a.url, a.techniques or [], a.categories or [], a.evidence, a.evidence_type, a.published, a.notes), indent=1)); return
+        old = tr.stale(a.days)
+        print(f"{len(old)} entries older than {a.days} days" + (": re-check them against their source before relying on them" if old else ""))
+        for e in old:
+            print(f"  {e['observed']}  {e['source']}  {e['url']}")
+        return
     if cmd == "sheet":
         from .common import media_info
         from .qa import _sheet
@@ -159,6 +209,9 @@ def main(argv=None):
     if cmd == "library":
         from .musiclib_cli import cli as library_cli
         library_cli(a); return
+    if cmd == "news":
+        from .news import cli as news_cli
+        news_cli(a); return
     if cmd == "assets":
         from .assets import cli as assets_cli
         assets_cli(a); return

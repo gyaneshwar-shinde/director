@@ -37,6 +37,10 @@ Read the report. `quality: audible` on a splice, `presence` under 0.8 or `ending
 
 ## Choosing effects
 
+Kinds: whoosh, impact, sub_drop, riser, swell, downlifter, ambience, camera (shutters), paper, ui, click, pop, ding, projector, typing (keyboards), glitch, shimmer, tick, cash. What each is for, and when it distracts: `effects.md` and `$D effects list --family sound`. No downlifter recording is in the library yet: use a recorded riser with `"reverse": true`. The projector kind currently holds tape-reel recordings only.
+
+**Silence is a sound effect.** `audio.silence: [{at, dur, fade, keep_sfx, why}]` takes the music (and effects) out for a beat so the next line lands. Keep it rare (two or three a video) and short (under a second or so).
+
 ```bash
 $D library find --kind sfx --q "whoosh" --n 3 --max-dur 6     # fetch a few real ones (strict: must match every word)
 $D library sfx --kind whoosh                                   # what is already held

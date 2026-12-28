@@ -167,13 +167,17 @@ def analyse(source: str, project: Path | None, name: str | None, max_seconds: fl
              "- Typography of titles/graphics; colour accents; layout grid",
              "- B-roll: how often it covers the speaker, how long each insert lasts, full-frame vs cards/split",
              "- Framing: shot size, headroom, punch-ins (how much, how often), camera movement",
-             "- Transitions between shots (hard cut / whip / zoom / flash / dissolve) from sheet_transitions",
+             "- Transitions between shots (hard cut / whip / zoom / flash / dissolve / mask / paper) from sheet_transitions: which, how often, at what kind of moment",
+             "- Composition: where the subject sits, empty space, where text lives, how layers overlap",
+             "- Motion curves: snap and settle, ease in and out, overshoot or constant drift; how long an entrance takes",
              "- Motion graphics: types used (charts, maps, callouts, icons), density, animation character (snappy / smooth)",
              "- Sound: music genre and energy, sfx on cuts/graphics (listen if needed)",
+             "- Sound placement: what gets a sound and what does not, where the music drops out, whether sound leads or follows the picture",
              "", "## Translate into the plan",
              "- edit.max_pause / jumpcut_zoom from rhythm; entry lengths ~ average shot length",
              "- captions.style from the caption observations; theme colours/fonts from typography + palette",
              "- grade from the colour look; music mood/bpm + sfx plan from audio",
+             "- effects: map each observed category to this skill's own (`director effects list`), with its frequency; set meta.profile",
              "- Reuse techniques only: never copy the reference's footage, music, text, logo or a distinctive sequence shot-for-shot.",
              "", "Sheets:"] + [f"- {s}" for s in sheets]
     (dst / "style_brief.md").write_text("\n".join(brief))

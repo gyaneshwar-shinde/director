@@ -29,11 +29,16 @@ View every sheet and fill in the brief:
 - **Typography and layout:** title style, accent colour, grid, use of cards or full-bleed
 - **B-roll:** how often it covers the speaker, typical insert length, full-frame or card or split
 - **Framing:** shot size, headroom, punch-in size and frequency, camera movement
-- **Transitions:** hard cuts only, or whips, zooms, flashes, dissolves; how often
+- **Transitions:** which categories (hard cut, whip, zoom, flash, dissolve, mask, paper), how often, and at what kind of moment (every cut, chapter changes, beat hits)
+- **Composition:** where the subject sits, how much empty space, where text lives, how layers overlap
+- **Motion curves:** how things move: snap in and settle, ease in and out, overshoot, constant drift; how long an entrance takes
 - **Motion graphics:** kinds used, density, motion character (snappy or smooth, overshoot or linear)
+- **Sound placement:** what gets a sound (cuts, graphics, text) and what does not, where the music drops out, whether sound leads or follows the picture
 - **Sound:** music genre and energy, effects on cuts and graphics (you can measure tempo and loudness but cannot hear timbre; say so if it matters)
 
 ### Translate into the plan
+
+Map what you saw to this skill's own effects (`effects.md`, `$D effects list`): the reference tells you the *category* and the *frequency* ("a whip about every 8 s, at changes of place"), and you build it from your own footage and licensed assets. The result is an original edit in the same manner, never a copy of the reference's shots, text, music or a distinctive sequence.
 
 | observation | plan value |
 |-------------|-----------|

@@ -46,8 +46,42 @@ Defects found and fixed along the way (by the automated checks, the sync test pa
 | Components: Title, KineticText, LowerThird, Stat, Video, Image, Particles, Backdrop, CTA, Quote, List, BarChart, LineChart, Timeline, Comparison, Diagram, Map, ProgressBar, Callout, SourceTag | Verified | each rendered and viewed at least once |
 | Components: LightLeak, Letterbox | Ran | rendered; not clearly visible in the frames sampled |
 | Component: Flash (as a layer) | Untested | |
+| Effects registry (`registry/effects.json`, `director effects list/show/kit`) | Verified | 67 effects in five families plus 10 looks, each with purpose, when to avoid, parameters, clashes, fallback and an honest status |
+| Documentary components: Parallax, PaperCutout, PaperWipe (torn paper), Print (halftone, photocopy, duotone), Newspaper, ArticleHighlight (text and scan), Board, Annotate, FreezeFrame, SplitScreen | Verified | each rendered and looked at in `docs/effects/documentary.jpg`; none has been used in a finished video yet |
+| Depth planes for parallax (`director effects plate`: cut-out + painted-out background) | Verified | one photograph (a rover on open ground); needs macOS. Busy backgrounds will paint out less cleanly |
+| Picture events: snap zoom, crash zoom, whip pan, RGB split, glitch, shake, frame skip | Verified | stills in `docs/effects/fast-cut.jpg`, and an 11.8 s draft video render of the whip, zoom and glitch passage |
+| Mask transitions on layers: iris, diagonal, blinds, split | Verified | stills |
+| Speed ramp on b-roll (`Video.ramp`) | Verified | the rendered frame matches the source frame the ramp maths predicts |
+| Seamless loop (`meta.loop`) | Verified | last frame equals the first; picture only, sound does not loop |
+| Film looks: film-35mm, super-8, vhs, bleach-bypass, monochrome, vintage-archival, teal-orange, dark-investigative, future-tech, selective colour | Verified | stills in `docs/effects/looks.jpg`; selective colour checked on a colour test card (keeps red, drops orange, skin and brown). Not compared against real film stock or tape |
+| Passage looks (`grade.looks`, a look for part of the video) | Verified | used to render all ten looks in one preview |
+| Type effects: Typewriter, Scramble, MaskReveal (plain and picture-filled), Headline | Verified | stills in `docs/effects/typography.jpg` |
+| Effects restraint check (`director effects check`, also inside `qa`) | Verified | 8 planted faults caught (strobing, missing reason, clashing styles, clutter, small type, too many transitions); the four finished films pass |
+| Measured strobing in the finished file (`qa` check `strobing`) | Verified | a 5 Hz test strobe fails, a single flash passes, the delivered UPI film passes |
+| Deliberate silence in the mix (`audio.silence`) | Verified | music stem measured at silence inside the window, unchanged either side |
+| Reversed effect as a downlifter (`sfx.reverse`) | Untested | one line of code; no downlifter recording was found on Mixkit |
+| New sound kinds: ambience, paper, ui, projector, downlifter | Verified (lookup) | ambience, paper and ui find recordings already held; projector holds tape-reel sounds only; downlifter holds none |
+| Preview tests for effects (`director effects preview`) | Verified | 60 stills in four sheets, rendered in about 30 s |
+| Trend registry (`registry/trends.json`, `director trends list/add/stale`) | Verified | 19 dated entries from 7 of the 10 approved sources; refuses unapproved sources and wording that promises results |
+| Trend sources: Motion Array, Behance, TikTok Creative Center trend pages | Not reached | they refuse automated readers or need sign-in; recorded as unreachable with the date |
+| Choosing effects from a brief | Untested | the decision guide and profiles are written; no new video has been made with them yet |
+| News source registry (`registry/news_sources.json`, `director news sources`) | Verified | 27 sources with route, reuse terms and status |
+| News search: Google News, publisher feeds (The Hindu, Indian Express, Economic Times, Mint, Moneycontrol, TechCrunch, BBC), PIB | Verified | live searches returned dated results; feeds hold recent items only |
+| News search: GDELT | Ran | returned articles once, then rate-limited repeated requests during testing |
+| News search: Guardian, NewsAPI, Trove | Untested | written to their published interfaces; each needs a free key |
+| Search queries from claims (`news queries`) | Verified | on the 7 UPI claims; a starting point that needs sharpening by hand |
+| Authentic free film: Universal Newsreels, Prelinger, US government film (`assets search --providers newsreel,prelinger,usgov`) | Verified | one 1958 newsreel found, licence-checked, downloaded and classified |
+| Evidence file, headline confirmation against the publisher's page (`news add/confirm`) | Verified | 3 web pages and 1 PDF confirmed; two wrong titles correctly refused. PDF reading needs macOS |
+| Cross-verification (`news verify`) | Verified | on the UPI claims: flags one claim resting on a single secondary publisher |
+| News graphics: HeadlineMontage, WordMatch, NewsCard (card, paper, band), DocumentReveal, Citation (tag, list), KeyFigures, MediaLabel | Verified | rendered with real, confirmed evidence and looked at (`docs/effects/news.jpg`); none used in a finished video yet |
+| News integrity check (`news check`, also inside `qa`) | Verified | 16 planted faults caught: invented or reworded headline, wrong publisher or date, unconfirmed, missing evidence, unsupported quotation, unlabelled illustration |
+| Evidence manifest (`news manifest`, also written by `export`) | Verified | one CSV written and read back |
+| Licensed footage from BBC, Reuters, AP Archive, British Pathé; British Newspaper Archive | Not wired | paid; discovery and citation only unless the user authorises a licence |
+| Library of Congress, Chronicling America, US National Archives catalogue | By hand | bot check or key; browsed in the browser, never bypassed |
+| Television news excerpts | Not built | no free, reusable source was found; cited in a graphic instead |
 | Named styles: Magazine, Cinema, Blockbuster | Verified | each used for a finished video |
-| Named styles: Red Studio, Dark Stage, Paper Collage, Beat Flash, Outline | Ran | rendered as sections of one finished video, never alone |
+| Named styles: Red Studio, Dark Stage, Beat Flash, Outline | Ran | rendered as sections of one finished video, never alone |
+| Paper Collage without footage (photo cut-outs, charts, counters) | Ran | one finished 60 s video; `photo_cutout.swift` needs macOS and was run on 7 photos |
 | Named style: Quiet Explainer | Ran | test stills only |
 | Asking for the style before editing | Untested | written into the skill; no new footage has been through it yet |
 | Film with no footage of its own (stock clips and text only) | Verified | one 60 s vertical film, QA passed |
@@ -83,7 +117,14 @@ Defects found and fixed along the way (by the automated checks, the sync test pa
 | Rotoscoping of arbitrary objects, object tracking | Not built | |
 | Stabilisation (vid.stab) | Ran | on a static synthetic clip only; not validated on shaky footage |
 | Asset search: NASA, Wikimedia, Openverse, ccMixter, Internet Archive | Verified | licence classification shown per result |
-| Asset fetch with ledger entry | Verified for NASA | fetch from the other keyless providers: untested |
+| Asset fetch with ledger entry | Verified for NASA, Wikimedia, the Met, Cleveland Museum, Wellcome, Europeana | one image each, looked at; Openverse and Internet Archive fetch: untested |
+| Image search by topic across several libraries, ranked, with fallback when one fails | Verified | history and art topics; Wikimedia search down and Openverse over quota were both survived in the test |
+| Image libraries: the Met, Cleveland Museum, Wellcome Collection | Verified | keyless |
+| Europeana | Verified with Europeana's public demo key | needs the user's own free key |
+| Smithsonian, NYPL, BHL, Rawpixel, StockSnap through Openverse | Ran | filter checked by a direct call; Openverse allows 10 anonymous searches a day and the quota ended the test |
+| Unsplash, Flickr Commons | Untested | need free keys; parsing checked against sample replies only |
+| Asset manifest (`assets manifest`, copied into deliverables) | Verified | 6 assets |
+| Libraries with no search service (Library of Congress, Art Institute of Chicago, Getty, NGA, ESO, CERN, USGS, NOAA, CDC, Burst, Kaboompics, Gratisography, Life of Pix, Storyblocks) | Not built | by hand, then `assets add`; see `skill/references/image-sourcing.md` |
 | Pexels, Pixabay, Freesound | Untested | need free API keys in `.env` |
 | Licence gate in QA and export, credits file | Verified | 9 assets, all on record |
 | Research lookups: OpenAlex, Crossref DOI, Wikipedia, World Bank | Verified | each returned correct data |
@@ -100,6 +141,14 @@ Defects found and fixed along the way (by the automated checks, the sync test pa
 | Generative AI media (Higgsfield etc.) | Not wired | documented as an asset source; would spend account credits |
 
 ## Known limits
+
+- The news engine finds and records evidence and blocks graphics that do not match it. It cannot judge whether a summary is fair or whether footage truly shows the event: that stays a reading of the source.
+- Most news is cite-only. Expect original citation graphics far more often than real clips or page scans.
+
+- The new documentary, fast-cut and type effects have been seen in preview renders only. Their first use in a real video should be watched closely.
+- Freeze-frame on reframed speaker footage may sit slightly differently from the live shot.
+- Motion blur exists only inside the whip and crash-zoom effects. Blender and OpenCV-based effects beyond the parallax background are not built.
+- Per-minute effect and sound limits are judgement calls calibrated on this skill's own four finished films.
 
 - Remotion requires a paid company licence for organisations with more than 3 people.
 - Stock b-roll is limited to NASA, Wikimedia, Internet Archive and Openverse until Pexels and Pixabay keys are added.

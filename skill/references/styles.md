@@ -8,7 +8,7 @@ These are techniques. Always use the user's own footage, new words and new layou
 |---|------|----------|----------|----------|---------------------|
 | 1 | **Red Studio** | Red backgrounds, tilting polaroids, typewriter + handwriting | about 42 | founder stories, biographies, "how X did Y" | as a section of a finished video |
 | 2 | **Dark Stage** | Near-black set, one glowing red word per sentence | about 55 | podcast clips, strong opinions | as a section of a finished video |
-| 3 | **Paper Collage** | Kraft paper, B/W cutouts, yellow torn labels, camera through layers | about 29 | history, explainers, essays | as a section of a finished video |
+| 3 | **Paper Collage** | Kraft paper, B/W cutouts, yellow torn labels, camera through layers | about 29 | history, explainers, essays | full video |
 | 4 | **Quiet Explainer** | Calm headline, small captions, photos on white, thin-line diagrams | about 25 | teaching, facts, talking to camera | test stills only |
 | 5 | **Beat Flash** | Title behind the scene, white silhouette flashes, cut on every half-beat | about 85 | travel, recaps, b-roll without speech | as a section of a finished video |
 | 6 | **Outline** | White-outlined person on black, giant word behind the head, tracking lines | about 9 | one powerful quote, 8 to 15 s | as a section of a finished video |
@@ -43,6 +43,7 @@ Clip modes: `gold` (warm grade), `neg`, `bw`, `blue`, `red`.
 **2 Dark Stage.** `bg: stage`, a small cutout standing in the light. Sentence in small sans, word by word; one word in red serif with `glow` 30 or more. For speech, intercut the speaker with 0.5 s `bw` and `blue` inserts. Sounds: low hit on the red word, room tone under the rest.
 
 **3 Paper Collage.** `bg: paper`, cutout in `print`, a huge faded word at `z: .5`, labels at `z: 1.5`. Enter with `whip: 1.6` and a camera that settles (`ease: out`). Draw circles and underlines on. Sounds: page turn, pencil, typewriter.
+Works without footage: openly licensed photos cut out with `swift skill/styles/photo_cutout.swift IN.jpg OUT.png`. Extra `els`: `img` (cut-out PNG: `src,x,y,w,rot,in:up|left|right|pop|none,mode,tint,tm:plain,go`), `photo` (print on a card), `count` (rolling number), `bar`, `pie`, `slip` (receipt), `notes` (drawn paper notes), `qr`. Keep bars to scale, and if a value is too small to draw, say so on screen. Label width is about 0.55 to 0.7 of its size per letter: check that long labels stay inside 1000 px. Do not put a stranger's face beside a claim about their money, health or beliefs.
 
 **4 Quiet Explainer.** Headline in upright serif, pale yellow, held about 3 s over the face. Captions of 1 to 3 words with `chip`. Photos on `white` with nothing else. Diagrams with `grid` on black, one yellow highlight. No shake, no whip. Numbers only from verified claims. Sounds: soft pops, quiet music.
 

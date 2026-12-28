@@ -372,12 +372,51 @@ def resolve(project: Path, plan_path: Path | None = None, write: bool = True) ->
         layers.append({"id": L.get("id", f"L{li}"), "type": typ, "custom": typ in custom and typ not in known,
                        "from": f0, "frames": fr, "track": int(L.get("track", 10 + li)), "props": props,
                        "covers": bool(L.get("covers", catalogue.get("components", {}).get(typ, {}).get("covers", False))),
-                       "claims": L.get("claims", []), "enter": L.get("enter"), "exit": L.get("exit"),
+                       "claims": L.get("claims", []), "evidence": L.get("evidence", []), "enter": L.get("enter"), "exit": L.get("exit"),
                        "behindSubject": bool(L.get("behindSubject"))})
         if L.get("behindSubject"):
             ok = any(sg.get("fg") and sg["from"] < f0 + fr and sg["from"] + sg["frames"] > f0 for sg in tl.spine)
             if not ok:
                 warnings.append(f"{what}: behindSubject needs a subject cut-out for the footage under it; run `director matte <project>` first (it will render in front of the speaker until then)")
+
+    # picture effects on the timeline (snap zoom, whip, glitch ...) and the named film look
+    effects = read_json(REGISTRY / "effects.json", default={})
+    fx_types = effects.get("events", {})
+    fx_events = []
+    for fi, e in enumerate(plan.get("fx", [])):
+        what = f"fx[{fi}] ({e.get('type')})"
+        spec = fx_types.get(e.get("type"))
+        if not spec:
+            errors.append(f"{what}: unknown picture effect. Known: {', '.join(sorted(fx_types))} (registry/effects.json)")
+            continue
+        f0, fr = span(e, what, default_dur=float(spec.get("dur", 0.4)))
+        if spec.get("centred") and e.get("centred", True):      # these straddle a cut: `at` names the cut itself
+            f0 = max(0, f0 - fr // 2)
+        if not e.get("why"):
+            warnings.append(f"{what}: no \"why\" given. Every effect needs a reason (what it tells the viewer); add one or remove the effect")
+        fx_events.append({"type": e["type"], "from": f0, "frames": fr, "why": e.get("why", ""),
+                          **{k: e[k] for k in ("intensity", "direction", "easing", "x", "y", "attack", "seed") if k in e}})
+    def look_fx(name: str, k: float, what: str) -> dict:
+        look = effects.get("looks", {}).get(name)
+        if not look:
+            errors.append(f"{what}: unknown look '{name}'. Known: {', '.join(sorted(effects.get('looks', {})))}")
+            return {}
+        lfx = {n: (round(v * k, 3) if isinstance(v, (int, float)) else v) for n, v in look.get("fx", {}).items()}
+        lg = {}
+        for n, v in look.get("grade", {}).items():
+            neutral = 1.0 if n in ("contrast", "saturation", "gamma") else 0.0
+            lg[n] = [round(0.5 + (c - 0.5) * k, 3) for c in v] if isinstance(v, list) else round(neutral + (v - neutral) * k, 3)
+        return {**lfx, **({"grade": lg} if lg else {})}
+
+    grade = dict(plan.get("grade", {}))
+    if grade.get("look"):                                         # one look for the whole video; lookAmount 0..1.5
+        grade["fx"] = {**look_fx(grade["look"], float(grade.get("lookAmount", 1.0)), "grade.look"), **grade.get("fx", {})}
+    ranges = []
+    for gi, g in enumerate(grade.get("looks", [])):               # a look for one passage only (a flashback, an archive section)
+        what = f"grade.looks[{gi}] ({g.get('look')})"
+        f0, fr = span(g, what, default_dur=3.0)
+        ranges.append({"look": g.get("look"), "from": f0, "frames": fr, "fx": {**look_fx(g.get("look", ""), float(g.get("amount", 1.0)), what), **g.get("fx", {})}})
+    grade["ranges"] = ranges
 
     audio_plan = plan.get("audio", {})
     music, sfx = [], []
@@ -394,6 +433,11 @@ def resolve(project: Path, plan_path: Path | None = None, write: bool = True) ->
             errors.append(f"{what}: file not found: {s['path']}")
         sfx.append({**s, "at": round(max(anchor(s.get("at", 0), what), 0), 3)})
 
+    silences = []
+    for si, z in enumerate(audio_plan.get("silence", [])):
+        t0 = anchor(z.get("at", 0), f"audio.silence[{si}]")
+        silences.append({"at": round(max(t0, 0), 3), "dur": float(z.get("dur", 0.5)), "fade": float(z.get("fade", 0.06)), "keep_sfx": bool(z.get("keep_sfx", False)), "why": z.get("why", "")})
+
     cap = plan.get("captions", {"enabled": True})
     lines = []
     for ci, c in enumerate(cap.get("lines", []) or []):
@@ -404,12 +448,12 @@ def resolve(project: Path, plan_path: Path | None = None, write: bool = True) ->
         "meta": {"title": meta.get("title", pj["title"]), "platform": platform, "width": W, "height": H, "fps": fps,
                  "durationInFrames": tl.frames, "duration": round(total, 3), "safe": meta.get("safe", preset["safe"]),
                  "target_duration": meta.get("target_duration", pj.get("target_duration")), "language": pj.get("language"),
-                 "background": meta.get("background", "#000000")},
+                 "background": meta.get("background", "#000000"), "loop": meta.get("loop", False)},
         "theme": plan.get("theme", {}),
-        "grade": plan.get("grade", {}),
+        "grade": grade, "fx": fx_events,
         "spine": tl.spine, "layers": sorted(layers, key=lambda l: l["track"]),
         "captions": {**{k: v for k, v in cap.items() if k != "lines"}, "lines": lines, "pages": []},
-        "audio": {"music": music, "sfx": sfx, "dialogue": audio_plan.get("dialogue", {}), "mix": audio_plan.get("mix", {}),
+        "audio": {"music": music, "sfx": sfx, "silence": silences, "dialogue": audio_plan.get("dialogue", {}), "mix": audio_plan.get("mix", {}),
                   "fade": edit["audio_fade"]},
         "wordmap": tl.wordmap, "edit": edit,
         "cover": plan.get("cover", {}),

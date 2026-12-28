@@ -329,6 +329,8 @@ def build(project: Path, resolved: dict) -> dict:
     sfx = np.zeros((n, 2), dtype=np.float32)
     for s in aud.get("sfx", []):
         clip = decode(project / s["path"]) * db(float(s.get("gain_db", mixo["sfx_gain_db"])))
+        if s.get("reverse"):                                   # a recorded riser played backwards is a downlifter
+            clip = clip[::-1].copy()
         if "dur" in s:
             clip = _fades(clip[: int(float(s["dur"]) * SR)].copy(), 0.0, min(0.15, float(s["dur"]) / 3))
         # 'peak' alignment: place so the sound's loudest moment lands on the anchor (whoosh/riser into a cut)
@@ -339,6 +341,19 @@ def build(project: Path, resolved: dict) -> dict:
         elif s.get("align") == "end":
             at -= len(clip) / SR
         _place(sfx, clip, at)
+
+    # 4. deliberate silence: the music (and, unless kept, the effects) drops out for a beat so the next moment lands
+    for z in aud.get("silence", []):
+        i0, i1, fd = int(z["at"] * SR), int((z["at"] + z["dur"]) * SR), max(int(z.get("fade", 0.06) * SR), 1)
+        g = np.ones(n, dtype=np.float32)
+        g[max(i0, 0):min(i1, n)] = 0.0
+        a0, a1 = max(i0 - fd, 0), max(i0, 0)
+        g[a0:a1] = np.linspace(1, 0, a1 - a0, dtype=np.float32)
+        b0, b1 = min(i1, n), min(i1 + fd, n)
+        g[b0:b1] = np.linspace(0, 1, b1 - b0, dtype=np.float32)
+        music *= g[:, None]
+        if not z.get("keep_sfx"):
+            sfx *= g[:, None]
 
     write_wav(mixdir / "music.wav", music)
     write_wav(mixdir / "sfx.wav", sfx)

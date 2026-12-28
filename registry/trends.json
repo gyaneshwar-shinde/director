@@ -1,0 +1,666 @@
+{
+ "_doc": "Dated trend registry. Each entry records what one page from an approved source says about current editing formats, when it was read, and what kind of evidence it offers. Evidence is restated in our own words with figures copied exactly; none of it shows that a technique performs, and nothing here may be used to promise reach or virality. `director trends list|add|stale`.",
+ "approved_sources": [
+  "TikTok Creative Center",
+  "Instagram Reels",
+  "YouTube Shorts",
+  "CapCut",
+  "Adobe",
+  "Storyblocks",
+  "Motion Array",
+  "Mixkit",
+  "Behance",
+  "Vimeo"
+ ],
+ "evidence_types": {
+  "platform statement": "the platform or vendor says so about its own product",
+  "editorial opinion": "a forecast or advice article; no measurement",
+  "usage count shown on page": "a number displayed on the page, copied exactly, meaning as stated there",
+  "none": "no supporting evidence given"
+ },
+ "rules": [
+  "Record only what the page says; never estimate or invent a number.",
+  "Never write that a technique causes or guarantees views.",
+  "Re-read an entry's source before relying on it once it is older than about four months (`director trends stale`).",
+  "A trend is a reason to consider an effect, never a reason on its own to use it: the story still has to need it."
+ ],
+ "method": "Evidence strings are paraphrases, not verbatim quotes (copyright limit on quoting). Every figure in them is copied exactly as the page showed it. Page text was read through an automated fetch-and-summarise tool, except the two TikTok PDFs, whose extracted text was read directly.",
+ "entries": [
+  {
+   "id": "storyblocks-2027-video-trends-guide",
+   "source": "Storyblocks",
+   "url": "https://www.storyblocks.com/guides/video-trends",
+   "published": null,
+   "techniques": [
+    "oversized bold typography and text animation",
+    "layered visuals with playful textures",
+    "low-key moody lighting with deeper midtones",
+    "Y2K palette (chrome, neon, icy blue) with early-internet-style motion graphics",
+    "direct flash look",
+    "letterboxing and non-standard aspect ratios",
+    "slower-paced wide shots",
+    "film-like colour grading",
+    "stop motion and other handmade practical effects",
+    "nostalgic sound design",
+    "showing the making-of process"
+   ],
+   "categories": [
+    "advertising",
+    "brand",
+    "vlog",
+    "story-driven",
+    "fashion",
+    "horror-inspired"
+   ],
+   "evidence_type": "editorial opinion",
+   "evidence": "Names six trends for 2027 (three visual, one hybrid, two content). Its only statistic is a cited 2023 Columbia Business School study: AI-labelled art valued 62% less than human-made art.",
+   "notes": "Page heading says it is the 2027 guide; no publication date is shown, only a 2026 copyright footer, and the trends are forecasts by the vendor rather than measured results.",
+   "observed": "2026-12-28",
+   "maps_to": [
+    "kinetic-type",
+    "stop-motion-collage",
+    "editorial-headline",
+    "film-grain"
+   ]
+  },
+  {
+   "id": "storyblocks-2026-year-in-review",
+   "source": "Storyblocks",
+   "url": "https://www.storyblocks.com/resources/blog/2026-year-in-review-trend-predictions",
+   "published": "12.01.26 (last updated 12.11.26)",
+   "techniques": [
+    "mixed-media collage animation with layered elements",
+    "dreamcore look (hazy, lo-fi, pixelated, slightly off colours, distortion)",
+    "extreme or unusual camera angles and POV placement",
+    "continuous single shot",
+    "stylised everyday scenes",
+    "synthetic organic textures"
+   ],
+   "categories": [
+    "music video",
+    "brand content",
+    "creator video",
+    "product",
+    "documentary"
+   ],
+   "evidence_type": "editorial opinion",
+   "evidence": "The page scores its own 2026 predictions at a success rate of 75%; this is a self-assessment, not audience data.",
+   "notes": "A vendor looking back at which of its predicted 2026 looks showed up in real work, with collage animation and dreamcore described as visible in music videos, brand and creator content.",
+   "observed": "2026-12-28",
+   "maps_to": [
+    "stop-motion-collage",
+    "paper-cutout"
+   ]
+  },
+  {
+   "id": "storyblocks-video-production-trends",
+   "source": "Storyblocks",
+   "url": "https://www.storyblocks.com/resources/news/video-production-trends",
+   "published": "10.11.24 (last updated 04.30.26)",
+   "techniques": [
+    "framing and cropping for 9:16 from the start",
+    "cutdowns built from the main edit that work out of context",
+    "reusable library of motion elements, lower thirds and music",
+    "templates and stock footage as standard practice",
+    "AI-assisted audio repair, captioning and versioning",
+    "human-controlled pacing"
+   ],
+   "categories": [
+    "brand",
+    "marketing",
+    "social cutdowns"
+   ],
+   "evidence_type": "editorial opinion",
+   "evidence": "Cites a third-party Wyzowl survey: 63% of video marketers already use AI tools to create marketing videos.",
+   "notes": "Mostly about workflow rather than visual style; the figure is a survey of marketers, not a measure of how any technique performs.",
+   "observed": "2026-12-28",
+   "maps_to": [
+    "word-captions",
+    "lower-third"
+   ]
+  },
+  {
+   "id": "adobe-express-2026-social-trends",
+   "source": "Adobe",
+   "url": "https://www.adobe.com/express/learn/blog/2026-social-media-trends",
+   "published": "12/12/2025",
+   "techniques": [
+    "spontaneous, unpolished look",
+    "story-driven clips rather than flashy edits",
+    "attention hook in the first seconds",
+    "day-in-the-life and behind-the-scenes formats",
+    "captions carrying search keywords",
+    "re-cutting one piece differently per platform",
+    "short clips leading to long-form",
+    "human editing for tone with AI for automation"
+   ],
+   "categories": [
+    "short-form social",
+    "product",
+    "long-form",
+    "education"
+   ],
+   "evidence_type": "editorial opinion",
+   "evidence": "States that 24% of people search directly on social platforms instead of Google, attributed on the page to Forbes.",
+   "notes": "Published before 2026 as a forecast; says nothing about colour, transitions or sound.",
+   "observed": "2026-12-28",
+   "maps_to": [
+    "word-captions",
+    "jump-cut"
+   ]
+  },
+  {
+   "id": "adobe-blog-four-creative-trends-2026",
+   "source": "Adobe",
+   "url": "https://blog.adobe.com/en/publish/2025/12/09/four-creative-trends-define-marketing-2026",
+   "published": "12-09-2025",
+   "techniques": [
+    "sound-led video including ASMR",
+    "hyper-textural close-up imagery",
+    "first-person POV shots",
+    "analog and tactile textures",
+    "surreal maximalist visuals",
+    "deliberately unpolished design"
+   ],
+   "categories": [
+    "food and beverage",
+    "beauty",
+    "travel",
+    "B2B",
+    "local brands"
+   ],
+   "evidence_type": "editorial opinion",
+   "evidence": "Attributes to Adobe's 2026 Creative Trends Report that 70 percent of consumer decisions are driven by emotion.",
+   "notes": "A vendor forecast about creative direction; it does not describe transitions, captions or colour grades.",
+   "observed": "2026-12-28",
+   "maps_to": [
+    "sfx-ambience",
+    "analog-noise"
+   ]
+  },
+  {
+   "id": "adobe-express-design-trends-2027",
+   "source": "Adobe",
+   "url": "https://www.adobe.com/express/learn/blog/design-trends-2027",
+   "published": "12/17/2026",
+   "techniques": [
+    "handwritten annotations, circles, arrows and doodles over photos",
+    "tactile close-ups paired with sound effects",
+    "warm tones such as honey and terracotta",
+    "condensed, monospace and hand-cut-looking type, stretched, stacked or cropped",
+    "retro psychedelic saturated graphics",
+    "time-lapses and process reels showing work being made",
+    "scanned print and analog objects mixed into digital posts",
+    "recurring custom icons and motifs across a feed"
+   ],
+   "categories": [
+    "food",
+    "beauty",
+    "lifestyle",
+    "travel recap",
+    "events",
+    "social posts"
+   ],
+   "evidence_type": "editorial opinion",
+   "evidence": "Lists 10 design trends for 2027 and gives no statistics.",
+   "notes": "A graphic-design forecast with a few video mentions (time-lapse, process reels, sound-paired close-ups); useful for annotation and paper-style looks.",
+   "observed": "2026-12-28",
+   "maps_to": [
+    "hand-drawn-annotation",
+    "halftone",
+    "photocopy",
+    "paper-cutout"
+   ]
+  },
+  {
+   "id": "capcut-latest-editing-trends-2026",
+   "source": "CapCut",
+   "url": "https://www.capcut.com/help/latest-capcut-editing-trends",
+   "published": "Mar 30, 2026",
+   "techniques": [
+    "one-click AI templates that sync clips, music and transitions",
+    "cinematic colour grading with slow zooms",
+    "slow motion combined with speed ramps (velocity edits)",
+    "beat-synced cuts",
+    "glitch effects with fast cuts",
+    "mini-vlog storytelling with captions and voiceover",
+    "reusing and remixing popular templates",
+    "aesthetic filters with minimal transitions"
+   ],
+   "categories": [
+    "vlog",
+    "lifestyle",
+    "dance",
+    "montage",
+    "day-in-my-life"
+   ],
+   "evidence_type": "editorial opinion",
+   "evidence": null,
+   "notes": "A CapCut help page listing eight editing styles it calls current in 2026, with no numbers behind any of them.",
+   "observed": "2026-12-28",
+   "maps_to": [
+    "speed-ramp",
+    "beat-sync",
+    "glitch",
+    "word-captions"
+   ]
+  },
+  {
+   "id": "capcut-trending-transitions-2026",
+   "source": "CapCut",
+   "url": "https://www.capcut.com/help/capcut-transitions",
+   "published": "Mar 30, 2026",
+   "techniques": [
+    "velocity (speed-ramp) transitions",
+    "beat-sync transitions",
+    "glitch and digital distortion transitions",
+    "cinematic fades and smooth zoom-ins",
+    "AI-generated transitions",
+    "swipe, spin and motion transitions",
+    "before/after transformation transitions",
+    "slow motion with motion blur"
+   ],
+   "categories": [
+    "cinematic reels",
+    "montage",
+    "dance",
+    "storytelling",
+    "lifestyle",
+    "fashion",
+    "travel"
+   ],
+   "evidence_type": "editorial opinion",
+   "evidence": null,
+   "notes": "The page calls velocity edits one of the biggest transition styles on CapCut in 2026 but offers no figures; first fetch timed out and the single retry succeeded.",
+   "observed": "2026-12-28",
+   "maps_to": [
+    "speed-ramp",
+    "beat-sync",
+    "glitch",
+    "motion-blur"
+   ]
+  },
+  {
+   "id": "capcut-hooks-first-3-seconds",
+   "source": "CapCut",
+   "url": "https://www.capcut.com/create/short-form-video-hooks-first-3-second-patterns",
+   "published": "Jun 18, 2026",
+   "techniques": [
+    "hook in seconds 0-3 and clear promise by seconds 3-5",
+    "starting mid-action",
+    "showing the payoff first",
+    "caption-led hook with a 3-8 word text overlay",
+    "text overlays that do not repeat the voiceover word for word",
+    "few transitions, with one in the hook",
+    "muted and sound-on check of the first five seconds",
+    "captions kept off faces and products",
+    "background audio kept under the voice",
+    "cutting logo intros and greetings"
+   ],
+   "categories": [
+    "education",
+    "tutorial",
+    "product",
+    "creator commentary",
+    "faceless explainer"
+   ],
+   "evidence_type": "editorial opinion",
+   "evidence": null,
+   "notes": "Practical opening-seconds advice from a vendor. The page gives two figures attributed only to unnamed sources; they are not recorded here because they cannot be traced.",
+   "observed": "2026-12-28",
+   "maps_to": [
+    "word-captions",
+    "kinetic-type"
+   ]
+  },
+  {
+   "id": "capcut-algorithm-changes-2026",
+   "source": "CapCut",
+   "url": "https://www.capcut.com/create/short-form-video-algorithm-changes-2026",
+   "published": "Jun 12, 2026",
+   "techniques": [
+    "planning the hook before editing",
+    "opening on the result or the problem instead of a logo",
+    "on-screen text, speech and written caption saying the same thing",
+    "large readable captions checked by hand for names, line breaks and timing",
+    "avoiding heavy effects and constant transitions",
+    "trimming for a tighter payoff",
+    "re-checking safe zones and removing other platforms' stickers",
+    "muted review on a phone",
+    "clear next step in the final frame"
+   ],
+   "categories": [
+    "creator short-form",
+    "education",
+    "product demo",
+    "marketing"
+   ],
+   "evidence_type": "editorial opinion",
+   "evidence": "Gives worked examples only, such as a 45-second talking-head clip cut to 28 seconds; no performance figures for any technique.",
+   "notes": "Argues for restraint: clarity, readable captions and a planned opening matter more than decoration.",
+   "observed": "2026-12-28",
+   "maps_to": [
+    "word-captions"
+   ]
+  },
+  {
+   "id": "capcut-seamless-transitions",
+   "source": "CapCut",
+   "url": "https://www.capcut.com/create/seamless-video-transitions-ai-short-form-editing",
+   "published": "Aug 11, 2026",
+   "techniques": [
+    "cutting on motion peaks",
+    "matching movement across a cut (hand, pan, head turn, object)",
+    "changing camera angle by about 30 degrees or more between shots",
+    "audio bridges: voiceover starting before the cut, music bed continuing across scenes",
+    "sound effect landing on the transition point",
+    "B-roll covering jump cuts",
+    "captions used as a timing tool",
+    "keyframes and masks for motion paths",
+    "colour and exposure matching between shots",
+    "limiting flashing"
+   ],
+   "categories": [
+    "talking head",
+    "product demo",
+    "tutorial",
+    "explainer",
+    "marketing"
+   ],
+   "evidence_type": "editorial opinion",
+   "evidence": "States flashing should stay under three flashes in one second, and suggests an angle change of about 30 degrees or more.",
+   "notes": "Favours invisible, continuity-based cuts over preset transitions and warns that chaotic fast edits can reduce understanding.",
+   "observed": "2026-12-28",
+   "maps_to": [
+    "match-cut",
+    "j-cut",
+    "l-cut",
+    "mask-transition",
+    "sfx-whoosh"
+   ]
+  },
+  {
+   "id": "capcut-best-edits-2026-templates",
+   "source": "CapCut",
+   "url": "https://www.capcut.com/explore/best-edits-of-2026",
+   "published": null,
+   "techniques": [
+    "slow-motion templates",
+    "year-versus-year before/after comparison",
+    "year-end recap from photos and clips",
+    "photo slideshow and photo collage templates",
+    "transition templates"
+   ],
+   "categories": [
+    "personal recap",
+    "year-end",
+    "music-led edits"
+   ],
+   "evidence_type": "usage count shown on page",
+   "evidence": "Template cards show counts from 1.8M (top card) down to 11.3K; two cards named for slow motion show 288.7K and 276.2K. The page does not label what the counts measure.",
+   "notes": "A template gallery, so it shows what is being offered and picked up on CapCut at year end; the counts are unlabelled and most template names are song titles.",
+   "observed": "2026-12-28",
+   "maps_to": [
+    "speed-ramp",
+    "split-screen"
+   ]
+  },
+  {
+   "id": "tiktok-aunz-creative-starter-pack-2026",
+   "source": "TikTok",
+   "url": "https://ads.tiktok.com/business/library/AUNZ_Creative_Starter_Pack_TakeItToTikTok.pdf",
+   "published": null,
+   "techniques": [
+    "hook in the first 3-6 seconds",
+    "hook, body, close structure ending on a call to action",
+    "vertical 9:16 above 720p, at least 10 seconds long",
+    "sound-on design: music for rhythm, voiceover for detail, ASMR or action sounds",
+    "attention triggers after the hook: music, on-screen text, transitions, emojis, movement",
+    "suspense hook built with text overlays",
+    "quick 1-2 second clips each with a short on-screen caption",
+    "side-by-side split-screen reveal",
+    "smartphone-shot, people-led footage",
+    "modular edits that swap hooks, calls to action and music",
+    "refreshing creative about every two weeks"
+   ],
+   "categories": [
+    "advertising",
+    "fashion and beauty",
+    "home and living",
+    "professional services"
+   ],
+   "evidence_type": "platform statement",
+   "evidence": "States 90% of users say sound is vital to the TikTok experience (citing 2021 Kantar research) and that 90% of ad recall impact is captured within 6 seconds (citing a 2020 TikTok analysis).",
+   "notes": "A 2026-titled advertiser playbook with timed sample video templates; the supporting studies it cites date from 2020 to 2025, and the advice is aimed at ads rather than organic or documentary work.",
+   "observed": "2026-12-28",
+   "maps_to": [
+    "split-screen",
+    "kinetic-type",
+    "licensed-music",
+    "word-captions"
+   ]
+  },
+  {
+   "id": "instagram-edits-video-effects",
+   "source": "Instagram",
+   "url": "https://edits.instagram.com/blog/video-effects/",
+   "published": "Aug 19, 2026",
+   "techniques": [
+    "clip in and out animation effects (named examples: Glitch Out, Particles In, Displace)",
+    "opacity blending of stickers, text and captions into footage",
+    "restyling a clip's look from a preset or text prompt"
+   ],
+   "categories": [
+    "Reels",
+    "short-form"
+   ],
+   "evidence_type": "platform statement",
+   "evidence": "Announces 15 in and out animation effects, listed as available on iOS; the restyle feature is limited to select countries.",
+   "notes": "A feature announcement for Instagram's Edits app, reached by redirect from creators.instagram.com; it shows what tools exist, not how widely they are used.",
+   "observed": "2026-12-28",
+   "maps_to": [
+    "glitch"
+   ]
+  },
+  {
+   "id": "instagram-edits-bilingual-captions",
+   "source": "Instagram",
+   "url": "https://edits.instagram.com/blog/multi-language-captions/",
+   "published": "Aug 19, 2026",
+   "techniques": [
+    "bilingual captions with automatic translation into a second language",
+    "lyric captions generated from the chosen music and styled like captions",
+    "finding audio by mood",
+    "extracting audio from a video or importing an audio file"
+   ],
+   "categories": [
+    "Reels",
+    "short-form",
+    "multilingual"
+   ],
+   "evidence_type": "platform statement",
+   "evidence": "Bilingual captions are stated as available in 15 languages, including English, Hindi, Gujarati, Bengali and Kannada.",
+   "notes": "A feature announcement reached by redirect from creators.instagram.com; relevant to English and Hindi caption work, with no usage figures.",
+   "observed": "2026-12-28",
+   "maps_to": [
+    "word-captions"
+   ]
+  },
+  {
+   "id": "youtube-made-on-youtube-2026",
+   "source": "YouTube",
+   "url": "https://blog.youtube/news-and-events/innovation-youtube-era-made-on-viewers-creators/",
+   "published": "Sep 23, 2026",
+   "techniques": [
+    "conversational AI editing that builds a first draft from a prompt",
+    "automatic trimming of pauses",
+    "reordering clips for pacing",
+    "manual override at any point",
+    "testing alternative cuts of the same video",
+    "Shorts organised into seasons and episodes for series and microdramas"
+   ],
+   "categories": [
+    "Shorts",
+    "series",
+    "microdrama",
+    "long-form"
+   ],
+   "evidence_type": "platform statement",
+   "evidence": "Says creators can A/B test up to three different cuts, and that more than 20 million videos are uploaded to the platform every day.",
+   "notes": "Official product announcements; they show the platform building tools around pause removal, pacing and episodic Shorts, not evidence of how those edits perform.",
+   "observed": "2026-12-28",
+   "maps_to": [
+    "jump-cut"
+   ]
+  },
+  {
+   "id": "youtube-help-enhance-shorts",
+   "source": "YouTube",
+   "url": "https://support.google.com/youtube/answer/16215842?hl=en&co=GENIE.Platform%3DiOS",
+   "published": null,
+   "techniques": [
+    "automatic captions with editable font and colour",
+    "syncing clips to the beat of the music",
+    "split-screen layouts",
+    "green-screen background from a photo or video",
+    "text-to-speech narration and voiceover",
+    "filters and effects",
+    "align overlay of the previous frame for lining up the next clip",
+    "recording speed control",
+    "separate volume levels for music, original audio and voiceover"
+   ],
+   "categories": [
+    "Shorts"
+   ],
+   "evidence_type": "platform statement",
+   "evidence": "Lists split-screen ratios of 50-50, 70-30 and 30-70 and Shorts import lengths of 15 or 60 seconds.",
+   "notes": "A Help Centre page with no date beyond a 2026 footer; it documents which editing tools Shorts ships with, which is availability rather than popularity.",
+   "observed": "2026-12-28",
+   "maps_to": [
+    "beat-sync",
+    "split-screen",
+    "word-captions"
+   ]
+  },
+  {
+   "id": "youtube-create-app",
+   "source": "YouTube",
+   "url": "https://www.youtube.com/creators/create/youtube-create-app/",
+   "published": null,
+   "techniques": [
+    "one-tap automatic captions",
+    "AI auto-trim and arrangement of clips",
+    "audio cleanup to remove background noise",
+    "filters, effects and transitions",
+    "royalty-free music and sound-effect library"
+   ],
+   "categories": [
+    "Shorts",
+    "creator video"
+   ],
+   "evidence_type": "platform statement",
+   "evidence": null,
+   "notes": "Product page for the YouTube Create app; the fetched text was truncated, so this list may be incomplete, and it gives no exact numbers.",
+   "observed": "2026-12-28",
+   "maps_to": [
+    "word-captions"
+   ]
+  },
+  {
+   "id": "vimeo-staff-pick-criteria",
+   "source": "Vimeo",
+   "url": "https://vimeo.com/blog/post/how-to-get-a-vimeo-staff-pick",
+   "published": "November 14, 2023 (updated September 25, 2025)",
+   "techniques": [
+    "no specific editing technique named",
+    "selection criteria: originality of style and story",
+    "craft in picture and sound",
+    "storytelling that pulls the viewer in"
+   ],
+   "categories": [
+    "short film",
+    "documentary",
+    "animation"
+   ],
+   "evidence_type": "platform statement",
+   "evidence": "Says the Staff Picks channel holds over 15,000 videos and that curators do not choose films for expected virality.",
+   "notes": "A useful counterweight: Vimeo's curators say they select on quality, originality and storytelling, not on trends.",
+   "observed": "2026-12-28",
+   "maps_to": []
+  }
+ ],
+ "not_recorded": [
+  {
+   "id": "tiktok-next-2026-trend-report",
+   "reason": "the file carries a no-redistribution notice and is about audience themes, not editing"
+  },
+  {
+   "id": "instagram-edits-creative-copilot",
+   "reason": "names no editing technique"
+  },
+  {
+   "id": "vimeo-best-of-the-year-2026",
+   "reason": "names no film technique"
+  },
+  {
+   "id": "mixkit-free-video-templates",
+   "reason": "a catalogue index, not a trend observation"
+  }
+ ],
+ "unreachable": [
+  {
+   "source": "TikTok Creative Center",
+   "url": "https://ads.tiktok.com/business/creativecenter/inspiration/popular/hashtag/pc/en",
+   "reason": "page needs JavaScript (only navigation and a log-in button came back; no trend data)",
+   "tried": "2026-12-28"
+  },
+  {
+   "source": "TikTok (creative advertising guide)",
+   "url": "https://ads.tiktok.com/business/en/guides/what-is-ad-creative-guide",
+   "reason": "not found (server answered HTTP 451, unavailable for legal reasons)",
+   "tried": "2026-12-28"
+  },
+  {
+   "source": "Motion Array",
+   "url": "https://motionarray.com/learn/motion-design/news/",
+   "reason": "bot check (HTTP 403 to an automated reader)",
+   "tried": "2026-12-28"
+  },
+  {
+   "source": "Motion Array",
+   "url": "https://motionarray.com/learn/",
+   "reason": "bot check (HTTP 403 to an automated reader)",
+   "tried": "2026-12-28"
+  },
+  {
+   "source": "Behance",
+   "url": "https://www.behance.net/gallery/238193083/2026-Graphic-Design-Trends",
+   "reason": "bot check (HTTP 403 to an automated reader)",
+   "tried": "2026-12-28"
+  },
+  {
+   "source": "Behance",
+   "url": "https://www.behance.net/search/projects/collage%20motion?locale=en_US",
+   "reason": "bot check (HTTP 403 to an automated reader)",
+   "tried": "2026-12-28"
+  },
+  {
+   "source": "Mixkit (blog)",
+   "url": "https://mixkit.co/blog/",
+   "reason": "not found (the address served the Mixkit homepage; no blog or trend articles located)",
+   "tried": "2026-12-28"
+  },
+  {
+   "source": "Storyblocks (2027 guide landing page)",
+   "url": "https://www.storyblocks.com/resources/guides/video-trends-guide",
+   "reason": "not found (page loads but holds only a download teaser with no trend detail; the full guide was read at /guides/video-trends)",
+   "tried": "2026-12-28"
+  },
+  {
+   "source": "YouTube (test features and experiments thread)",
+   "url": "https://support.google.com/youtube/thread/18138167/youtube-test-features-and-experiments?hl=en",
+   "reason": "page needs JavaScript (only title and navigation came back; experiment list was cut off)",
+   "tried": "2026-12-28"
+  }
+ ]
+}

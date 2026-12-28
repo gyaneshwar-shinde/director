@@ -64,6 +64,8 @@ Cuts are placed automatically at the quietest point between words (ASR boundarie
 
 ## 6. Assets
 
+Pictures: follow `image-sourcing.md` (a standing user rule). Search several libraries chosen for the subject with `$D assets search <slug> --q "…" --kind image [--topic history|art|space|science|medicine|nature|general] --sheet`, view the sheet, fetch, and keep the manifest.
+
 For each idea that the picture should support, search, look, then fetch:
 
 ```bash
@@ -78,6 +80,8 @@ Nothing suitable and licensable? Generate it: a custom animated component, a cha
 
 ## 7. Design
 
+**Decide before decorating** (`effects.md`): read the script, footage, emotional arc, audience, platform and length; set `meta.profile`; pick one look, one family of transition and the few effects the turning points need, each with its `why`. `$D effects kit <profile>` gives a shortlist and the limits. If the brief asks for something current, read `trends.md` and `$D trends list` first.
+
 Add layers, captions, audio and grade. Then preview stills, not video:
 
 ```bash
@@ -87,6 +91,8 @@ $D frames <slug> --at 1.5 9.8 14.6 30.2 --scale 0.5      # qa/stills/frame_NNNNN
 Look at every graphic at its fully-revealed frame and every distinct layout. Check: text inside safe zones, nothing over the face, captions not colliding with graphics, contrast, spelling, consistent type and colour. Fix and re-run until the stills are right. This is far cheaper than discovering layout problems in a render.
 
 ## 8. Render and QA
+
+Run `$D effects check <slug>` before the first render: it catches strobing, pile-ups, clashing styles, clutter and effects with no stated reason while they are still cheap to fix. `qa` repeats it and also measures strobing in the finished file.
 
 ```bash
 $D render <slug> --draft        # half resolution, a few seconds per 10 s of video
@@ -127,3 +133,7 @@ Only record what the user actually said or approved. Label your own inferences a
 ## Multiple sources
 
 Sources are A, B, C in the order given to `init`. Each a-roll entry takes `"src": "B"`. Word anchors take `"src"` too. For a two-camera recording, cut between sources on sentence boundaries; for separate takes, pick the best take of each line using the retake flags in the transcript.
+
+## News and archive research (phase 4, factual videos)
+
+After the claims are written: `$D news queries`, `news search`, record what you will show with `news add`, `news confirm` each headline against its publisher, `news verify` for claims resting on one source, classify every picture and clip (`news classify`). Before render: `$D news check`. Details: `news-and-archive.md`.

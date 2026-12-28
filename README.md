@@ -40,12 +40,41 @@ bin/director qa myvideo
 bin/director render myvideo && bin/director qa myvideo && bin/director cover myvideo && bin/director export myvideo
 ```
 
-Optional free API keys for better stock footage and sound effects go in `.env` at this folder's root:
+Optional free API keys for better stock footage, pictures and sound effects go in `.env` at this folder's root:
 
 ```
 PEXELS_API_KEY=
 PIXABAY_API_KEY=
+UNSPLASH_ACCESS_KEY=
+EUROPEANA_API_KEY=
+FLICKR_API_KEY=
+OPENVERSE_CLIENT_ID=
+OPENVERSE_CLIENT_SECRET=
 FREESOUND_API_KEY=
+```
+
+Pictures come from many libraries, chosen by subject (museums for art, archives for history, NASA for space, stock sites for modern life), with every licence checked and recorded. See [skill/references/image-sourcing.md](skill/references/image-sourcing.md).
+
+### Effects, chosen for a reason
+
+A registry of 67 effects and 10 film looks ([registry/effects.json](registry/effects.json)): documentary (parallax, paper cut-outs, torn paper, newspaper, article highlighting, investigation board, hand-drawn marks, freeze-frames), fast-cut (snap and crash zooms, whip pans, speed ramps, glitch, RGB split, split screen, loops), film looks (35mm, Super 8, VHS, bleach bypass, archive, teal-orange and more), type (typewriter, scramble, masked reveal, editorial headline) and sound (including deliberate silence). Each entry says what it is for and when to leave it out. The skill picks a few per video from the script and footage, states a reason for each, and a check blocks strobing and flags clutter. Previews: [docs/effects/](docs/effects/). Guide: [skill/references/effects.md](skill/references/effects.md).
+
+```bash
+bin/director effects list
+bin/director effects kit documentary
+bin/director effects check <project>
+bin/director trends list
+```
+
+### News and archive evidence
+
+For factual videos the skill researches the record behind the script: it searches news indexes and publisher feeds, finds primary documents, pulls authentic public-domain film (newsreels, government film, NASA), and keeps an evidence file tying every headline, document and clip to a claim, a publisher, a date and a licence. Headlines are confirmed against the publisher's own page before they can be shown. News publishers' pages and footage are cited in original graphics (headline montage, news card, document reveal, citations), never copied, and nothing is fabricated. Previews: [docs/effects/news.jpg](docs/effects/news.jpg). Guide: [skill/references/news-and-archive.md](skill/references/news-and-archive.md).
+
+```bash
+bin/director news sources
+bin/director news search <project> --q "..." --from 2026-12-01
+bin/director news confirm <project> --id e1
+bin/director news check <project>
 ```
 
 ### Editing styles

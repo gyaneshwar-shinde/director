@@ -140,6 +140,11 @@ def export(project: Path, render: str | None = None) -> Path:
     (out / "credits.txt").write_text(credits(project, r))
     if ledger_path(project).exists():
         shutil.copy2(ledger_path(project), out / "licence_ledger.json")
+        from .assets import manifest as asset_manifest
+        shutil.copy2(asset_manifest(project), out / "asset_manifest.csv")
+        from .news import evidence as news_evidence, manifest as evidence_manifest
+        if news_evidence(project):                                  # every headline, clip and document shown, tied to its claim, source and licence
+            shutil.copy2(evidence_manifest(project), out / "evidence_manifest.csv")
     if (project / "research" / "claims.json").exists():
         (out / "citations.md").write_text(citations(project))
         shutil.copy2(project / "research" / "claims.json", out / "claims.json")

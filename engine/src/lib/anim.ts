@@ -4,7 +4,9 @@ export const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as co
 export const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 export const easeOut = Easing.out(Easing.cubic);
 export const easeInOut = Easing.inOut(Easing.cubic);
-export const easeOutExpo = Easing.out(Easing.exp);
+const expoOut = Easing.out(Easing.exp);
+/** Exponential ease-out that lands exactly on 1 (the raw curve stops at 0.999, which made counters end a fraction short of the true figure). */
+export const easeOutExpo = (t: number) => (t >= 1 ? 1 : expoOut(t));
 export const easeOutBack = Easing.out(Easing.back(1.6));
 
 /** 0..1 progress between two frames with easing. */
@@ -44,12 +46,19 @@ export const envelope = (frame: number, total: number, fps: number, enter?: Ente
     else if (type === 'blur') filter += ` blur(${inv * 18}px)`;
     else if (type === 'wipe') clipPath = `inset(0 ${inv * 100}% 0 0)`;
     else if (type === 'wipe-up') clipPath = `inset(${inv * 100}% 0 0 0)`;
+    else if (type === 'wipe-left') clipPath = `inset(0 0 0 ${inv * 100}%)`;
+    else if (type === 'wipe-down') clipPath = `inset(0 0 ${inv * 100}% 0)`;
+    else if (type === 'iris') clipPath = `circle(${k * 75}% at 50% 50%)`;
+    else if (type === 'diagonal') clipPath = `polygon(0 0, ${k * 200}% 0, 0 ${k * 200}%)`;
+    else if (type === 'split') clipPath = `inset(${inv * 50}% 0 ${inv * 50}% 0)`;
+    else if (type === 'blinds') clipPath = `polygon(${[0, 1, 2, 3, 4, 5].map((i) => `0 ${i * 16.67}%, 100% ${i * 16.67}%, 100% ${i * 16.67 + k * 16.67}%, 0 ${i * 16.67 + k * 16.67}%`).join(', ')})`;
   };
   apply(eType, a, 1);
   if (frame > total - xDur) apply(xType, b, -1);
-  const hard = eType === 'wipe' || eType === 'wipe-up';
+  const MASKS = ['wipe', 'wipe-up', 'wipe-left', 'wipe-down', 'iris', 'diagonal', 'split', 'blinds'];
+  const hard = MASKS.includes(eType);
   return {
-    opacity: Math.min(hard ? 1 : a, xType === 'wipe' ? 1 : b),
+    opacity: Math.min(hard ? 1 : a, MASKS.includes(xType) && xType !== 'wipe-up' ? 1 : b),      // wipe-up exits keep their fade, as before
     transform: transform || undefined,
     filter: filter || undefined,
     clipPath,

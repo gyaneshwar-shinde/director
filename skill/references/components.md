@@ -48,6 +48,45 @@ Every data component must carry `claims: [...]` on its layer and normally a `sou
 | `Callout` | `text`, `target{x,y}`, `label{x,y}`, `ring`, `color` | point at something in frame |
 | `LightLeak`, `Flash`, `Letterbox` | see catalogue | accents on a cut, a beat hit, a cinematic passage |
 
+## Documentary and editorial
+
+Chosen for a purpose, from `references/effects.md`; previews of each in `docs/effects/`.
+
+| type | props | use |
+|------|-------|-----|
+| `Parallax` | `bg`, `fg` (cut-out the same size as the photo), or `layers[{src, depth}]`; `direction` (left, right, up, down, in, out), `intensity`, `easing`, `blurBg`, `dim`, `focus`, `credit` | 2.5D depth from one still. `$D effects plate` makes `bg` and `fg`. Without `fg` it is a plain Ken Burns move |
+| `PaperCutout` | `src`, `x`, `y`, `w`, `rotate`, `edge`, `shadow`, `stopmotion` (poses per second, 0 smooth), `enter` (drop, slide, pop, none), `from`, `delay`, `tape`, `label`, `labelAt`, `labelColor`, `treatment`, `color` | a figure cut out of paper; several make a stop-motion collage |
+| `PaperWipe` | `direction`, `color`, `tooth`, `easing`, `shadow`, `seed`; give the layer a `why` | torn-paper transition: place the layer so the cut falls at its midpoint (0.6 to 0.9 s long) |
+| `Print` | `src`, `mode` (halftone, photocopy, duotone), `dot`, `ink`, `paper`, `intensity`, `frame`, `fit`, `focus`, `kenburns`, `rotate`, `credit` | press photograph, photocopied evidence, two-ink print |
+| `Newspaper` | `masthead`, `date`, `headline`, `deck`, `highlight[]`, `image`, `imageCaption`, `columns`, `body[]`, `pull`, `rotate`, `zoom`, `paper`, `ink`, `marker`, `source`, `enter` | a front page with the headline marked. Real, sourced wording only (add `claims`); never a real paper's masthead on invented text. Body copy is grey bars unless `body` is given |
+| `ArticleHighlight` | `src` + `boxes[{x,y,w,h}]`, or `text` + `highlight[]`; `cite`, `interval`, `push`, `marker`, `paper`, `ink`, `rotate`, `width`, `dimRest` | marks the exact lines in a real document or scan |
+| `Board` | `items[{id, src or text, x, y, w, rotate, label, kind, aspect, color}]`, `links[[a,b]]`, `interval`, `surface` (dark, cork, paper), `string`, `drift`, `title` | investigation board; every string is a claim that two things are linked |
+| `Annotate` | `kind` (circle, arrow, underline, bracket, box, cross, scribble), `target{x,y,w,h}`, `from{x,y}`, `label`, `labelAt`, `color`, `width`, `drawDur`, `delay`, `easing`, `boil`, `size`, `seed` | hand-drawn marks that draw themselves |
+| `FreezeFrame` | `src`, `time`, `fit`, `focus`, `zoom`, `desaturate`, `dim`, `flash`, `tint`, `frame`, `label`, `sub`, `labelPos`, `credit` | stops a clip on one frame to name or explain; add `Annotate` on top. On reframed speaker footage the frozen frame may sit slightly differently from the live shot |
+| `SplitScreen` | `panes[{src, startFrom, playbackRate, focus, label, dim}]` (2 to 4, video or image), `layout` (cols, rows, grid), `gap`, `divider`, `enter`, `stagger`, `labelSize` | comparison, or two things at once |
+| `Typewriter` | `text`, `cps`, `delay`, `caret`, `font`, `size`, `weight`, `color`, `highlight[]`, `pos`, `align`, `bg`, `prefix` | text typed out: dates, searches, messages |
+| `Scramble` | `text` or `lines[]`, `dur`, `delay`, `charset`, `font`, `size`, `weight`, `tracking`, `color`, `scrambleColor`, `highlight[]`, `pos`, `align`, `bg` | scrambled letters resolving into words |
+| `MaskReveal` | `text` or `lines[]`, `direction`, `stagger`, `dur`, `easing`, `block`, `fill` (picture inside the letters), `font`, `size`, `weight`, `tracking`, `color`, `highlight[]`, `pos`, `align`, `bg` | a block wipes across and leaves the title behind |
+| `Headline` | `kicker`, `headline`, `deck`, `byline`, `highlight[]`, `marker`, `align`, `size`, `pos`, `bg` (none, dim, paper, solid), `ink`, `image` | magazine-style chapter opener |
+
+`Video` also takes `ramp: [{t, speed}]` (t from 0 to 1 along the layer) for a speed ramp on b-roll. Any layer's `enter` / `exit` can be a mask: `iris`, `diagonal`, `split`, `blinds`, `wipe`, `wipe-left`, `wipe-up`, `wipe-down`.
+
+## News and evidence
+
+Original graphics that cite a real report or document. Every one needs `"evidence": ["e1", …]` on the layer (ids from `research/evidence.json`); QA refuses wording, publisher or date that does not match, and headlines that have not been confirmed. Full rules: `news-and-archive.md`. Previews: `docs/effects/news.jpg`.
+
+| Type | What it is | Props |
+|---|---|---|
+| `HeadlineMontage` | real headlines as paper clippings landing in turn | `items[{headline, publisher, date, highlight[]}]`, `every` (s), `highlight[]`, `layout` (pile, column), `paper`, `ink`, `marker`, `dim`, `seed` |
+| `WordMatch` | headlines cut so one shared word never moves | `items[{headline, publisher, date}]`, `word`, `every`, `size`, `paper`, `ink`, `marker` |
+| `NewsCard` | one report: exact headline, or a labelled summary | `mode` (headline, summary), `publisher`, `date`, `headline` or `summary`, `quote`, `highlight[]`, `source`, `label`, `variant` (card, band, paper), `accent`, `pos`, `dim` |
+| `DocumentReveal` | a report, release, filing or paper; pushes in on one passage | `issuer`, `title`, `date`, `kind`, `authors`, `ref`, `passage` (exact words), `highlight[]`, `page`, `src` (licensed scan), `focus{x,y}`, `zoom`, `rotate`, `paper`, `ink`, `marker`, `dim` |
+| `Citation` | source tag while a fact is shown, or a closing list | `items[{publisher, date, title}]` or `publisher`/`date`/`title`, `style` (tag, list), `corner`, `heading`, `stagger`, `bg`, `color` |
+| `KeyFigures` | rows from a filing or official table, counted up | `title`, `period`, `rows[{label, value, prefix, suffix, decimals, change, up, note}]`, `bars`, `source`, `accent`, `pos` (needs `claims` or `evidence`) |
+| `MediaLabel` | says what the picture is | `kind` (archive, reporting, document, illustrative, reconstruction, file), `text`, `date`, `source`, `corner` |
+
+`highlight` entries may be single words or phrases ("24.72 Billion"); a phrase marks only where its words appear together. `Newspaper` takes the publication's name as `masthead` (plain type, never its logo) and also needs `evidence`.
+
 ## Custom components
 
 For anything not listed: an animated explainer, a bespoke diagram, a 2.5D scene, a logo sting, a data story. Write `projects/<slug>/custom/<Name>.tsx`:

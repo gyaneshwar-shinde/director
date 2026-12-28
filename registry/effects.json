@@ -1,0 +1,1690 @@
+{
+ "_doc": "Effects registry for the Adaptive Cinematic Editing engine. One entry per effect: what it is for, when not to use it, how to call it, what it clashes with and what to fall back to. `director effects list|show|kit|check|preview` read this file. Choose effects by purpose from here; never add one without a reason.",
+ "status_key": {
+  "verified": "built in this skill and seen working in a preview render (docs/effects/)",
+  "built": "built, not yet seen in a preview render",
+  "existing": "part of the skill before this registry and used in finished videos",
+  "technique": "an editing decision made with existing tools, not a separate effect",
+  "partial": "available in a limited form; see fallback",
+  "not_built": "not available"
+ },
+ "rules": {
+  "flashes_per_second_max": 3,
+  "min_seconds_between_heavy": 0.5,
+  "max_overlays_default": 3,
+  "flash_sources": [
+   "Flash",
+   "glitch",
+   "flash transition",
+   "flashIn",
+   "FreezeFrame flash"
+  ],
+  "principles": [
+   "Every effect has a stated reason (the `why` key): what it tells or makes the viewer feel.",
+   "One look per video. One family of transition per video, two at most.",
+   "Heavy effects (weight 3) mark turning points; they are not texture.",
+   "If removing an effect loses nothing, remove it.",
+   "Never dress modern or generated pictures as real historical records.",
+   "No more than three flashes in any one second."
+  ],
+  "sound_moment": "sound effects within 0.4 s of each other count as one moment (a layered hit is one sound to the ear)",
+  "calibration": "The per-minute limits are guidance, set just above what this skill's finished and accepted videos use; they catch pile-ups, they are not targets.",
+  "news_evidence": "News graphics (family news) need evidence: every headline, clipping, document and citation lists `evidence` ids from research/evidence.json, confirmed against the publisher's page. See skill/references/news-and-archive.md."
+ },
+ "events": {
+  "snapzoom": {
+   "dur": 0.5,
+   "centred": false,
+   "weight": 1,
+   "params": "intensity, easing, x, y (zoom centre), attack(frames)"
+  },
+  "crashzoom": {
+   "dur": 0.4,
+   "centred": true,
+   "weight": 2,
+   "params": "intensity, x, y"
+  },
+  "whip": {
+   "dur": 0.4,
+   "centred": true,
+   "weight": 2,
+   "params": "intensity, direction(left|right|up|down)"
+  },
+  "rgbsplit": {
+   "dur": 0.3,
+   "centred": false,
+   "weight": 2,
+   "params": "intensity, easing"
+  },
+  "glitch": {
+   "dur": 0.3,
+   "centred": false,
+   "weight": 3,
+   "params": "intensity, seed",
+   "flash": true
+  },
+  "shake": {
+   "dur": 0.5,
+   "centred": false,
+   "weight": 2,
+   "params": "intensity"
+  },
+  "frameskip": {
+   "dur": 0.6,
+   "centred": false,
+   "weight": 2,
+   "params": "intensity (how many frames each pose is held)"
+  }
+ },
+ "looks": {
+  "film-35mm": {
+   "name": "35mm film",
+   "purpose": "A soft, expensive, human feel: interviews, portraits, memory, essay films.",
+   "avoid": "Screen recordings, data-heavy explainers, anything that must look crisp and current.",
+   "grade": {
+    "contrast": 1.08,
+    "saturation": 0.94,
+    "temperature": 0.06,
+    "fade": 0.03,
+    "shadowTint": [
+     0.46,
+     0.52,
+     0.56
+    ],
+    "highlightTint": [
+     0.56,
+     0.52,
+     0.44
+    ]
+   },
+   "fx": {
+    "grain": 0.14,
+    "halation": 0.35,
+    "weave": 0.25,
+    "vignette": 0.28
+   },
+   "status": "verified",
+   "preview": "docs/effects/looks.jpg"
+  },
+  "super-8": {
+   "name": "Super 8 home movie",
+   "purpose": "Nostalgia, childhood, a remembered past, a personal aside.",
+   "avoid": "Whole videos (tiring past a few shots); real archive footage that already has its own age.",
+   "grade": {
+    "contrast": 1.12,
+    "saturation": 1.12,
+    "temperature": 0.22,
+    "fade": 0.07,
+    "lift": 0.02,
+    "highlightTint": [
+     0.6,
+     0.52,
+     0.4
+    ]
+   },
+   "fx": {
+    "grain": 0.26,
+    "halation": 0.55,
+    "weave": 0.9,
+    "dust": 0.7,
+    "flicker": 0.8,
+    "gate": 0.8,
+    "vignette": 0.45
+   },
+   "status": "verified",
+   "preview": "docs/effects/looks.jpg"
+  },
+  "vhs": {
+   "name": "VHS tape",
+   "purpose": "The 80s and 90s, found footage, surveillance, a 'this was recorded' feeling.",
+   "avoid": "Text-heavy graphics (colour fringing hurts small type); serious historical photographs.",
+   "grade": {
+    "contrast": 0.95,
+    "saturation": 1.2,
+    "fade": 0.06,
+    "tint": 0.05,
+    "shadowTint": [
+     0.5,
+     0.46,
+     0.6
+    ]
+   },
+   "fx": {
+    "chroma": 0.7,
+    "scanlines": 0.6,
+    "noise": 0.5,
+    "vignette": 0.2,
+    "weave": 0.15
+   },
+   "status": "verified",
+   "preview": "docs/effects/looks.jpg"
+  },
+  "bleach-bypass": {
+   "name": "Bleach bypass",
+   "purpose": "Harsh, gritty, drained: conflict, hardship, tension.",
+   "avoid": "Food, travel, beauty, anything meant to feel warm.",
+   "grade": {
+    "contrast": 1.3,
+    "saturation": 0.45,
+    "fade": 0.02
+   },
+   "fx": {
+    "grain": 0.12,
+    "vignette": 0.25
+   },
+   "status": "verified",
+   "preview": "docs/effects/looks.jpg"
+  },
+  "monochrome": {
+   "name": "Black and white",
+   "purpose": "Timelessness, focus on faces and form, unifying mismatched footage.",
+   "avoid": "When colour carries the information (maps, charts, products).",
+   "grade": {
+    "saturation": 0,
+    "contrast": 1.15
+   },
+   "fx": {
+    "grain": 0.12
+   },
+   "status": "verified",
+   "preview": "docs/effects/looks.jpg"
+  },
+  "vintage-archival": {
+   "name": "Vintage archive",
+   "purpose": "Making modern b-roll sit beside real archive material; a clearly-marked look back.",
+   "avoid": "Passing modern footage off as real historical footage. Never use it to fake an archive record.",
+   "grade": {
+    "saturation": 0.18,
+    "contrast": 1.05,
+    "temperature": 0.3,
+    "fade": 0.1,
+    "highlightTint": [
+     0.62,
+     0.54,
+     0.4
+    ],
+    "shadowTint": [
+     0.52,
+     0.48,
+     0.42
+    ]
+   },
+   "fx": {
+    "grain": 0.22,
+    "dust": 0.6,
+    "flicker": 0.5,
+    "weave": 0.5,
+    "vignette": 0.4
+   },
+   "status": "verified",
+   "preview": "docs/effects/looks.jpg"
+  },
+  "teal-orange": {
+   "name": "Teal and orange",
+   "purpose": "Blockbuster polish; skin tones pop against cool backgrounds. Travel, trailers, lifestyle.",
+   "avoid": "Documentary material where natural colour matters; footage with no skin tones.",
+   "grade": {
+    "contrast": 1.1,
+    "saturation": 1.1,
+    "shadowTint": [
+     0.36,
+     0.52,
+     0.6
+    ],
+    "highlightTint": [
+     0.66,
+     0.52,
+     0.38
+    ]
+   },
+   "fx": {
+    "vignette": 0.2
+   },
+   "status": "verified",
+   "preview": "docs/effects/looks.jpg"
+  },
+  "dark-investigative": {
+   "name": "Dark investigative",
+   "purpose": "Crime, corruption, exposés, anything uncovered: cool, low, heavy.",
+   "avoid": "Upbeat or instructional videos; footage that is already underexposed.",
+   "grade": {
+    "exposure": -0.25,
+    "contrast": 1.22,
+    "saturation": 0.6,
+    "temperature": -0.12,
+    "shadowTint": [
+     0.42,
+     0.5,
+     0.56
+    ],
+    "fade": 0.02
+   },
+   "fx": {
+    "vignette": 0.5,
+    "grain": 0.12
+   },
+   "status": "verified",
+   "preview": "docs/effects/looks.jpg"
+  },
+  "future-tech": {
+   "name": "Futuristic technology",
+   "purpose": "AI, science, software, the near future: cool, clean, glowing.",
+   "avoid": "History, nature, human-interest stories.",
+   "grade": {
+    "contrast": 1.12,
+    "saturation": 0.9,
+    "temperature": -0.3,
+    "shadowTint": [
+     0.38,
+     0.5,
+     0.66
+    ],
+    "highlightTint": [
+     0.46,
+     0.56,
+     0.62
+    ]
+   },
+   "fx": {
+    "bloom": 0.5,
+    "chroma": 0.25,
+    "vignette": 0.25
+   },
+   "status": "verified",
+   "preview": "docs/effects/looks.jpg"
+  },
+  "selective-red": {
+   "name": "Selective colour (red kept)",
+   "purpose": "One object carries the meaning: everything else goes grey. Change fx.selective.keep to red, green, blue, yellow, orange or teal.",
+   "avoid": "More than one short sequence per video; faces (skin goes partly grey and looks ill).",
+   "grade": {
+    "contrast": 1.1
+   },
+   "fx": {
+    "selective": {
+     "keep": "red",
+     "amount": 1
+    },
+    "vignette": 0.2
+   },
+   "status": "verified",
+   "preview": "docs/effects/looks.jpg"
+  }
+ },
+ "profiles": {
+  "documentary": {
+   "for": "History, biography, long explainer, essay film",
+   "shot_len": [
+    3.0,
+    7.0
+   ],
+   "motion": "low to medium",
+   "transitions": "cuts and dissolves; one family of paper or archive transition at chapter changes",
+   "heavy_per_min": 4,
+   "transition_kinds": 2,
+   "overlays": 3,
+   "looks": [
+    "film-35mm",
+    "vintage-archival",
+    "monochrome",
+    "dark-investigative"
+   ],
+   "reach_for": [
+    "ken-burns",
+    "parallax",
+    "newspaper",
+    "article-highlight",
+    "animated-map",
+    "timeline",
+    "lower-third",
+    "hand-drawn-annotation",
+    "editorial-headline",
+    "l-cut",
+    "silence",
+    "sfx-ambience",
+    "news-card",
+    "document-reveal",
+    "source-citation",
+    "media-label"
+   ],
+   "sound_moments_per_min": 24
+  },
+  "investigative": {
+   "for": "Exposés, crime, corruption, mysteries",
+   "shot_len": [
+    2.5,
+    6.0
+   ],
+   "motion": "medium, deliberate",
+   "transitions": "hard cuts; sparing glitch or flash on revelations",
+   "heavy_per_min": 5,
+   "transition_kinds": 2,
+   "overlays": 3,
+   "looks": [
+    "dark-investigative",
+    "bleach-bypass",
+    "monochrome"
+   ],
+   "reach_for": [
+    "investigative-board",
+    "article-highlight",
+    "photocopy",
+    "freeze-frame",
+    "typewriter",
+    "scramble-text",
+    "hand-drawn-annotation",
+    "sfx-shutter",
+    "sfx-keyboard",
+    "silence",
+    "news-card",
+    "document-reveal",
+    "source-citation",
+    "media-label"
+   ],
+   "sound_moments_per_min": 28
+  },
+  "explainer": {
+   "for": "Talking-head education, how-it-works, business and tech explainers",
+   "shot_len": [
+    1.8,
+    4.5
+   ],
+   "motion": "medium",
+   "transitions": "cuts and punch-ins; whoosh-backed graphic entrances",
+   "heavy_per_min": 8,
+   "transition_kinds": 2,
+   "overlays": 3,
+   "looks": [
+    "film-35mm",
+    "teal-orange",
+    "future-tech"
+   ],
+   "reach_for": [
+    "jump-cut",
+    "punch-in",
+    "word-captions",
+    "keyword-highlight",
+    "animated-chart",
+    "animated-counter",
+    "snap-zoom",
+    "split-screen",
+    "animated-annotation",
+    "sfx-whoosh",
+    "sfx-ui",
+    "news-card",
+    "document-reveal",
+    "source-citation",
+    "media-label"
+   ],
+   "sound_moments_per_min": 36
+  },
+  "fast-cut": {
+   "for": "Hype reels, sport, product, travel montage, music-led edits",
+   "shot_len": [
+    0.5,
+    2.0
+   ],
+   "motion": "high",
+   "transitions": "beat-synced cuts with whips, crash zooms and flashes on the strong beats",
+   "heavy_per_min": 14,
+   "transition_kinds": 3,
+   "overlays": 2,
+   "looks": [
+    "teal-orange",
+    "vhs",
+    "future-tech"
+   ],
+   "reach_for": [
+    "beat-sync",
+    "whip-pan",
+    "crash-zoom",
+    "speed-ramp",
+    "rgb-split",
+    "glitch",
+    "kinetic-type",
+    "match-cut",
+    "smash-cut",
+    "seamless-loop",
+    "sfx-impact",
+    "sfx-whoosh"
+   ],
+   "sound_moments_per_min": 70
+  },
+  "trailer": {
+   "for": "Cinematic trailers and teasers",
+   "shot_len": [
+    0.8,
+    3.0
+   ],
+   "motion": "builds from low to high",
+   "transitions": "dips to black, flashes on hits, a held silence before the final card",
+   "heavy_per_min": 8,
+   "transition_kinds": 2,
+   "overlays": 2,
+   "looks": [
+    "teal-orange",
+    "film-35mm",
+    "bleach-bypass"
+   ],
+   "reach_for": [
+    "kinetic-type",
+    "masked-reveal",
+    "sfx-riser",
+    "sfx-impact",
+    "sfx-downlifter",
+    "silence",
+    "speed-ramp",
+    "smash-cut"
+   ],
+   "sound_moments_per_min": 70
+  },
+  "calm": {
+   "for": "Reflective essays, wellness, quiet storytelling, portraits",
+   "shot_len": [
+    4.0,
+    9.0
+   ],
+   "motion": "low",
+   "transitions": "cuts and slow dissolves only",
+   "heavy_per_min": 2,
+   "transition_kinds": 1,
+   "overlays": 2,
+   "looks": [
+    "film-35mm",
+    "super-8",
+    "monochrome"
+   ],
+   "reach_for": [
+    "ken-burns",
+    "parallax",
+    "editorial-headline",
+    "word-captions",
+    "l-cut",
+    "sfx-ambience",
+    "silence"
+   ],
+   "sound_moments_per_min": 12
+  },
+  "collage": {
+   "for": "Paper, handmade and stop-motion explainers without footage",
+   "shot_len": [
+    2.0,
+    5.0
+   ],
+   "motion": "medium, stepped",
+   "transitions": "torn paper at chapters, camera whips between scenes",
+   "heavy_per_min": 6,
+   "transition_kinds": 2,
+   "overlays": 4,
+   "looks": [
+    "film-35mm"
+   ],
+   "reach_for": [
+    "paper-cutout",
+    "stop-motion-collage",
+    "torn-paper",
+    "halftone",
+    "newspaper",
+    "hand-drawn-annotation",
+    "animated-counter",
+    "sfx-paper"
+   ],
+   "sound_moments_per_min": 55
+  }
+ },
+ "effects": [
+  {
+   "id": "ken-burns",
+   "family": "documentary",
+   "name": "Ken Burns move",
+   "status": "existing",
+   "use": "Image / Video prop kenburns{from{scale,x,y},to{...}}",
+   "params": "from, to (scale, x, y), duration = layer length",
+   "purpose": "Gives a still photograph life and directs the eye to one part of it.",
+   "avoid": "Moving toward nothing in particular; opposite directions on back-to-back stills.",
+   "weight": 1,
+   "clashes": [],
+   "fallback": "",
+   "preview": ""
+  },
+  {
+   "id": "parallax",
+   "family": "documentary",
+   "name": "2.5D parallax",
+   "status": "verified",
+   "use": "layer type Parallax; `director effects plate <slug> --file photo.jpg` makes the cut-out and the painted-out background",
+   "params": "direction, intensity, easing, blurBg, dim, focus",
+   "purpose": "Depth from a single still: the subject separates from the background, so an old photograph feels present.",
+   "avoid": "Photos with no clear subject; more than two or three per minute.",
+   "weight": 2,
+   "clashes": [],
+   "fallback": "Without a cut-out it moves the photo as one plane (ken-burns). The plate tool needs macOS; elsewhere supply a cut-out PNG the same size as the photo.",
+   "preview": "docs/effects/documentary.jpg"
+  },
+  {
+   "id": "paper-cutout",
+   "family": "documentary",
+   "name": "Paper cut-out",
+   "status": "verified",
+   "use": "layer type PaperCutout",
+   "params": "x, y, w, rotate, edge, shadow, stopmotion, enter, from, delay, tape, label, color",
+   "purpose": "A person or object lifted out as a paper figure: playful, handmade, good for explaining who or what.",
+   "avoid": "Solemn subjects; real people in a way that mocks them.",
+   "weight": 1,
+   "clashes": [],
+   "fallback": "",
+   "preview": "docs/effects/documentary.jpg"
+  },
+  {
+   "id": "stop-motion-collage",
+   "family": "documentary",
+   "name": "Stop-motion collage",
+   "status": "verified",
+   "use": "several PaperCutout layers with stopmotion 6-10, or the Paper Collage style (skill/styles/Scene.tsx)",
+   "params": "stopmotion (poses per second), per-piece delay",
+   "purpose": "A handmade, tactile scene assembled piece by piece; makes abstract subjects friendly.",
+   "avoid": "Mixing with slick digital effects (glitch, RGB split) in the same passage.",
+   "weight": 2,
+   "clashes": [
+    "glitch",
+    "rgb-split"
+   ],
+   "fallback": "",
+   "preview": ""
+  },
+  {
+   "id": "torn-paper",
+   "family": "documentary",
+   "name": "Torn-paper transition",
+   "status": "verified",
+   "use": "layer type PaperWipe, centred on the cut",
+   "params": "direction, color, tooth, easing, shadow, seed, duration 0.6-0.9 s",
+   "purpose": "Turns the page between chapters of a paper or archive-styled film.",
+   "avoid": "Every cut. Use at chapter changes only, two or three per video.",
+   "weight": 3,
+   "clashes": [
+    "glitch",
+    "whip-pan"
+   ],
+   "fallback": "A plain cut or a dip.",
+   "preview": "docs/effects/documentary.jpg"
+  },
+  {
+   "id": "newspaper",
+   "family": "documentary",
+   "name": "Newspaper animation",
+   "status": "verified",
+   "use": "layer type Newspaper",
+   "params": "masthead, date, headline, deck, highlight, image, columns, pull, rotate, zoom, paper, ink, marker, enter",
+   "purpose": "Shows that something was reported, and when. The headline carries the fact.",
+   "avoid": "Invented headlines or mastheads of real papers. Real wording needs a claim id; body text is drawn as grey bars.",
+   "weight": 2,
+   "clashes": [],
+   "fallback": "",
+   "preview": "docs/effects/documentary.jpg"
+  },
+  {
+   "id": "article-highlight",
+   "family": "documentary",
+   "name": "Article highlighting",
+   "status": "verified",
+   "use": "layer type ArticleHighlight (scan + boxes, or text + highlight)",
+   "params": "src, boxes, text, highlight, cite, interval, push, marker, rotate, width, dimRest",
+   "purpose": "Points at the exact sentence in a real document, so the viewer reads the evidence themselves.",
+   "avoid": "Highlighting more than two or three passages at once; text too small to read on a phone.",
+   "weight": 1,
+   "clashes": [],
+   "fallback": "",
+   "preview": "docs/effects/documentary.jpg"
+  },
+  {
+   "id": "rotoscope",
+   "family": "documentary",
+   "name": "Rotoscoped subject (cut-out, outline)",
+   "status": "existing",
+   "use": "`director matte <slug>` then behindSubject layers; the Outline style draws a line round the subject",
+   "params": "see references/components.md",
+   "purpose": "Separates a person from the background so text or graphics can sit behind them.",
+   "avoid": "Hair-fine detail or fast motion (edges crawl). Check the matte sheet first.",
+   "weight": 2,
+   "clashes": [],
+   "fallback": "Put the graphic beside the speaker instead.",
+   "preview": ""
+  },
+  {
+   "id": "archival-film",
+   "family": "documentary",
+   "name": "Archival film treatment",
+   "status": "verified",
+   "use": "grade.look vintage-archival or super-8",
+   "params": "grade.lookAmount 0..1.5",
+   "purpose": "Lets modern footage sit next to genuine archive material.",
+   "avoid": "Presenting treated modern footage as if it were real archive.",
+   "weight": 2,
+   "clashes": [],
+   "fallback": "",
+   "preview": "docs/effects/documentary.jpg"
+  },
+  {
+   "id": "photocopy",
+   "family": "documentary",
+   "name": "Photocopy texture",
+   "status": "verified",
+   "use": "layer type Print, mode photocopy",
+   "params": "intensity, ink, paper, frame, rotate, kenburns",
+   "purpose": "Leaked documents, case files, zines: evidence that has been handled.",
+   "avoid": "Portraits where the face must stay recognisable and respectful.",
+   "weight": 1,
+   "clashes": [],
+   "fallback": "",
+   "preview": "docs/effects/documentary.jpg"
+  },
+  {
+   "id": "halftone",
+   "family": "documentary",
+   "name": "Halftone print",
+   "status": "verified",
+   "use": "layer type Print, mode halftone (or duotone)",
+   "params": "dot, ink, paper, intensity, frame, rotate, kenburns",
+   "purpose": "A press photograph: places a picture in the world of newspapers and print.",
+   "avoid": "Small or detailed pictures (the dots eat detail).",
+   "weight": 1,
+   "clashes": [],
+   "fallback": "",
+   "preview": "docs/effects/documentary.jpg"
+  },
+  {
+   "id": "animated-map",
+   "family": "documentary",
+   "name": "Animated map",
+   "status": "existing",
+   "use": "layer type Map",
+   "params": "style, focus, from, highlight, pins, arcs, moveDur",
+   "purpose": "Where something is, how far, and what moved between places.",
+   "avoid": "Decoration. Use only when place matters to the point.",
+   "weight": 2,
+   "clashes": [],
+   "fallback": "",
+   "preview": ""
+  },
+  {
+   "id": "timeline",
+   "family": "documentary",
+   "name": "Timeline animation",
+   "status": "existing",
+   "use": "layer type Timeline",
+   "params": "events, interval, title, source",
+   "purpose": "Order and spacing of events in time.",
+   "avoid": "More than five or six events on a phone screen.",
+   "weight": 1,
+   "clashes": [],
+   "fallback": "",
+   "preview": ""
+  },
+  {
+   "id": "investigative-board",
+   "family": "documentary",
+   "name": "Investigation board",
+   "status": "verified",
+   "use": "layer type Board",
+   "params": "items, links, interval, surface, string, drift, title",
+   "purpose": "Shows how people, places and documents connect; each string is a claim that two things are linked.",
+   "avoid": "Implying a link the research does not support. Every string needs a verified claim.",
+   "weight": 2,
+   "clashes": [],
+   "fallback": "",
+   "preview": "docs/effects/documentary.jpg"
+  },
+  {
+   "id": "animated-chart",
+   "family": "documentary",
+   "name": "Animated charts",
+   "status": "existing",
+   "use": "layer types Stat, BarChart, LineChart, Comparison",
+   "params": "see references/components.md",
+   "purpose": "Makes a number understandable at a glance.",
+   "avoid": "Numbers without a verified claim; more than one chart on screen.",
+   "weight": 1,
+   "clashes": [],
+   "fallback": "",
+   "preview": ""
+  },
+  {
+   "id": "lower-third",
+   "family": "documentary",
+   "name": "Lower third",
+   "status": "existing",
+   "use": "layer type LowerThird",
+   "params": "name, role, align, style",
+   "purpose": "Says who is speaking or where we are.",
+   "avoid": "Repeating it every time the same person appears.",
+   "weight": 1,
+   "clashes": [],
+   "fallback": "",
+   "preview": ""
+  },
+  {
+   "id": "hand-drawn-annotation",
+   "family": "documentary",
+   "name": "Hand-drawn annotations",
+   "status": "verified",
+   "use": "layer type Annotate",
+   "params": "kind, target, from, label, color, width, drawDur, delay, easing, boil, size",
+   "purpose": "A human hand pointing: circles, arrows and underlines that direct attention without a formal graphic.",
+   "avoid": "More than two marks on screen; marks over a face.",
+   "weight": 1,
+   "clashes": [],
+   "fallback": "",
+   "preview": "docs/effects/documentary.jpg"
+  },
+  {
+   "id": "freeze-frame",
+   "family": "documentary",
+   "name": "Freeze-frame explanation",
+   "status": "verified",
+   "use": "layer type FreezeFrame (+ Annotate on top)",
+   "params": "src, time, zoom, desaturate, dim, flash, tint, label, sub, focus",
+   "purpose": "Stops the action to name a person or point something out.",
+   "avoid": "More than once or twice per video; it kills momentum.",
+   "weight": 2,
+   "clashes": [],
+   "fallback": "On reframed speaker footage the frozen frame may sit slightly differently from the live shot; use it on b-roll, or accept a small jump.",
+   "preview": "docs/effects/documentary.jpg"
+  },
+  {
+   "id": "jump-cut",
+   "family": "fast-cut",
+   "name": "Jump cuts",
+   "status": "existing",
+   "use": "edit.max_pause and the a-roll word ranges",
+   "params": "edit.max_pause, pad_in, pad_out",
+   "purpose": "Removes dead air; keeps a speaker moving.",
+   "avoid": "Emotional pauses that should be allowed to land.",
+   "weight": 1,
+   "clashes": [],
+   "fallback": "",
+   "preview": ""
+  },
+  {
+   "id": "punch-in",
+   "family": "fast-cut",
+   "name": "Punch-in",
+   "status": "existing",
+   "use": "a-roll entry framing{zoom}",
+   "params": "framing.zoom 1.08-1.25",
+   "purpose": "Emphasis on a key sentence; hides a jump cut.",
+   "avoid": "Every line. Reserve for the sentences that matter.",
+   "weight": 1,
+   "clashes": [],
+   "fallback": "",
+   "preview": ""
+  },
+  {
+   "id": "snap-zoom",
+   "family": "fast-cut",
+   "name": "Snap zoom",
+   "status": "verified",
+   "use": "fx event snapzoom",
+   "params": "intensity, easing, x, y (zoom centre), attack(frames)",
+   "purpose": "A sudden lean-in on one word or object: surprise, emphasis, comedy.",
+   "avoid": "Low-resolution footage (it enlarges the picture); more than about four a minute.",
+   "weight": 1,
+   "clashes": [],
+   "fallback": "",
+   "preview": "docs/effects/fast-cut.jpg"
+  },
+  {
+   "id": "crash-zoom",
+   "family": "fast-cut",
+   "name": "Crash zoom",
+   "status": "verified",
+   "use": "fx event crashzoom, at = the cut",
+   "params": "intensity, x, y",
+   "purpose": "Hurls the viewer through a cut into the next shot. High energy.",
+   "avoid": "Calm or serious passages.",
+   "weight": 2,
+   "clashes": [
+    "torn-paper"
+   ],
+   "fallback": "",
+   "preview": "docs/effects/fast-cut.jpg"
+  },
+  {
+   "id": "whip-pan",
+   "family": "fast-cut",
+   "name": "Whip pan",
+   "status": "verified",
+   "use": "fx event whip (any layers), or a-roll transition whip",
+   "params": "intensity, direction(left|right|up|down)",
+   "purpose": "Carries energy across a cut: a change of place or a quick aside.",
+   "avoid": "Back-to-back whips; captions that must be read during it.",
+   "weight": 2,
+   "clashes": [
+    "torn-paper"
+   ],
+   "fallback": "",
+   "preview": "docs/effects/fast-cut.jpg"
+  },
+  {
+   "id": "speed-ramp",
+   "family": "fast-cut",
+   "name": "Speed ramp",
+   "status": "verified",
+   "use": "Video prop ramp[{t,speed}] (b-roll); a-roll entries take a constant speed",
+   "params": "ramp points t 0..1 and speed",
+   "purpose": "Rushes through the dull part of a movement and lingers on the moment that matters.",
+   "avoid": "Speech (it distorts the voice): b-roll only.",
+   "weight": 2,
+   "clashes": [],
+   "fallback": "Constant playbackRate.",
+   "preview": "docs/effects/fast-cut.jpg"
+  },
+  {
+   "id": "match-cut",
+   "family": "fast-cut",
+   "name": "Match cut",
+   "status": "technique",
+   "use": "choose two shots with the same shape, position or movement and cut on it; check with `director sheet`",
+   "params": "",
+   "purpose": "Links two ideas by their shape or motion.",
+   "avoid": "Forcing it when the shots do not really match.",
+   "weight": 1,
+   "clashes": [],
+   "fallback": "",
+   "preview": ""
+  },
+  {
+   "id": "j-cut",
+   "family": "fast-cut",
+   "name": "J-cut",
+   "status": "technique",
+   "use": "start the next speaker's b-roll late: the layer's `at` sits after the segment's start, so the voice arrives first",
+   "params": "layer at / until anchors with offset",
+   "purpose": "Sound leads picture: pulls the viewer into the next scene.",
+   "avoid": "",
+   "weight": 1,
+   "clashes": [],
+   "fallback": "",
+   "preview": ""
+  },
+  {
+   "id": "l-cut",
+   "family": "fast-cut",
+   "name": "L-cut",
+   "status": "technique",
+   "use": "let b-roll begin before the sentence ends: a covering layer anchored with a negative offset",
+   "params": "layer at / until anchors with offset",
+   "purpose": "Picture moves on while the voice finishes: the most natural documentary cut.",
+   "avoid": "",
+   "weight": 1,
+   "clashes": [],
+   "fallback": "",
+   "preview": ""
+  },
+  {
+   "id": "smash-cut",
+   "family": "fast-cut",
+   "name": "Smash cut",
+   "status": "technique",
+   "use": "hard cut from quiet to loud (or the reverse) with audio.silence before and an impact on the cut",
+   "params": "",
+   "purpose": "Shock, contrast, a punchline.",
+   "avoid": "More than once or twice: it only works as a surprise.",
+   "weight": 2,
+   "clashes": [],
+   "fallback": "",
+   "preview": ""
+  },
+  {
+   "id": "beat-sync",
+   "family": "fast-cut",
+   "name": "Beat-synchronised editing",
+   "status": "existing",
+   "use": "`director library auto`, anchors {beat: n} and {snap: 'beat'}",
+   "params": "see references/sound.md",
+   "purpose": "Cuts and graphics land on the music, so the edit feels intentional.",
+   "avoid": "Forcing every cut onto a beat when speech rhythm disagrees.",
+   "weight": 1,
+   "clashes": [],
+   "fallback": "",
+   "preview": ""
+  },
+  {
+   "id": "motion-blur",
+   "family": "fast-cut",
+   "name": "Motion blur",
+   "status": "partial",
+   "use": "directional blur is built into whip and crashzoom",
+   "params": "",
+   "purpose": "Sells fast movement as camera movement.",
+   "avoid": "",
+   "weight": 1,
+   "clashes": [],
+   "fallback": "Not available as a general per-layer blur.",
+   "preview": ""
+  },
+  {
+   "id": "mask-transition",
+   "family": "fast-cut",
+   "name": "Mask transitions",
+   "status": "verified",
+   "use": "layer enter / exit type iris | diagonal | split | blinds | wipe | wipe-left | wipe-up | wipe-down",
+   "params": "enter{type,dur}, exit{type,dur}",
+   "purpose": "Reveals the next picture through a shape: a deliberate, designed change.",
+   "avoid": "Mixing several mask shapes in one video.",
+   "weight": 2,
+   "clashes": [],
+   "fallback": "",
+   "preview": "docs/effects/fast-cut.jpg"
+  },
+  {
+   "id": "rgb-split",
+   "family": "fast-cut",
+   "name": "RGB split",
+   "status": "verified",
+   "use": "fx event rgbsplit; constant amount: grade.fx.chroma",
+   "params": "intensity, easing",
+   "purpose": "A jolt of digital energy on a beat or a hit.",
+   "avoid": "Small text; paper, archive and film looks.",
+   "weight": 2,
+   "clashes": [
+    "stop-motion-collage",
+    "archival-film"
+   ],
+   "fallback": "",
+   "preview": "docs/effects/fast-cut.jpg"
+  },
+  {
+   "id": "glitch",
+   "family": "fast-cut",
+   "name": "Digital glitch",
+   "status": "verified",
+   "use": "fx event glitch; a-roll transition glitch",
+   "params": "intensity, seed",
+   "purpose": "Something breaking, being hacked, or going wrong; a hard reset between ideas.",
+   "avoid": "Sensitive subjects; more than a few per video; long durations (keep to 0.3 s).",
+   "weight": 3,
+   "clashes": [
+    "stop-motion-collage",
+    "archival-film",
+    "torn-paper"
+   ],
+   "fallback": "",
+   "preview": "docs/effects/fast-cut.jpg"
+  },
+  {
+   "id": "frame-skip",
+   "family": "fast-cut",
+   "name": "Frame skipping",
+   "status": "verified",
+   "use": "fx event frameskip",
+   "params": "intensity (how many frames each pose is held)",
+   "purpose": "A stuttering, hand-cranked or security-camera feel for a few beats.",
+   "avoid": "Speech close-ups (lips fall out of step).",
+   "weight": 2,
+   "clashes": [],
+   "fallback": "",
+   "preview": "docs/effects/fast-cut.jpg"
+  },
+  {
+   "id": "split-screen",
+   "family": "fast-cut",
+   "name": "Split screen",
+   "status": "verified",
+   "use": "layer type SplitScreen; Video frame left-half / right-half / top-half / bottom-half",
+   "params": "panes, layout, gap, divider, enter, stagger",
+   "purpose": "Comparison, or two things happening at the same moment.",
+   "avoid": "More than four panes; panes that each need reading.",
+   "weight": 2,
+   "clashes": [],
+   "fallback": "",
+   "preview": "docs/effects/documentary.jpg"
+  },
+  {
+   "id": "seamless-loop",
+   "family": "fast-cut",
+   "name": "Seamless loop",
+   "status": "verified",
+   "use": "meta.loop: seconds (the ending dissolves into the first frame)",
+   "params": "meta.loop 0.3-0.6",
+   "purpose": "A short that restarts without a visible seam.",
+   "avoid": "Videos that end on a call to action or a spoken line; the sound does not loop.",
+   "weight": 1,
+   "clashes": [],
+   "fallback": "",
+   "preview": "docs/effects/fast-cut.jpg"
+  },
+  {
+   "id": "film-grain",
+   "family": "filter",
+   "name": "Film grain",
+   "status": "existing",
+   "use": "grade.fx.grain",
+   "params": "0..0.3",
+   "purpose": "Texture that glues mixed footage together.",
+   "avoid": "Heavy amounts on small type.",
+   "weight": 1,
+   "clashes": [],
+   "fallback": "",
+   "preview": ""
+  },
+  {
+   "id": "vignette",
+   "family": "filter",
+   "name": "Vignette",
+   "status": "existing",
+   "use": "grade.fx.vignette",
+   "params": "0..0.6",
+   "purpose": "Pulls the eye to the centre.",
+   "avoid": "Graphics that use the corners.",
+   "weight": 1,
+   "clashes": [],
+   "fallback": "",
+   "preview": ""
+  },
+  {
+   "id": "halation",
+   "family": "filter",
+   "name": "Halation",
+   "status": "verified",
+   "use": "grade.fx.halation",
+   "params": "0..1",
+   "purpose": "The red-orange glow of film around bright edges: warmth.",
+   "avoid": "Screen recordings and charts.",
+   "weight": 1,
+   "clashes": [],
+   "fallback": "",
+   "preview": "docs/effects/looks.jpg"
+  },
+  {
+   "id": "bloom",
+   "family": "filter",
+   "name": "Bloom",
+   "status": "verified",
+   "use": "grade.fx.bloom",
+   "params": "0..1",
+   "purpose": "Soft glow from highlights: dreamlike or high-tech.",
+   "avoid": "Already-bright footage.",
+   "weight": 1,
+   "clashes": [],
+   "fallback": "",
+   "preview": "docs/effects/looks.jpg"
+  },
+  {
+   "id": "gate-weave",
+   "family": "filter",
+   "name": "Gate weave",
+   "status": "verified",
+   "use": "grade.fx.weave",
+   "params": "0..1",
+   "purpose": "The slight wander of film through a projector.",
+   "avoid": "Graphics that should sit rock-steady.",
+   "weight": 1,
+   "clashes": [],
+   "fallback": "",
+   "preview": "docs/effects/looks.jpg"
+  },
+  {
+   "id": "chromatic-aberration",
+   "family": "filter",
+   "name": "Chromatic aberration",
+   "status": "verified",
+   "use": "grade.fx.chroma",
+   "params": "0..1",
+   "purpose": "Lens colour fringing: a cheap-lens or digital edge.",
+   "avoid": "Small text.",
+   "weight": 1,
+   "clashes": [],
+   "fallback": "",
+   "preview": "docs/effects/looks.jpg"
+  },
+  {
+   "id": "analog-noise",
+   "family": "filter",
+   "name": "Analog noise",
+   "status": "verified",
+   "use": "grade.fx.noise, grade.fx.scanlines",
+   "params": "0..1",
+   "purpose": "Tape hiss for the eye.",
+   "avoid": "",
+   "weight": 1,
+   "clashes": [],
+   "fallback": "",
+   "preview": "docs/effects/looks.jpg"
+  },
+  {
+   "id": "dust-flicker",
+   "family": "filter",
+   "name": "Dust, scratches and flicker",
+   "status": "verified",
+   "use": "grade.fx.dust, grade.fx.flicker, grade.fx.gate",
+   "params": "0..1",
+   "purpose": "Age and projection.",
+   "avoid": "Heavy flicker (kept well below the strobing limit by design).",
+   "weight": 1,
+   "clashes": [],
+   "fallback": "",
+   "preview": "docs/effects/looks.jpg"
+  },
+  {
+   "id": "selective-color",
+   "family": "filter",
+   "name": "Selective colour",
+   "status": "verified",
+   "use": "grade.fx.selective{keep,amount} or look selective-red",
+   "params": "keep: red|green|blue|yellow|orange|teal",
+   "purpose": "One colour carries the meaning.",
+   "avoid": "Faces.",
+   "weight": 2,
+   "clashes": [],
+   "fallback": "",
+   "preview": "docs/effects/looks.jpg"
+  },
+  {
+   "id": "kinetic-type",
+   "family": "typography",
+   "name": "Kinetic typography",
+   "status": "existing",
+   "use": "layer types KineticText, Title, TrailerCard",
+   "params": "mode slam|rise|type|blur",
+   "purpose": "The words themselves become the picture: hooks, key lines.",
+   "avoid": "Long sentences; more than about six words a card.",
+   "weight": 2,
+   "clashes": [],
+   "fallback": "",
+   "preview": ""
+  },
+  {
+   "id": "word-captions",
+   "family": "typography",
+   "name": "Word-level captions",
+   "status": "existing",
+   "use": "captions (on by default)",
+   "params": "captions.style",
+   "purpose": "Lets people follow with the sound off; each word lights as it is spoken.",
+   "avoid": "Covering the speaker's face or the platform's buttons.",
+   "weight": 1,
+   "clashes": [],
+   "fallback": "",
+   "preview": ""
+  },
+  {
+   "id": "keyword-highlight",
+   "family": "typography",
+   "name": "Keyword highlighting",
+   "status": "existing",
+   "use": "captions.style highlight; highlight[] on text components",
+   "params": "",
+   "purpose": "Makes the one word that matters jump.",
+   "avoid": "Highlighting more than one or two words a line.",
+   "weight": 1,
+   "clashes": [],
+   "fallback": "",
+   "preview": ""
+  },
+  {
+   "id": "text-behind-subject",
+   "family": "typography",
+   "name": "Text behind the subject",
+   "status": "existing",
+   "use": "layer behindSubject: true (needs `director matte`)",
+   "params": "",
+   "purpose": "Big type with depth: the speaker stands in front of the idea.",
+   "avoid": "Busy backgrounds; soft mattes.",
+   "weight": 2,
+   "clashes": [],
+   "fallback": "Text beside or above the speaker.",
+   "preview": ""
+  },
+  {
+   "id": "animated-counter",
+   "family": "typography",
+   "name": "Animated counter",
+   "status": "existing",
+   "use": "layer type Stat",
+   "params": "value, from, countDur, prefix, suffix",
+   "purpose": "A number that grows: scale and change.",
+   "avoid": "Numbers without a verified claim.",
+   "weight": 1,
+   "clashes": [],
+   "fallback": "",
+   "preview": ""
+  },
+  {
+   "id": "typewriter",
+   "family": "typography",
+   "name": "Typewriter",
+   "status": "verified",
+   "use": "layer type Typewriter",
+   "params": "text, cps, delay, caret, font, size, color, highlight, pos, align, prefix",
+   "purpose": "Text being written now: a search, a message, a document, a date stamp.",
+   "avoid": "Long passages (slow to finish).",
+   "weight": 1,
+   "clashes": [],
+   "fallback": "",
+   "preview": "docs/effects/typography.jpg"
+  },
+  {
+   "id": "masked-reveal",
+   "family": "typography",
+   "name": "Masked text reveal",
+   "status": "verified",
+   "use": "layer type MaskReveal",
+   "params": "lines, direction, stagger, dur, easing, block, fill, size, pos, align",
+   "purpose": "A confident, designed entrance for a title or chapter name.",
+   "avoid": "Body text.",
+   "weight": 2,
+   "clashes": [],
+   "fallback": "",
+   "preview": "docs/effects/typography.jpg"
+  },
+  {
+   "id": "scramble-text",
+   "family": "typography",
+   "name": "Scrambled text",
+   "status": "verified",
+   "use": "layer type Scramble",
+   "params": "text, dur, delay, charset, size, color, scrambleColor, highlight, pos",
+   "purpose": "Decoding, data, secrecy, technology.",
+   "avoid": "Warm or human subjects; long text.",
+   "weight": 2,
+   "clashes": [
+    "stop-motion-collage"
+   ],
+   "fallback": "",
+   "preview": "docs/effects/typography.jpg"
+  },
+  {
+   "id": "editorial-headline",
+   "family": "typography",
+   "name": "Editorial headline",
+   "status": "verified",
+   "use": "layer type Headline",
+   "params": "kicker, headline, deck, byline, highlight, marker, align, size, pos, bg, image",
+   "purpose": "Opens a chapter like a magazine feature: authority and calm.",
+   "avoid": "Fast, punchy edits where it will feel slow.",
+   "weight": 1,
+   "clashes": [],
+   "fallback": "",
+   "preview": "docs/effects/typography.jpg"
+  },
+  {
+   "id": "animated-annotation",
+   "family": "typography",
+   "name": "Animated annotations",
+   "status": "verified",
+   "use": "layer types Annotate, Callout",
+   "params": "",
+   "purpose": "Labels that point at a part of the picture.",
+   "avoid": "See hand-drawn annotations.",
+   "weight": 1,
+   "clashes": [],
+   "fallback": "",
+   "preview": "docs/effects/typography.jpg"
+  },
+  {
+   "id": "sfx-impact",
+   "family": "sound",
+   "name": "Impacts",
+   "status": "existing",
+   "use": "`director library sfx --kind impact` (or sub_drop)",
+   "params": "audio.sfx at, gain_db",
+   "purpose": "Weight on a reveal or a hard cut.",
+   "avoid": "Every cut. Three or four in a minute is plenty.",
+   "weight": 2,
+   "clashes": [],
+   "fallback": "",
+   "preview": ""
+  },
+  {
+   "id": "sfx-whoosh",
+   "family": "sound",
+   "name": "Whooshes",
+   "status": "existing",
+   "use": "--kind whoosh, align: peak",
+   "params": "",
+   "purpose": "Movement: a graphic flying in, a whip, a fast transition.",
+   "avoid": "Cuts where nothing moves.",
+   "weight": 1,
+   "clashes": [],
+   "fallback": "",
+   "preview": ""
+  },
+  {
+   "id": "sfx-riser",
+   "family": "sound",
+   "name": "Risers",
+   "status": "existing",
+   "use": "--kind riser (or swell), align: end",
+   "params": "",
+   "purpose": "Builds expectation into a reveal.",
+   "avoid": "Building to nothing.",
+   "weight": 2,
+   "clashes": [],
+   "fallback": "",
+   "preview": ""
+  },
+  {
+   "id": "sfx-downlifter",
+   "family": "sound",
+   "name": "Downlifters",
+   "status": "partial",
+   "use": "a recorded riser played backwards: audio.sfx entry with \"reverse\": true, starting on the cut",
+   "params": "",
+   "purpose": "Releases tension after a peak; settles into a quieter passage.",
+   "avoid": "",
+   "weight": 1,
+   "clashes": [],
+   "fallback": "No downlifter recording was found on Mixkit; the reversed riser is the stand-in.",
+   "preview": ""
+  },
+  {
+   "id": "sfx-ambience",
+   "family": "sound",
+   "name": "Ambient textures",
+   "status": "verified",
+   "use": "--kind ambience, low under a scene (gain_db about -20)",
+   "params": "",
+   "purpose": "Puts the viewer in a place: street, room, wind, crowd.",
+   "avoid": "Fighting the music; real-event footage where it would fake the location sound.",
+   "weight": 1,
+   "clashes": [],
+   "fallback": "",
+   "preview": ""
+  },
+  {
+   "id": "sfx-shutter",
+   "family": "sound",
+   "name": "Camera shutters",
+   "status": "existing",
+   "use": "--kind camera",
+   "params": "",
+   "purpose": "A photograph being taken: freeze-frames, photo reveals.",
+   "avoid": "",
+   "weight": 1,
+   "clashes": [],
+   "fallback": "",
+   "preview": ""
+  },
+  {
+   "id": "sfx-paper",
+   "family": "sound",
+   "name": "Paper sounds",
+   "status": "verified",
+   "use": "--kind paper",
+   "params": "",
+   "purpose": "Page turns, tears and rustles for paper, collage and newspaper effects.",
+   "avoid": "",
+   "weight": 1,
+   "clashes": [],
+   "fallback": "",
+   "preview": ""
+  },
+  {
+   "id": "sfx-ui",
+   "family": "sound",
+   "name": "UI sounds",
+   "status": "existing",
+   "use": "--kind click, pop, ding",
+   "params": "",
+   "purpose": "Screens, buttons, messages arriving, items appearing in a list.",
+   "avoid": "Stacking one on every list item when they arrive fast.",
+   "weight": 1,
+   "clashes": [],
+   "fallback": "",
+   "preview": ""
+  },
+  {
+   "id": "sfx-projector",
+   "family": "sound",
+   "name": "Projector sounds",
+   "status": "partial",
+   "use": "--kind projector",
+   "params": "",
+   "purpose": "Film running: under Super 8 and archive passages.",
+   "avoid": "Under speech at any real level.",
+   "weight": 1,
+   "clashes": [],
+   "fallback": "The library holds tape-reel recordings, not a running film projector; fetch one with `director library find --kind sfx --q projector` when the source has it.",
+   "preview": ""
+  },
+  {
+   "id": "sfx-keyboard",
+   "family": "sound",
+   "name": "Keyboard sounds",
+   "status": "existing",
+   "use": "--kind typing",
+   "params": "",
+   "purpose": "Under typewriter text and screen recordings.",
+   "avoid": "",
+   "weight": 1,
+   "clashes": [],
+   "fallback": "",
+   "preview": ""
+  },
+  {
+   "id": "silence",
+   "family": "sound",
+   "name": "Intentional silence",
+   "status": "verified",
+   "use": "audio.silence [{at, dur, fade, keep_sfx}] drops the music out for a beat",
+   "params": "at, dur, fade, keep_sfx",
+   "purpose": "Makes the next line or sound land harder; gives a heavy fact room.",
+   "avoid": "More than two or three per video; over a second without a reason.",
+   "weight": 2,
+   "clashes": [],
+   "fallback": "",
+   "preview": ""
+  },
+  {
+   "id": "licensed-music",
+   "family": "sound",
+   "name": "Licensed background music",
+   "status": "existing",
+   "use": "`director library auto` (Mixkit, Pixabay, YouTube Audio Library; recorded only)",
+   "params": "audio.mix.balance",
+   "purpose": "Sets the emotional temperature and the pace.",
+   "avoid": "Tracks with vocals under speech; unlicensed or 'trending' audio baked into the file.",
+   "weight": 1,
+   "clashes": [],
+   "fallback": "",
+   "preview": ""
+  },
+  {
+   "id": "headline-montage",
+   "family": "news",
+   "name": "Headline montage",
+   "status": "verified",
+   "use": "layer type HeadlineMontage + evidence ids",
+   "params": "items[{headline, publisher, date}], every, highlight, layout(pile|column)",
+   "purpose": "Shows that many outlets reported the same thing, fast: scale of coverage.",
+   "avoid": "Fewer than three real headlines; headlines that only share a topic, not the point.",
+   "weight": 2,
+   "clashes": [],
+   "fallback": "NewsCard for a single report",
+   "preview": "docs/effects/news.jpg"
+  },
+  {
+   "id": "word-match",
+   "family": "news",
+   "name": "Newspaper word-match cut",
+   "status": "verified",
+   "use": "layer type WordMatch + evidence ids",
+   "params": "items, word, every, size",
+   "purpose": "One word held still while the papers around it change: a term that suddenly was everywhere.",
+   "avoid": "When the headlines do not literally contain the word.",
+   "weight": 2,
+   "clashes": [],
+   "fallback": "HeadlineMontage",
+   "preview": "docs/effects/news.jpg"
+  },
+  {
+   "id": "news-card",
+   "family": "news",
+   "name": "News citation card",
+   "status": "verified",
+   "use": "layer type NewsCard (mode headline or summary) + evidence id",
+   "params": "mode, publisher, date, headline|summary, quote, highlight, variant(card|paper)",
+   "purpose": "Names the report behind a claim, in the published words or as a labelled summary.",
+   "avoid": "Stacking several on one moment (use a montage).",
+   "weight": 1,
+   "clashes": [],
+   "fallback": "",
+   "preview": "docs/effects/news.jpg"
+  },
+  {
+   "id": "breaking-band",
+   "family": "news",
+   "name": "Broadcast-style band",
+   "status": "verified",
+   "use": "layer type NewsCard, variant band",
+   "params": "label, summary|headline, publisher, date, accent",
+   "purpose": "A lower band in the manner of a bulletin, for the moment news lands.",
+   "avoid": "The words BREAKING NEWS or any channel's own look: it is our graphic, labelled Reported.",
+   "weight": 1,
+   "clashes": [],
+   "fallback": "news-card",
+   "preview": "docs/effects/news.jpg"
+  },
+  {
+   "id": "document-reveal",
+   "family": "news",
+   "name": "Document reveal",
+   "status": "verified",
+   "use": "layer type DocumentReveal + evidence id",
+   "params": "issuer, title, date, kind, ref, passage, highlight, page, src, zoom",
+   "purpose": "A report, release, filing or order rises and the camera pushes in on the passage that matters.",
+   "avoid": "Quoting more than the evidence file holds; inventing surrounding text (the page uses grey bars).",
+   "weight": 1,
+   "clashes": [],
+   "fallback": "ArticleHighlight with our own text",
+   "preview": "docs/effects/news.jpg"
+  },
+  {
+   "id": "research-highlight",
+   "family": "news",
+   "name": "Research paper highlight",
+   "status": "verified",
+   "use": "layer type DocumentReveal, kind research paper",
+   "params": "title, authors, issuer, date, passage",
+   "purpose": "Shows the study behind a scientific claim and the exact finding.",
+   "avoid": "Presenting a working paper as settled science: say what it is.",
+   "weight": 1,
+   "clashes": [],
+   "fallback": "",
+   "preview": "docs/effects/news.jpg"
+  },
+  {
+   "id": "source-citation",
+   "family": "news",
+   "name": "Animated source citation",
+   "status": "verified",
+   "use": "layer type Citation (style tag or list)",
+   "params": "items[{publisher, date, title}], style, corner, heading, stagger",
+   "purpose": "A small tag while a fact is on screen, or a closing list of sources.",
+   "avoid": "Covering captions or faces.",
+   "weight": 0,
+   "clashes": [],
+   "fallback": "",
+   "preview": "docs/effects/news.jpg"
+  },
+  {
+   "id": "financial-figures",
+   "family": "news",
+   "name": "Financial statement figures",
+   "status": "verified",
+   "use": "layer type KeyFigures + claim ids",
+   "params": "title, period, rows[{label, value, prefix, suffix, change, up}], bars, source",
+   "purpose": "A few rows from a filing or official table, counted up with the source named.",
+   "avoid": "More than five rows; mixing units in one bar scale.",
+   "weight": 1,
+   "clashes": [],
+   "fallback": "Stat, BarChart",
+   "preview": "docs/effects/news.jpg"
+  },
+  {
+   "id": "media-label",
+   "family": "news",
+   "name": "Media label",
+   "status": "verified",
+   "use": "layer type MediaLabel",
+   "params": "kind(archive|reporting|document|illustrative|reconstruction|file), date, source, corner",
+   "purpose": "Tells the viewer what they are looking at: archive of the event, a report, an illustration or a reconstruction.",
+   "avoid": "Leaving it off illustrative or reconstructed pictures in a factual video (QA warns).",
+   "weight": 0,
+   "clashes": [],
+   "fallback": "",
+   "preview": "docs/effects/news.jpg"
+  },
+  {
+   "id": "newspaper-clipping",
+   "family": "news",
+   "name": "Newspaper clipping",
+   "status": "verified",
+   "use": "layer type Newspaper + evidence id (masthead = the publication's name in plain type)",
+   "params": "masthead, date, headline, highlight, source",
+   "purpose": "A report as a printed clipping, when the story is the press coverage itself.",
+   "avoid": "Imitating a paper's real masthead design or page layout.",
+   "weight": 1,
+   "clashes": [],
+   "fallback": "news-card",
+   "preview": "docs/effects/news.jpg"
+  },
+  {
+   "id": "article-zoom",
+   "family": "news",
+   "name": "Article or page scan zoom",
+   "status": "verified",
+   "use": "layer type ArticleHighlight (src + boxes) or DocumentReveal (src + focus), only for scans the licence allows",
+   "params": "src, boxes, focus, zoom",
+   "purpose": "The real page, with the camera on the line that matters.",
+   "avoid": "Screenshots of copyrighted news sites or papers: cite them in a NewsCard instead.",
+   "weight": 1,
+   "clashes": [],
+   "fallback": "news-card",
+   "preview": "docs/effects/documentary.jpg"
+  },
+  {
+   "id": "footage-montage",
+   "family": "news",
+   "name": "News and archive footage montage",
+   "status": "technique",
+   "use": "Video layers cut in order + MediaLabel + Citation; footage from `assets search --providers newsreel,prelinger,usgov,nasa,wikimedia`",
+   "params": "startFrom, dur, credit",
+   "purpose": "Authentic film of the event, kept in its own order.",
+   "avoid": "Footage of a different event standing in for this one; reordering so it implies something that did not happen.",
+   "weight": 1,
+   "clashes": [],
+   "fallback": "illustrative b-roll with an Illustrative label",
+   "preview": "docs/effects/news.jpg"
+  },
+  {
+   "id": "press-cutaway",
+   "family": "news",
+   "name": "Press conference or interview cutaway",
+   "status": "technique",
+   "use": "Video layer of the licensed recording + LowerThird (who, where, when) + MediaLabel",
+   "params": "startFrom, dur",
+   "purpose": "The person saying it, in their own words.",
+   "avoid": "Cutting inside a sentence so it says something else; clips without a reuse licence (quote in a NewsCard instead).",
+   "weight": 1,
+   "clashes": [],
+   "fallback": "news-card with the quotation",
+   "preview": "docs/effects/news.jpg"
+  },
+  {
+   "id": "news-timeline",
+   "family": "news",
+   "name": "Timeline of events",
+   "status": "existing",
+   "use": "layer type Timeline + claim ids",
+   "params": "events[{date, label}]",
+   "purpose": "Order and spacing of events.",
+   "avoid": "Dates that are not in the evidence file.",
+   "weight": 1,
+   "clashes": [],
+   "fallback": "",
+   "preview": ""
+  }
+ ]
+}

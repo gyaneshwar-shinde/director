@@ -75,6 +75,11 @@ SFX_KINDS = {
     "sub_drop": ["sub", "bass", "drop", "low", "boom"],
     "cash": ["cash", "coin", "money", "register"],
     "tick": ["tick", "clock", "timer", "countdown"],
+    "downlifter": ["downlifter", "down", "drop", "fall", "descend", "power down"],
+    "ambience": ["ambience", "ambient", "atmosphere", "room", "city", "street", "nature", "wind", "crowd"],
+    "paper": ["paper", "page", "tear", "rip", "rustle", "book"],
+    "projector": ["projector", "film", "reel", "old", "vintage"],
+    "ui": ["interface", "notification", "message", "button", "select", "swipe"],
 }
 
 

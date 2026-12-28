@@ -178,6 +178,7 @@ def qa(project: Path, render: str | None = None, transcribe_check: bool = True) 
 
     # 4. dead air / black / frozen picture
     gaps = [(s["from"] / fps, (s["from"] + s["frames"]) / fps) for s in r["spine"] if s["kind"] == "gap"]
+    gaps += [(z["at"] - 0.2, z["at"] + z["dur"] + 0.2) for z in r["audio"].get("silence", [])]      # deliberate silences are planned
     planned = lambda a, b: any(a >= g0 - 0.3 and b <= g1 + 0.3 for g0, g1 in gaps)
     covered = [(L["from"] / fps, (L["from"] + L["frames"]) / fps) for L in r["layers"] if L.get("covers")]
     has_music = bool(r["audio"]["music"])
@@ -296,6 +297,24 @@ def qa(project: Path, render: str | None = None, transcribe_check: bool = True) 
     lic = ledger_check(project, r)
     for level, msg in lic:
         rep.add("licensing", level, msg)
+
+    # 8b. restraint: effects budget, clashing styles, clutter, readable type, authenticity; and measured strobing in the file
+    from .effects import check as fx_check, measure_strobing
+    for level, msg in fx_check(project, r):
+        rep.add("effects", level, msg)
+    st = measure_strobing(video)
+    rep.add("strobing", "FAIL" if st["worst"] > 3 else "PASS",
+            (f"{st['worst']} flashes within one second at {fmt_time(st['at'])} (limit 3): unsafe for photosensitive viewers" if st["worst"] > 3
+             else f"no rapid strobing measured ({st['flashes']} brightness flashes in the whole video, never more than {st['worst']} in a second)"), **st)
+
+    # 8c. news and archive integrity: nothing news-like on screen without confirmed evidence; pictures say what they are
+    from .news import check as news_check, verify as news_verify, evidence as news_evidence
+    for level, msg in news_check(project, r):
+        rep.add("news", level, msg)
+    if news_evidence(project):
+        for level, msg in news_verify(project):
+            if level != "PASS":
+                rep.add("sources", level, msg)
 
     # 9. factual backing
     claims = read_json(project / "research" / "claims.json", default={"claims": []}).get("claims", [])

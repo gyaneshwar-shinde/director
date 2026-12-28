@@ -1,5 +1,5 @@
 import React from 'react';
-import {AbsoluteFill, OffthreadVideo, Sequence, staticFile} from 'remotion';
+import {AbsoluteFill, Img, OffthreadVideo, Sequence, staticFile} from 'remotion';
 import {easeOut, easeOutBack, easeOutExpo, lerp, prog, rand} from '../lib/anim';
 import {useG} from '../lib/ctx';
 import {fontStack} from '../lib/fonts';
@@ -121,6 +121,62 @@ const Scrib: React.FC<any> = ({e}) => {
   return <svg style={{position: 'absolute', left: e.x - w / 2, top: e.y - h / 2, overflow: 'visible', transform: `rotate(${e.rot ?? 0}deg)`}} width={w} height={h}><path d={d} pathLength={1} fill="none" stroke={col(e.color ?? 'red')} strokeWidth={e.sw ?? 9} strokeLinecap="round" strokeDasharray="1 1" strokeDashoffset={1 - p} /></svg>;
 };
 
+const paperEdge = 'drop-shadow(0 0 1px #F6EFE0) drop-shadow(0 14px 18px rgba(30,15,0,.42))';
+/** Still cut-out (PNG with alpha). props: src,x,y (centre),w,rot,mode(print|lift),in(up|left|right|pop),sway,color:[at] to turn from print to colour */
+const Pic: React.FC<any> = ({e, id, dur}) => {
+  const {frame, fps} = useG();
+  const p = prog(frame, 0, e.d ?? 10, easeOutBack), from: any = {up: [0, 700], left: [-900, 0], right: [900, 0], pop: [0, 0], none: [0, 0]}[e.in ?? 'up'];
+  const sw = Math.sin((frame / fps) * 2.1 + (e.seed ?? 0)) * (e.sway ?? 0.7), step = Math.floor(frame / 4) * 4;
+  const drive = e.go ? (e.go * frame) / Math.max(dur, 1) : 0, hop = e.go ? Math.abs(Math.sin(step * 0.8)) * 7 : 0;
+  const im = (m: string | undefined, o = 1) => <Img src={staticFile(e.src)} style={{position: 'absolute', left: 0, top: 0, width: e.w, filter: modeFilter(m, id), opacity: o}} />;
+  const tint = e.tint === undefined ? 0 : prog(frame, e.tint * fps, 12, easeOut);
+  return <div style={{position: 'absolute', left: e.x, top: e.y, transform: `translate(-50%,-50%) translate(${(1 - p) * from[0] + drive}px, ${(1 - p) * from[1] - hop}px) rotate(${(e.rot ?? 0) + sw + (1 - p) * 8}deg) scale(${e.in === 'pop' ? p : 1})`, transformOrigin: '50% 90%', filter: paperEdge}}>
+    <Img src={staticFile(e.src)} style={{width: e.w, opacity: 0}} />{im(e.mode)}{tint > 0 ? im(e.tm === 'plain' ? undefined : 'lift', tint) : null}</div>;
+};
+/** Photo on a paper card. props: src,x,y,w,h,rot,pos,tape */
+const Photo: React.FC<any> = ({e, id}) => {
+  const {frame} = useG(); const p = prog(frame, 0, 7, easeOutExpo);
+  return <div style={{position: 'absolute', left: e.x - e.w / 2, top: e.y - e.h / 2, width: e.w, height: e.h, background: '#F6F0E3', boxShadow: '0 18px 34px rgba(30,15,0,.45)', transform: `rotate(${(e.rot ?? 0) + (1 - p) * 10}deg) scale(${lerp(1.35, 1, p)})`, opacity: Math.min(1, p * 2)}}>
+    <div style={{position: 'absolute', inset: 16, overflow: 'hidden'}}><Img src={staticFile(e.src)} style={{width: '100%', height: '100%', objectFit: 'cover', objectPosition: e.pos ?? '50% 40%', transform: `scale(${1.04 + frame * 0.0015})`, filter: modeFilter(e.mode, id)}} /></div></div>;
+};
+/** Number that rolls up. props: to,from,t(sec),x,y,size,color,suffix */
+const Count: React.FC<any> = ({e}) => {
+  const {frame, fps} = useG(); const p = prog(frame, 0, (e.t ?? 1.2) * fps, e.ease === 'in' ? (t) => t * t * t : easeOut), v = Math.round(lerp(e.from ?? 0, e.to, p)), hit = prog(frame, (e.t ?? 1.2) * fps, 6, easeOutExpo);
+  return <div style={{position: 'absolute', left: e.x, top: e.y, transform: `translate(-50%,-50%) scale(${1 + (p >= 1 ? 0.12 * (1 - hit) : 0)})`, fontFamily: fontStack('Anton'), fontSize: e.size, lineHeight: 1, color: col(e.color ?? 'ink'), whiteSpace: 'pre', fontVariantNumeric: 'tabular-nums'}}>{v.toLocaleString('en-IN')}{e.suffix ?? ''}</div>;
+};
+/** QR standee. props: src,x,y,w,rot,at */
+const Qr: React.FC<any> = ({e}) => {
+  const {frame} = useG(); const p = prog(frame, 0, 8, easeOutBack), w = e.w, scan = e.scan ? (Math.sin(frame * 0.35) + 1) / 2 : -1;
+  return <div style={{position: 'absolute', left: e.x - w / 2, top: e.y - w * 0.6, width: w, height: w * 1.2, background: '#F8F3E8', boxShadow: '0 22px 40px rgba(30,15,0,.45)', transform: `rotate(${(e.rot ?? 0) + (1 - p) * 14}deg) scale(${lerp(0.3, 1, p)})`}}>
+    <div style={{height: w * 0.17, background: C.red, color: '#fff', fontFamily: fontStack('Anton'), fontSize: w * 0.1, lineHeight: `${w * 0.17}px`, textAlign: 'center', letterSpacing: '.04em'}}>{e.head ?? 'SCAN & PAY'}</div>
+    <div style={{position: 'absolute', left: w * 0.1, top: w * 0.27, width: w * 0.8, height: w * 0.8}}><Img src={staticFile(e.src)} style={{width: '100%', height: '100%', imageRendering: 'pixelated'}} />
+      {scan >= 0 ? <div style={{position: 'absolute', left: -14, right: -14, top: `${scan * 100}%`, height: 7, background: C.red, boxShadow: `0 0 26px 6px ${C.red}88`}} /> : null}</div></div>;
+};
+/** Paper column that grows. props: x,base(y),w,h,color,t(sec) */
+const Bar: React.FC<any> = ({e}) => {
+  const {frame, fps} = useG(); const p = prog(frame, 0, (e.t ?? 0.8) * fps, e.ease === 'in' ? (t) => t * t * t : easeOut), h = lerp(e.h0 ?? 0, e.h, p);
+  return <div style={{position: 'absolute', left: e.x - e.w / 2, top: e.base - h, width: e.w, height: h, filter: 'drop-shadow(0 12px 16px rgba(30,15,0,.4))'}}><div style={{width: '100%', height: '100%', background: col(e.color ?? 'red'), clipPath: jag(e.seed ?? 5, 7, Math.min(900 / Math.max(h, 1), 30)), backgroundImage: 'repeating-linear-gradient(0deg, rgba(0,0,0,.08) 0 2px, transparent 2px 46px)'}} /></div>;
+};
+/** Share of a whole. props: x,y,r,share(0..1),t */
+const Pie: React.FC<any> = ({e}) => {
+  const {frame, fps} = useG(); const g = prog(frame, 0, 9, easeOutBack), p = prog(frame, 8, (e.t ?? 0.9) * fps, easeOut) * e.share, r = e.r, a = p * Math.PI * 2 - Math.PI / 2;
+  return <svg style={{position: 'absolute', left: e.x - r - 20, top: e.y - r - 20, overflow: 'visible', filter: 'drop-shadow(0 18px 24px rgba(30,15,0,.42))', transform: `scale(${g})`}} width={2 * r + 40} height={2 * r + 40}>
+    <g transform={`translate(${r + 20} ${r + 20})`}><circle r={r} fill="#F6EFE0" /><g stroke="#8b7350" strokeOpacity={0.45} strokeWidth={2.5} fill="none"><ellipse rx={r * 0.4} ry={r} /><ellipse rx={r * 0.78} ry={r} /><line x1={-r} x2={r} /><line y1={-r} y2={r} /><path d={`M ${-r * 0.87} ${-r * 0.5} H ${r * 0.87} M ${-r * 0.87} ${r * 0.5} H ${r * 0.87}`} /></g>
+      {p > 0.002 ? <path d={`M0 0 L0 ${-r - 12} A ${r + 12} ${r + 12} 0 ${p > 0.5 ? 1 : 0} 1 ${(r + 12) * Math.cos(a)} ${(r + 12) * Math.sin(a)} Z`} fill={C.red} /> : null}</g></svg>;
+};
+/** Till receipt that prints. props: x,y(top),w,rows[[l,r]],every(sec) */
+const Slip: React.FC<any> = ({e}) => {
+  const {frame, fps} = useG(); const n = Math.min(Math.floor(frame / ((e.every ?? 0.23) * fps)) + 1, e.rows.length), lh = 74;
+  return <div style={{position: 'absolute', left: e.x - e.w / 2, top: e.y, width: e.w, transform: `rotate(${e.rot ?? 0}deg)`, filter: 'drop-shadow(0 18px 24px rgba(30,15,0,.42))'}}>
+    <div style={{background: '#FBF8F0', padding: '34px 38px 46px', clipPath: 'polygon(0 0,100% 0,100% calc(100% - 16px),92% 100%,84% calc(100% - 16px),76% 100%,68% calc(100% - 16px),60% 100%,52% calc(100% - 16px),44% 100%,36% calc(100% - 16px),28% 100%,20% calc(100% - 16px),12% 100%,4% calc(100% - 16px),0 100%)', fontFamily: fontStack('JetBrains Mono'), fontWeight: 700, fontSize: 42, color: C.ink}}>
+      {e.rows.slice(0, n).map((r: any, i: number) => <div key={i} style={{display: 'flex', justifyContent: 'space-between', height: lh, alignItems: 'center', borderBottom: '2px dashed #cbbf9f'}}><span>{r[0]}</span><span style={{color: C.red}}>{r[1]}</span></div>)}</div></div>;
+};
+/** A pile of plain paper notes (drawn, not a copy of any banknote). props: x,base,n,w,t */
+const Notes: React.FC<any> = ({e}) => {
+  const {frame, fps} = useG(); const n = Math.max(1, Math.round(e.n * prog(frame, 0, (e.t ?? 1) * fps, easeOut))), w = e.w, h = e.hh ?? w * 0.15;
+  return <>{Array.from({length: n}, (_, i) => <div key={i} style={{position: 'absolute', left: e.x - w / 2 + (rand(i + (e.seed ?? 1)) - 0.5) * 20, top: e.base - (i + 1) * h * 0.92, width: w, height: h, background: i % 2 ? '#9FAE86' : '#AEBC95', borderBottom: '5px solid #6F7F58', borderRadius: 5, transform: `rotate(${(rand(i * 3 + (e.seed ?? 1)) - 0.5) * 2.4}deg)`, boxShadow: '0 3px 5px rgba(30,15,0,.25)', color: '#4C5A39', fontFamily: fontStack('Anton'), fontSize: h * 0.6, lineHeight: `${h - 4}px`, textAlign: 'center'}}>₹</div>)}</>;
+};
+
 /** Tracking marks: points measured from the person's own outline, one row per 2 clip frames. */
 const Hud: React.FC<any> = ({e}) => {
   const {frame, fps} = useG();
@@ -172,7 +228,7 @@ const Scene: React.FC<any> = ({bg, cam = {}, els = [], bgz = 1, whip, shake = 0,
           <div style={{...depth(bgz), inset: typeof bg === 'object' ? 0 : -90}}><Bg bg={bg} id={id} dur={durationInFrames} /></div>
           {els.map((e: any, i: number) => {
             const f = Math.round((e.at ?? 0) * fps), d = Math.max(Math.min(e.until != null ? Math.round(e.until * fps) : durationInFrames, durationInFrames) - f, 1);
-            const El: any = {t: Txt, c: Cut, card: Card, label: Label, scrib: Scrib, grid: Grid, hud: Hud}[e.k as string];
+            const El: any = {t: Txt, c: Cut, card: Card, label: Label, scrib: Scrib, grid: Grid, hud: Hud, img: Pic, photo: Photo, count: Count, qr: Qr, bar: Bar, pie: Pie, slip: Slip, notes: Notes}[e.k as string];
             return <Sequence key={i} from={f} durationInFrames={d} layout="none"><div style={depth(e.z ?? 1)}><El e={e} id={id} dur={d} /></div></Sequence>;
           })}
         </div>

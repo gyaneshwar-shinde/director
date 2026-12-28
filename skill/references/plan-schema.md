@@ -11,6 +11,8 @@ File: `projects/<slug>/plan/storyboard.json`. `$D resolve <slug>` validates it a
 | `target_duration` | seconds; QA compares the result against it |
 | `width`, `height`, `fps` | override the preset (rarely needed) |
 | `background` | colour behind everything (default theme bg) |
+| `profile` | the kind of video, which sets the restraint limits `effects check` applies: `documentary`, `investigative`, `explainer` (default), `fast-cut`, `trailer`, `calm`, `collage` |
+| `loop` | seconds (0.3 to 0.6): the ending dissolves into the first frame so the video restarts without a seam. Picture only |
 
 ## theme
 
@@ -85,6 +87,8 @@ Prefer word and segment anchors. They survive re-edits; seconds do not. Anchorin
 
 Props for every component: `components.md`.
 
+A layer that shows news, a document or a citation must carry `"evidence": ["e1", …]` (ids from `research/evidence.json`, see `news-and-archive.md`). A layer may carry `"why"` (the reason it is there). Heavy transitions such as `PaperWipe` are expected to.
+
 ## captions
 
 ```jsonc
@@ -106,13 +110,23 @@ Props for every component: `components.md`.
 
 `position` as a number is the vertical centre, 0..1. Keep the band inside the platform safe zone (QA checks). In a card layout, place captions in the space under the card.
 
+## fx (timed whole-picture effects)
+
+```jsonc
+"fx": [{"type": "snapzoom|crashzoom|whip|rgbsplit|glitch|shake|frameskip", "at": <anchor>, "dur": 0.4,
+        "intensity": 0.6, "easing": "expo", "direction": "left", "x": 0.5, "y": 0.45, "why": "what this tells the viewer"}]
+```
+
+Applies to the whole picture except captions. `whip` and `crashzoom` are centred on `at` (name the cut). `why` is required in practice: `resolve` warns without it. Details and limits: `effects.md`.
+
 ## audio
 
 ```jsonc
 "audio": {
   "dialogue": {"denoise": "auto|off|light|strong", "eq": true, "compress": true, "deess": true},
   "music": [{"path": "assets/music/bed.wav", "at": 0, "offset": 0, "gain_db": -19, "fade_in": 0.8, "fade_out": 2.0, "loop": true, "duck": true, "duck_db": -10}],
-  "sfx":   [{"path": "assets/sfx/whoosh.wav", "at": <anchor>, "gain_db": -12, "align": "start|peak|end"}],
+  "sfx":   [{"path": "assets/sfx/whoosh.wav", "at": <anchor>, "gain_db": -12, "align": "start|peak|end", "reverse": false}],
+  "silence": [{"at": <anchor>, "dur": 0.5, "fade": 0.06, "keep_sfx": false, "why": "..."}],     // music (and effects) drop out for a beat
   "mix":   {"lufs": -14, "true_peak": -1, "dialogue_lufs": -16, "music_gain_db": -19, "sfx_gain_db": -8, "duck_db": -10}
 }
 ```
@@ -121,7 +135,7 @@ Props for every component: `components.md`.
 
 ## grade
 
-`exposure` (stops), `contrast`, `saturation`, `temperature` (− cool, + warm), `tint`, `gamma`, `lift`, `fade`, `shadows`, `highlights`, `fx: {vignette, grain}`. Start from the picture notes in the transcript; move in small steps (exposure ±0.3, contrast 1.05 to 1.15, saturation 1.05 to 1.15) and check a still. B-roll layers take their own `props.grade` so mixed sources can be matched.
+`exposure` (stops), `contrast`, `saturation`, `temperature` (− cool, + warm), `tint`, `gamma`, `lift`, `fade`, `shadows`, `highlights`, `fx: {vignette, grain, halation, bloom, weave, chroma, scanlines, noise, dust, flicker, gate, selective{keep,amount}}`. `look` names a whole film look from `registry/effects.json` (`film-35mm`, `super-8`, `vhs`, `bleach-bypass`, `monochrome`, `vintage-archival`, `teal-orange`, `dark-investigative`, `future-tech`, `selective-red`) with `lookAmount` 0 to 1.5; `looks: [{look, at, until|dur, amount}]` applies one to a passage only. A look grades everything except captions; the plain keys grade the a-roll. Start from the picture notes in the transcript; move in small steps (exposure ±0.3, contrast 1.05 to 1.15, saturation 1.05 to 1.15) and check a still. B-roll layers take their own `props.grade` so mixed sources can be matched.
 
 ## cover
 

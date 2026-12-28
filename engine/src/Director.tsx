@@ -1,9 +1,10 @@
 import React from 'react';
-import {AbsoluteFill, Sequence, useCurrentFrame, useVideoConfig} from 'remotion';
+import {AbsoluteFill, Freeze, Sequence, useCurrentFrame, useVideoConfig} from 'remotion';
 import {ARollSegment, CutOverlay} from './ARoll';
 import {Captions} from './Captions';
 import {customComponents} from './_custom';
 import {components} from './graphics';
+import {PictureFx} from './graphics/fx';
 import {envelope, rand} from './lib/anim';
 import {PlanCtx, defaultTheme} from './lib/ctx';
 import {useFontsReady} from './lib/fonts';
@@ -37,6 +38,8 @@ const Grain: React.FC<{amount: number}> = ({amount}) => {
   );
 };
 
+const LoopHead: React.FC<{plan: any}> = ({plan}) => <Director {...plan} captions={{enabled: false}} __loopHead />;
+
 export const Director: React.FC<any> = (plan) => {
   useFontsReady();
   const theme = {...defaultTheme, ...(plan.theme ?? {})};
@@ -47,11 +50,18 @@ export const Director: React.FC<any> = (plan) => {
   const behind = layers.filter((l) => l.track >= 0 && l.behindSubject);
   const above = layers.filter((l) => l.track >= 0 && !l.behindSubject);
   const behindRanges = behind.map((l) => [l.from, l.from + l.frames]);
-  const fx = plan.grade?.fx ?? {};
+  const frame = useCurrentFrame();
+  // a look set for one passage replaces the video-wide look while it runs
+  const passage = (plan.grade?.ranges ?? []).find((g: any) => frame >= g.from && frame < g.from + g.frames);
+  const fx = passage?.fx ?? plan.grade?.fx ?? {};
+  const {fps, durationInFrames: total} = useVideoConfig();
+  // seamless loop: the last moments dissolve into the first frame, so a replay starts without a visible jump
+  const loopFrames = plan.meta.loop && !plan.__loopHead ? Math.max(2, Math.round(Number(plan.meta.loop === true ? 0.4 : plan.meta.loop) * fps)) : 0;
 
   return (
     <PlanCtx.Provider value={{theme, safe: plan.meta.safe, plan}}>
       <AbsoluteFill style={{background: plan.meta.background ?? theme.bg}}>
+        <PictureFx fx={fx} events={plan.fx ?? []}>
         {below.map((l) => (
           <Sequence key={l.id} from={l.from} durationInFrames={l.frames} name={`${l.type}:${l.id}`}>
             <Layer layer={l} />
@@ -102,6 +112,12 @@ export const Director: React.FC<any> = (plan) => {
             <Layer layer={l} />
           </Sequence>
         ))}
+        </PictureFx>
+        {loopFrames && frame >= total - loopFrames ? (
+          <AbsoluteFill style={{opacity: Math.min(1, (frame - (total - loopFrames) + 1) / loopFrames)}}>
+            <Freeze frame={0}><LoopHead plan={plan} /></Freeze>
+          </AbsoluteFill>
+        ) : null}
         {plan.captions?.enabled !== false ? <Captions captions={plan.captions ?? {}} /> : null}
         {fx.grain ? <Grain amount={fx.grain} /> : null}
       </AbsoluteFill>

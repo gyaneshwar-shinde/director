@@ -1,5 +1,5 @@
 import React from 'react';
-import {AbsoluteFill, Img, OffthreadVideo, interpolate, staticFile} from 'remotion';
+import {AbsoluteFill, Freeze, Img, OffthreadVideo, interpolate, staticFile} from 'remotion';
 import {clamp, easeInOut, easeOut, easeOutExpo, lerp, prog, rand, spr} from '../lib/anim';
 import {body, region, useG} from '../lib/ctx';
 import {fontStack} from '../lib/fonts';
@@ -42,8 +42,21 @@ const move = (frame: number, dur: number, kb: any) => {
   return `scale(${lerp(a.scale, b.scale, k)}) translate(${lerp(a.x, b.x, k) * 100}%, ${lerp(a.y, b.y, k) * 100}%)`;
 };
 
+/** Speed ramp: source time for an output frame when the speed changes along the clip. ramp = [{t: 0..1 of the layer, speed}], eased between points. */
+export const rampFrame = (frame: number, dur: number, ramp: {t: number; speed: number}[]) => {
+  const pts = [...ramp].sort((a, b) => a.t - b.t);
+  const at = (x: number) => {
+    if (x <= pts[0].t) return pts[0].speed;
+    for (let i = 1; i < pts.length; i++) if (x <= pts[i].t) { const k = easeInOut((x - pts[i - 1].t) / Math.max(pts[i].t - pts[i - 1].t, 1e-6)); return lerp(pts[i - 1].speed, pts[i].speed, k); }
+    return pts[pts.length - 1].speed;
+  };
+  let src = 0;
+  for (let f = 0; f < frame; f++) src += at(f / Math.max(dur - 1, 1));
+  return src;
+};
+
 /** B-roll video. props: src, startFrom(sec), playbackRate, frame, fit, kenburns, credit, grade, dim, focus{x,y}, shake(px), vignette(0..1), flashIn(0..1) */
-export const Video: React.FC<any> = ({src, startFrom = 0, playbackRate = 1, frame: frameKind = 'full', fit = 'cover', kenburns, credit, grade, dim = 0, focus, durationInFrames, layerId, loop, shake = 0, vignette = 0, flashIn = 0}) => {
+export const Video: React.FC<any> = ({src, startFrom = 0, playbackRate = 1, frame: frameKind = 'full', fit = 'cover', kenburns, credit, grade, dim = 0, focus, durationInFrames, layerId, loop, ramp, shake = 0, vignette = 0, flashIn = 0}) => {
   const g = useG();
   const {frame, fps, u, theme} = g;
   // camera shake: a hit that settles in about half a second, over a faint constant rumble
@@ -58,11 +71,16 @@ export const Video: React.FC<any> = ({src, startFrom = 0, playbackRate = 1, fram
       {!isNeutral(grade) ? <GradeFilter id={gid} grade={grade as Grade} /> : null}
       <div style={{...outer, overflow: 'hidden', borderRadius: rounded ? theme.radius * 1.3 * u : 0, boxShadow: rounded ? '0 30px 90px rgba(0,0,0,0.6)' : undefined,
         transform: rounded ? `scale(${lerp(0.9, 1, card)})` : undefined, border: rounded ? `${2 * u}px solid rgba(255,255,255,0.14)` : undefined}}>
-        <OffthreadVideo
-          src={url(src)} trimBefore={Math.round(startFrom * fps)} playbackRate={playbackRate} muted
+        {(() => {
+          const v = (
+            <OffthreadVideo
+          src={url(src)} trimBefore={Math.round(startFrom * fps)} playbackRate={ramp ? 1 : playbackRate} muted
           style={{width: '100%', height: '100%', objectFit: fit, objectPosition: focus ? `${focus.x * 100}% ${focus.y * 100}%` : undefined,
             transform: `${shake ? `translate(${sx}px, ${sy}px) scale(${1 + shake * 0.0035}) ` : ''}${move(frame, durationInFrames, kenburns ?? {from: {scale: 1.0}, to: {scale: 1.06}})}`.replace(/ none$/, ''), filter: !isNeutral(grade) ? `url(#${gid})` : undefined}}
         />
+          );
+          return ramp ? <Freeze frame={rampFrame(frame, durationInFrames, ramp)}>{v}</Freeze> : v;
+        })()}
         {dim ? <AbsoluteFill style={{background: `rgba(0,0,0,${dim})`}} /> : null}
         {vignette ? <AbsoluteFill style={{background: `radial-gradient(ellipse at center, rgba(0,0,0,0) 38%, rgba(0,0,0,${vignette}) 112%)`}} /> : null}
         {flashIn ? <AbsoluteFill style={{background: '#FFF3DC', mixBlendMode: 'screen', opacity: interpolate(frame, [0, 1, 9], [flashIn, flashIn * 0.75, 0], clamp)}} /> : null}

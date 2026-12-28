@@ -1,0 +1,1601 @@
+{
+ "meta": {
+  "title": "The First Flight (trailer)",
+  "platform": "reels",
+  "target_duration": 46,
+  "background": "#000000"
+ },
+ "theme": {
+  "fontHeading": "Montserrat",
+  "fontBody": "Inter",
+  "accent": "#F2B24A",
+  "accent2": "#7FB4D6",
+  "headingWeight": 800,
+  "bg": "#000000"
+ },
+ "edit": {
+  "max_pause": 0.38,
+  "pad_in": 0.05,
+  "pad_out": 0.1
+ },
+ "grade": {
+  "exposure": 0.04,
+  "contrast": 1.34,
+  "saturation": 0.5,
+  "temperature": -0.09,
+  "shadows": 0.0,
+  "fx": {
+   "vignette": 0.55,
+   "grain": 0.09
+  }
+ },
+ "framing": {
+  "mode": "face",
+  "targetY": 0.45,
+  "rect": {
+   "x": 0,
+   "y": 0.155,
+   "w": 1,
+   "h": 0.545
+  },
+  "radius": 0,
+  "shadow": false,
+  "border": false
+ },
+ "aroll": [
+  {
+   "id": "open",
+   "gap": 2.4
+  },
+  {
+   "id": "a1",
+   "words": [
+    91,
+    108
+   ]
+  },
+  {
+   "id": "a2",
+   "words": [
+    109,
+    117
+   ],
+   "framing": {
+    "zoom": 1.06,
+    "zoomTo": 1.2
+   }
+  },
+  {
+   "id": "blk",
+   "gap": 0.8
+  },
+  {
+   "id": "ign",
+   "gap": 3.9959
+  },
+  {
+   "id": "a3",
+   "words": [
+    118,
+    145
+   ],
+   "framing": {
+    "zoom": 1.12,
+    "zoomTo": 1.24
+   }
+  },
+  {
+   "id": "m2",
+   "gap": 3.9959
+  },
+  {
+   "id": "a4",
+   "words": [
+    146,
+    158
+   ],
+   "framing": {
+    "zoom": 1.1,
+    "zoomTo": 1.26
+   }
+  },
+  {
+   "id": "m3",
+   "gap": 2.9969
+  },
+  {
+   "id": "a5",
+   "words": [
+    236,
+    252
+   ],
+   "framing": {
+    "zoom": 1.0,
+    "zoomTo": 1.08
+   }
+  },
+  {
+   "id": "a6",
+   "words": [
+    319,
+    325
+   ],
+   "framing": {
+    "zoom": 1.1,
+    "zoomTo": 1.14
+   }
+  },
+  {
+   "id": "a7",
+   "words": [
+    326,
+    328
+   ],
+   "framing": {
+    "zoom": 1.18,
+    "zoomTo": 1.24
+   }
+  },
+  {
+   "id": "a8",
+   "words": [
+    329,
+    338
+   ],
+   "framing": {
+    "zoom": 1.34,
+    "zoomTo": 1.46
+   },
+   "lead": 0.0,
+   "tail": 0.25
+  },
+  {
+   "id": "blk2",
+   "gap": 0.9
+  },
+  {
+   "id": "fin",
+   "gap": 4.4
+  }
+ ],
+ "layers": [
+  {
+   "id": "o_pad",
+   "type": "Video",
+   "at": 0,
+   "until": {
+    "seg": "a1",
+    "edge": "start",
+    "offset": 0.0
+   },
+   "track": 5,
+   "covers": true,
+   "props": {
+    "src": "assets/broll/nasa-sts-1-file-footage-for-40th-anniversary.mp4",
+    "startFrom": 29.86,
+    "grade": {
+     "contrast": 1.22,
+     "saturation": 0.78,
+     "temperature": -0.05,
+     "exposure": -0.06
+    },
+    "vignette": 0.6,
+    "focus": {
+     "x": 0.5,
+     "y": 0.5
+    },
+    "kenburns": {
+     "from": {
+      "scale": 1.04
+     },
+     "to": {
+      "scale": 1.13
+     }
+    },
+    "playbackRate": 0.72,
+    "dim": 0.45,
+    "frame": {
+     "x": 0,
+     "y": 0.155,
+     "w": 1,
+     "h": 0.545,
+     "radius": 0
+    }
+   },
+   "enter": {
+    "type": "none"
+   },
+   "exit": {
+    "type": "none"
+   }
+  },
+  {
+   "id": "o_date",
+   "type": "TrailerCard",
+   "at": {
+    "t": 0.2
+   },
+   "until": {
+    "seg": "a1",
+    "edge": "start",
+    "offset": -0.12
+   },
+   "track": 30,
+   "covers": true,
+   "props": {
+    "lines": [
+     "April 12",
+     "1981"
+    ],
+    "bg": "none",
+    "y": 0.43,
+    "size": 190
+   },
+   "claims": [
+    "c1"
+   ],
+   "enter": {
+    "type": "none"
+   },
+   "exit": {
+    "type": "fade",
+    "dur": 0.2
+   }
+  },
+  {
+   "id": "a1_suit",
+   "type": "Video",
+   "at": {
+    "seg": "a1",
+    "edge": "start",
+    "offset": 0.0
+   },
+   "until": {
+    "word": 97,
+    "edge": "start",
+    "offset": 0
+   },
+   "track": 5,
+   "covers": true,
+   "props": {
+    "src": "assets/broll/nasa-sts-1-file-footage-for-40th-anniversary.mp4",
+    "startFrom": 26.0,
+    "grade": {
+     "contrast": 1.22,
+     "saturation": 0.78,
+     "temperature": -0.05,
+     "exposure": -0.06
+    },
+    "vignette": 0.6,
+    "focus": {
+     "x": 0.5,
+     "y": 0.5
+    },
+    "kenburns": {
+     "from": {
+      "scale": 1.045
+     },
+     "to": {
+      "scale": 1.11
+     }
+    },
+    "frame": {
+     "x": 0,
+     "y": 0.155,
+     "w": 1,
+     "h": 0.545,
+     "radius": 0
+    }
+   },
+   "enter": {
+    "type": "none"
+   },
+   "exit": {
+    "type": "none"
+   }
+  },
+  {
+   "id": "a1_walk",
+   "type": "Video",
+   "at": {
+    "word": 97,
+    "edge": "start",
+    "offset": 0
+   },
+   "until": {
+    "word": 105,
+    "edge": "start",
+    "offset": 0
+   },
+   "track": 5,
+   "covers": true,
+   "props": {
+    "src": "assets/broll/nasa-sts-1-file-footage-for-40th-anniversary.mp4",
+    "startFrom": 20.6,
+    "grade": {
+     "contrast": 1.22,
+     "saturation": 0.78,
+     "temperature": -0.05,
+     "exposure": -0.06
+    },
+    "vignette": 0.6,
+    "focus": {
+     "x": 0.5,
+     "y": 0.5
+    },
+    "kenburns": {
+     "from": {
+      "scale": 1.045
+     },
+     "to": {
+      "scale": 1.11
+     }
+    },
+    "frame": {
+     "x": 0,
+     "y": 0.155,
+     "w": 1,
+     "h": 0.545,
+     "radius": 0
+    }
+   },
+   "enter": {
+    "type": "none"
+   },
+   "exit": {
+    "type": "none"
+   }
+  },
+  {
+   "id": "a1_crip",
+   "type": "Video",
+   "at": {
+    "word": 105,
+    "edge": "start",
+    "offset": 0
+   },
+   "until": {
+    "word": 107,
+    "edge": "start",
+    "offset": 0
+   },
+   "track": 5,
+   "covers": true,
+   "props": {
+    "src": "assets/broll/nasa-sts-1-file-footage-for-40th-anniversary.mp4",
+    "startFrom": 14.0,
+    "grade": {
+     "contrast": 1.22,
+     "saturation": 0.78,
+     "temperature": -0.05,
+     "exposure": -0.06
+    },
+    "vignette": 0.6,
+    "focus": {
+     "x": 0.5,
+     "y": 0.5
+    },
+    "kenburns": {
+     "from": {
+      "scale": 1.045
+     },
+     "to": {
+      "scale": 1.11
+     }
+    },
+    "frame": {
+     "x": 0,
+     "y": 0.155,
+     "w": 1,
+     "h": 0.545,
+     "radius": 0
+    }
+   },
+   "enter": {
+    "type": "none"
+   },
+   "exit": {
+    "type": "none"
+   }
+  },
+  {
+   "id": "a1_john",
+   "type": "Video",
+   "at": {
+    "word": 107,
+    "edge": "start",
+    "offset": 0
+   },
+   "until": {
+    "word": 111,
+    "edge": "start",
+    "offset": -0.05
+   },
+   "track": 5,
+   "covers": true,
+   "props": {
+    "src": "assets/broll/nasa-sts-1-file-footage-for-40th-anniversary.mp4",
+    "startFrom": 17.0,
+    "grade": {
+     "contrast": 1.22,
+     "saturation": 0.78,
+     "temperature": -0.05,
+     "exposure": -0.06
+    },
+    "vignette": 0.6,
+    "focus": {
+     "x": 0.5,
+     "y": 0.5
+    },
+    "kenburns": {
+     "from": {
+      "scale": 1.045
+     },
+     "to": {
+      "scale": 1.11
+     }
+    },
+    "frame": {
+     "x": 0,
+     "y": 0.155,
+     "w": 1,
+     "h": 0.545,
+     "radius": 0
+    }
+   },
+   "enter": {
+    "type": "none"
+   },
+   "exit": {
+    "type": "none"
+   }
+  },
+  {
+   "id": "i1",
+   "type": "Video",
+   "at": {
+    "seg": "ign",
+    "edge": "start",
+    "offset": 0.0
+   },
+   "until": {
+    "seg": "ign",
+    "edge": "start",
+    "offset": 0.4995
+   },
+   "track": 5,
+   "covers": true,
+   "props": {
+    "src": "assets/broll/nasa-sts-1-file-footage-for-40th-anniversary.mp4",
+    "startFrom": 35.0,
+    "grade": {
+     "contrast": 1.24,
+     "saturation": 1.08,
+     "temperature": 0.05,
+     "exposure": -0.05
+    },
+    "vignette": 0.6,
+    "focus": {
+     "x": 0.5,
+     "y": 0.5
+    },
+    "kenburns": {
+     "from": {
+      "scale": 1.045
+     },
+     "to": {
+      "scale": 1.11
+     }
+    },
+    "shake": 16,
+    "flashIn": 0.9
+   },
+   "enter": {
+    "type": "none"
+   },
+   "exit": {
+    "type": "none"
+   }
+  },
+  {
+   "id": "i2",
+   "type": "Video",
+   "at": {
+    "seg": "ign",
+    "edge": "start",
+    "offset": 0.4995
+   },
+   "until": {
+    "seg": "ign",
+    "edge": "start",
+    "offset": 1.4985
+   },
+   "track": 5,
+   "covers": true,
+   "props": {
+    "src": "assets/broll/nasa-sts-1-columbia-40th-anniversary.mp4",
+    "startFrom": 7.0,
+    "grade": {
+     "contrast": 1.24,
+     "saturation": 1.08,
+     "temperature": 0.05,
+     "exposure": -0.05
+    },
+    "vignette": 0.6,
+    "focus": {
+     "x": 0.5,
+     "y": 0.5
+    },
+    "kenburns": {
+     "from": {
+      "scale": 1.045
+     },
+     "to": {
+      "scale": 1.11
+     }
+    },
+    "shake": 26,
+    "flashIn": 0.5
+   },
+   "enter": {
+    "type": "none"
+   },
+   "exit": {
+    "type": "none"
+   }
+  },
+  {
+   "id": "i3",
+   "type": "Video",
+   "at": {
+    "seg": "ign",
+    "edge": "start",
+    "offset": 1.4985
+   },
+   "until": {
+    "seg": "ign",
+    "edge": "start",
+    "offset": 2.4974
+   },
+   "track": 5,
+   "covers": true,
+   "props": {
+    "src": "assets/broll/nasa-sts-1-file-footage-for-40th-anniversary.mp4",
+    "startFrom": 38.4,
+    "grade": {
+     "contrast": 1.24,
+     "saturation": 1.08,
+     "temperature": 0.05,
+     "exposure": -0.05
+    },
+    "vignette": 0.6,
+    "focus": {
+     "x": 0.5,
+     "y": 0.5
+    },
+    "kenburns": {
+     "from": {
+      "scale": 1.045
+     },
+     "to": {
+      "scale": 1.11
+     }
+    },
+    "shake": 30,
+    "flashIn": 0.6
+   },
+   "enter": {
+    "type": "none"
+   },
+   "exit": {
+    "type": "none"
+   }
+  },
+  {
+   "id": "i_card",
+   "type": "TrailerCard",
+   "at": {
+    "seg": "ign",
+    "edge": "start",
+    "offset": 2.4974
+   },
+   "until": {
+    "seg": "a3",
+    "edge": "start",
+    "offset": 0.0
+   },
+   "track": 30,
+   "covers": true,
+   "props": {
+    "lines": [
+     "The first",
+     "flight"
+    ],
+    "sub": "of the Space Shuttle",
+    "size": 210
+   },
+   "claims": [
+    "c1",
+    "c5"
+   ],
+   "enter": {
+    "type": "none"
+   },
+   "exit": {
+    "type": "none"
+   }
+  },
+  {
+   "id": "l1",
+   "type": "Video",
+   "at": {
+    "seg": "a3",
+    "edge": "start",
+    "offset": 0.0
+   },
+   "until": {
+    "word": 126,
+    "edge": "start",
+    "offset": -0.05
+   },
+   "track": 5,
+   "covers": true,
+   "props": {
+    "src": "assets/broll/nasa-sts-1-columbia-40th-anniversary.mp4",
+    "startFrom": 15.2,
+    "grade": {
+     "contrast": 1.24,
+     "saturation": 1.08,
+     "temperature": 0.05,
+     "exposure": -0.05
+    },
+    "vignette": 0.6,
+    "focus": {
+     "x": 0.5,
+     "y": 0.5
+    },
+    "kenburns": {
+     "from": {
+      "scale": 1.045
+     },
+     "to": {
+      "scale": 1.11
+     }
+    },
+    "shake": 14
+   },
+   "enter": {
+    "type": "none"
+   },
+   "exit": {
+    "type": "none"
+   }
+  },
+  {
+   "id": "heart",
+   "type": "HeartMonitor",
+   "at": {
+    "word": 126,
+    "edge": "start",
+    "offset": -0.05
+   },
+   "until": {
+    "word": 134,
+    "edge": "start",
+    "offset": 0
+   },
+   "track": 20,
+   "covers": true,
+   "claims": [
+    "c3"
+   ],
+   "enter": {
+    "type": "none"
+   },
+   "exit": {
+    "type": "none"
+   },
+   "props": {
+    "from": 70,
+    "value": 130,
+    "countAt": 0.1,
+    "countDur": 1.0,
+    "label": "Heart rate"
+   }
+  },
+  {
+   "id": "l2",
+   "type": "Video",
+   "at": {
+    "word": 134,
+    "edge": "start",
+    "offset": 0
+   },
+   "until": {
+    "word": 140,
+    "edge": "start",
+    "offset": -0.04
+   },
+   "track": 5,
+   "covers": true,
+   "props": {
+    "src": "assets/broll/nasa-sts-1-file-footage-for-40th-anniversary.mp4",
+    "startFrom": 46.4,
+    "grade": {
+     "contrast": 1.24,
+     "saturation": 1.08,
+     "temperature": 0.05,
+     "exposure": -0.05
+    },
+    "vignette": 0.6,
+    "focus": {
+     "x": 0.5,
+     "y": 0.5
+    },
+    "kenburns": {
+     "from": {
+      "scale": 1.045
+     },
+     "to": {
+      "scale": 1.11
+     }
+    },
+    "shake": 12,
+    "flashIn": 0.35
+   },
+   "enter": {
+    "type": "none"
+   },
+   "exit": {
+    "type": "none"
+   }
+  },
+  {
+   "id": "m1",
+   "type": "Video",
+   "at": {
+    "seg": "m2",
+    "edge": "start",
+    "offset": 0.0
+   },
+   "until": {
+    "seg": "m2",
+    "edge": "start",
+    "offset": 0.999
+   },
+   "track": 5,
+   "covers": true,
+   "props": {
+    "src": "assets/broll/nasa-sts-1-columbia-40th-anniversary.mp4",
+    "startFrom": 20.6,
+    "grade": {
+     "contrast": 1.24,
+     "saturation": 1.08,
+     "temperature": 0.05,
+     "exposure": -0.05
+    },
+    "vignette": 0.6,
+    "focus": {
+     "x": 0.5,
+     "y": 0.5
+    },
+    "kenburns": {
+     "from": {
+      "scale": 1.045
+     },
+     "to": {
+      "scale": 1.11
+     }
+    },
+    "shake": 22,
+    "flashIn": 0.6
+   },
+   "enter": {
+    "type": "none"
+   },
+   "exit": {
+    "type": "none"
+   }
+  },
+  {
+   "id": "m_two",
+   "type": "TrailerCard",
+   "at": {
+    "seg": "m2",
+    "edge": "start",
+    "offset": 0.999
+   },
+   "until": {
+    "seg": "m2",
+    "edge": "start",
+    "offset": 1.998
+   },
+   "track": 30,
+   "covers": true,
+   "props": {
+    "lines": [
+     "Two men"
+    ],
+    "size": 230
+   },
+   "claims": [
+    "c1"
+   ],
+   "enter": {
+    "type": "none"
+   },
+   "exit": {
+    "type": "none"
+   }
+  },
+  {
+   "id": "m2v",
+   "type": "Video",
+   "at": {
+    "seg": "m2",
+    "edge": "start",
+    "offset": 1.998
+   },
+   "until": {
+    "seg": "m2",
+    "edge": "start",
+    "offset": 2.9969
+   },
+   "track": 5,
+   "covers": true,
+   "props": {
+    "src": "assets/broll/nasa-sts-1-file-footage-for-40th-anniversary.mp4",
+    "startFrom": 66.4,
+    "grade": {
+     "contrast": 1.22,
+     "saturation": 0.78,
+     "temperature": -0.05,
+     "exposure": -0.06
+    },
+    "vignette": 0.6,
+    "focus": {
+     "x": 0.5,
+     "y": 0.5
+    },
+    "kenburns": {
+     "from": {
+      "scale": 1.045
+     },
+     "to": {
+      "scale": 1.11
+     }
+    },
+    "shake": 14,
+    "flashIn": 0.4
+   },
+   "enter": {
+    "type": "none"
+   },
+   "exit": {
+    "type": "none"
+   }
+  },
+  {
+   "id": "m_one",
+   "type": "TrailerCard",
+   "at": {
+    "seg": "m2",
+    "edge": "start",
+    "offset": 2.9969
+   },
+   "until": {
+    "seg": "a4",
+    "edge": "start",
+    "offset": 0.0
+   },
+   "track": 30,
+   "covers": true,
+   "props": {
+    "lines": [
+     "One",
+     "machine"
+    ],
+    "size": 230
+   },
+   "claims": [
+    "c1"
+   ],
+   "enter": {
+    "type": "none"
+   },
+   "exit": {
+    "type": "none"
+   }
+  },
+  {
+   "id": "f1",
+   "type": "Video",
+   "at": {
+    "seg": "a4",
+    "edge": "start",
+    "offset": 0.0
+   },
+   "until": {
+    "word": 150,
+    "edge": "start",
+    "offset": 0
+   },
+   "track": 5,
+   "covers": true,
+   "props": {
+    "src": "assets/broll/nasa-sts-1-file-footage-for-40th-anniversary.mp4",
+    "startFrom": 84.0,
+    "grade": {
+     "contrast": 1.22,
+     "saturation": 0.78,
+     "temperature": -0.05,
+     "exposure": -0.06
+    },
+    "vignette": 0.6,
+    "focus": {
+     "x": 0.5,
+     "y": 0.5
+    },
+    "kenburns": {
+     "from": {
+      "scale": 1.045
+     },
+     "to": {
+      "scale": 1.11
+     }
+    }
+   },
+   "enter": {
+    "type": "none"
+   },
+   "exit": {
+    "type": "none"
+   }
+  },
+  {
+   "id": "f2",
+   "type": "Video",
+   "at": {
+    "word": 150,
+    "edge": "start",
+    "offset": 0
+   },
+   "until": {
+    "word": 152,
+    "edge": "start",
+    "offset": -0.04
+   },
+   "track": 5,
+   "covers": true,
+   "props": {
+    "src": "assets/broll/nasa-sts-1-file-footage-for-40th-anniversary.mp4",
+    "startFrom": 73.0,
+    "grade": {
+     "contrast": 1.22,
+     "saturation": 0.78,
+     "temperature": -0.05,
+     "exposure": -0.06
+    },
+    "vignette": 0.6,
+    "focus": {
+     "x": 0.5,
+     "y": 0.5
+    },
+    "kenburns": {
+     "from": {
+      "scale": 1.045
+     },
+     "to": {
+      "scale": 1.11
+     }
+    }
+   },
+   "enter": {
+    "type": "none"
+   },
+   "exit": {
+    "type": "none"
+   }
+  },
+  {
+   "id": "r1",
+   "type": "Video",
+   "at": {
+    "seg": "m3",
+    "edge": "start",
+    "offset": 0.0
+   },
+   "until": {
+    "seg": "m3",
+    "edge": "start",
+    "offset": 0.999
+   },
+   "track": 5,
+   "covers": true,
+   "props": {
+    "src": "assets/broll/nasa-sts-1-columbia-40th-anniversary.mp4",
+    "startFrom": 37.4,
+    "grade": {
+     "contrast": 1.22,
+     "saturation": 0.78,
+     "temperature": -0.05,
+     "exposure": -0.06
+    },
+    "vignette": 0.6,
+    "focus": {
+     "x": 0.5,
+     "y": 0.5
+    },
+    "kenburns": {
+     "from": {
+      "scale": 1.045
+     },
+     "to": {
+      "scale": 1.11
+     }
+    },
+    "shake": 12,
+    "flashIn": 0.4
+   },
+   "enter": {
+    "type": "none"
+   },
+   "exit": {
+    "type": "none"
+   }
+  },
+  {
+   "id": "r2",
+   "type": "Video",
+   "at": {
+    "seg": "m3",
+    "edge": "start",
+    "offset": 0.999
+   },
+   "until": {
+    "seg": "m3",
+    "edge": "start",
+    "offset": 1.7482
+   },
+   "track": 5,
+   "covers": true,
+   "props": {
+    "src": "assets/broll/nasa-sts-1-columbia-40th-anniversary.mp4",
+    "startFrom": 78.0,
+    "grade": {
+     "contrast": 1.22,
+     "saturation": 0.78,
+     "temperature": -0.05,
+     "exposure": -0.06
+    },
+    "vignette": 0.6,
+    "focus": {
+     "x": 0.5,
+     "y": 0.5
+    },
+    "kenburns": {
+     "from": {
+      "scale": 1.045
+     },
+     "to": {
+      "scale": 1.11
+     }
+    }
+   },
+   "enter": {
+    "type": "none"
+   },
+   "exit": {
+    "type": "none"
+   }
+  },
+  {
+   "id": "m_40",
+   "type": "TrailerCard",
+   "at": {
+    "seg": "m3",
+    "edge": "start",
+    "offset": 1.7482
+   },
+   "until": {
+    "seg": "a5",
+    "edge": "start",
+    "offset": 0.0
+   },
+   "track": 30,
+   "covers": true,
+   "props": {
+    "lines": [
+     "40 years",
+     "later"
+    ],
+    "size": 210
+   },
+   "claims": [
+    "c6"
+   ],
+   "enter": {
+    "type": "none"
+   },
+   "exit": {
+    "type": "none"
+   }
+  },
+  {
+   "id": "moon",
+   "type": "Image",
+   "at": {
+    "word": 245,
+    "edge": "start",
+    "offset": -0.04
+   },
+   "until": {
+    "seg": "a6",
+    "edge": "start",
+    "offset": 0.0
+   },
+   "track": 5,
+   "covers": true,
+   "enter": {
+    "type": "none"
+   },
+   "exit": {
+    "type": "none"
+   },
+   "props": {
+    "src": "assets/images/nasa-photograph-of-nearly-full-moon-taken-from-apollo-8.jpg",
+    "grade": {
+     "contrast": 1.2,
+     "saturation": 0.5
+    },
+    "kenburns": {
+     "from": {
+      "scale": 1.0
+     },
+     "to": {
+      "scale": 1.12
+     }
+    }
+   }
+  },
+  {
+   "id": "mars",
+   "type": "Image",
+   "at": {
+    "word": 321,
+    "edge": "start",
+    "offset": -0.04
+   },
+   "until": {
+    "seg": "a7",
+    "edge": "start",
+    "offset": 0.0
+   },
+   "track": 5,
+   "covers": true,
+   "enter": {
+    "type": "none"
+   },
+   "exit": {
+    "type": "none"
+   },
+   "props": {
+    "src": "assets/images/nasa-valles-marineris-hemisphere.jpg",
+    "grade": {
+     "contrast": 1.15,
+     "saturation": 1.05
+    },
+    "kenburns": {
+     "from": {
+      "scale": 1.3,
+      "y": 0.09
+     },
+     "to": {
+      "scale": 1.44,
+      "y": 0.09
+     }
+    }
+   }
+  },
+  {
+   "id": "lt",
+   "type": "LowerThird",
+   "at": {
+    "seg": "a5",
+    "edge": "start",
+    "offset": 0.15
+   },
+   "until": {
+    "word": 245,
+    "edge": "start",
+    "offset": -0.08
+   },
+   "track": 25,
+   "claims": [
+    "c1"
+   ],
+   "props": {
+    "name": "Bob Crippen",
+    "role": "Pilot, first Space Shuttle flight",
+    "pos": {
+     "x": 0.08,
+     "y": 0.585,
+     "w": 0.84,
+     "h": 0.09
+    }
+   }
+  },
+  {
+   "id": "dust",
+   "type": "Particles",
+   "at": {
+    "seg": "fin",
+    "edge": "start",
+    "offset": 0.0
+   },
+   "until": "end",
+   "track": 28,
+   "props": {
+    "count": 60,
+    "speed": 0.25,
+    "opacity": 0.4,
+    "size": 4,
+    "color": "#FFDDA6"
+   },
+   "enter": {
+    "type": "fade",
+    "dur": 0.6
+   }
+  },
+  {
+   "id": "title",
+   "type": "TrailerCard",
+   "at": {
+    "seg": "fin",
+    "edge": "start",
+    "offset": 0.0
+   },
+   "until": "end",
+   "track": 27,
+   "covers": true,
+   "props": {
+    "lines": [
+     "The first",
+     "flight"
+    ],
+    "size": 240,
+    "y": 0.44,
+    "kicker": "Space Shuttle Columbia",
+    "sub": "Bob Crippen, pilot. April 12, 1981"
+   },
+   "claims": [
+    "c1",
+    "c5"
+   ],
+   "enter": {
+    "type": "none"
+   },
+   "exit": {
+    "type": "fade",
+    "dur": 0.7
+   }
+  }
+ ],
+ "captions": {
+  "enabled": true,
+  "style": {
+   "font": "Montserrat",
+   "weight": 700,
+   "size": 58,
+   "highlight": "#FFFFFF",
+   "maxWords": 5,
+   "maxChars": 22,
+   "lines": 2,
+   "position": 0.742,
+   "stroke": {
+    "color": "#000000",
+    "width": 7
+   },
+   "animation": "fade"
+  },
+  "auto_emphasis_numbers": false,
+  "hide_during": []
+ },
+ "audio": {
+  "mix": {
+   "balance": "trailer"
+  },
+  "dialogue": {
+   "denoise": "auto"
+  },
+  "music": [
+   {
+    "path": "assets/music/trailer_drums.wav",
+    "at": 0
+   },
+   {
+    "path": "assets/music/trailer_riser.wav",
+    "at": 0,
+    "gain_db": -3,
+    "ride_db": 6
+   }
+  ],
+  "sfx": [
+   {
+    "path": "assets/sfx/t_drum.wav",
+    "at": {
+     "t": 0.05
+    },
+    "gain_db": -5
+   },
+   {
+    "path": "assets/sfx/t_horn.wav",
+    "at": {
+     "t": 0.2
+    },
+    "gain_db": -11,
+    "dur": 5.0,
+    "align": "peak"
+   },
+   {
+    "path": "assets/sfx/t_heart.wav",
+    "at": {
+     "word": 112,
+     "edge": "start",
+     "offset": 0.0
+    },
+    "gain_db": -6
+   },
+   {
+    "path": "assets/sfx/t_heart.wav",
+    "at": {
+     "word": 112,
+     "edge": "start",
+     "offset": 0.75
+    },
+    "gain_db": -6
+   },
+   {
+    "path": "assets/sfx/t_heart.wav",
+    "at": {
+     "seg": "blk",
+     "edge": "start",
+     "offset": 0.12
+    },
+    "gain_db": -2
+   },
+   {
+    "path": "assets/sfx/t_epic.wav",
+    "at": {
+     "seg": "ign",
+     "edge": "start",
+     "offset": 0.0
+    },
+    "gain_db": -1,
+    "align": "peak"
+   },
+   {
+    "path": "assets/sfx/t_flames.wav",
+    "at": {
+     "seg": "ign",
+     "edge": "start",
+     "offset": 0.4995
+    },
+    "gain_db": -8
+   },
+   {
+    "path": "assets/sfx/t_drum.wav",
+    "at": {
+     "seg": "ign",
+     "edge": "start",
+     "offset": 1.4985
+    },
+    "gain_db": -5
+   },
+   {
+    "path": "assets/sfx/t_big.wav",
+    "at": {
+     "seg": "ign",
+     "edge": "start",
+     "offset": 2.4974
+    },
+    "gain_db": -4,
+    "align": "peak"
+   },
+   {
+    "path": "assets/sfx/t_heart.wav",
+    "at": {
+     "word": 126,
+     "edge": "start",
+     "offset": 0.1
+    },
+    "gain_db": -6
+   },
+   {
+    "path": "assets/sfx/t_heart.wav",
+    "at": {
+     "word": 126,
+     "edge": "start",
+     "offset": 0.6
+    },
+    "gain_db": -6
+   },
+   {
+    "path": "assets/sfx/t_heart.wav",
+    "at": {
+     "word": 126,
+     "edge": "start",
+     "offset": 1.05
+    },
+    "gain_db": -6
+   },
+   {
+    "path": "assets/sfx/t_whoosh_hit.wav",
+    "at": {
+     "seg": "m2",
+     "edge": "start",
+     "offset": 0.0
+    },
+    "gain_db": -6,
+    "align": "peak"
+   },
+   {
+    "path": "assets/sfx/t_drum.wav",
+    "at": {
+     "seg": "m2",
+     "edge": "start",
+     "offset": 0.999
+    },
+    "gain_db": -3
+   },
+   {
+    "path": "assets/sfx/sweep.wav",
+    "at": {
+     "seg": "m2",
+     "edge": "start",
+     "offset": 1.998
+    },
+    "gain_db": -10,
+    "align": "peak"
+   },
+   {
+    "path": "assets/sfx/t_drum.wav",
+    "at": {
+     "seg": "m2",
+     "edge": "start",
+     "offset": 2.9969
+    },
+    "gain_db": -3
+   },
+   {
+    "path": "assets/sfx/rocket.wav",
+    "at": {
+     "seg": "m3",
+     "edge": "start",
+     "offset": 0.0
+    },
+    "gain_db": -9,
+    "align": "peak"
+   },
+   {
+    "path": "assets/sfx/t_big.wav",
+    "at": {
+     "seg": "m3",
+     "edge": "start",
+     "offset": 1.7482
+    },
+    "gain_db": -6,
+    "align": "peak"
+   },
+   {
+    "path": "assets/sfx/sweep_small.wav",
+    "at": {
+     "word": 245,
+     "edge": "start",
+     "offset": 0
+    },
+    "gain_db": -13,
+    "align": "peak"
+   },
+   {
+    "path": "assets/sfx/sweep_small.wav",
+    "at": {
+     "word": 321,
+     "edge": "start",
+     "offset": 0
+    },
+    "gain_db": -13,
+    "align": "peak"
+   },
+   {
+    "path": "assets/sfx/t_drum.wav",
+    "at": {
+     "seg": "a8",
+     "edge": "start",
+     "offset": 0.0
+    },
+    "gain_db": -6
+   },
+   {
+    "path": "assets/sfx/t_heart.wav",
+    "at": {
+     "seg": "a8",
+     "edge": "start",
+     "offset": 0.35
+    },
+    "gain_db": -7
+   },
+   {
+    "path": "assets/sfx/t_heart.wav",
+    "at": {
+     "seg": "a8",
+     "edge": "start",
+     "offset": 1.25
+    },
+    "gain_db": -7
+   },
+   {
+    "path": "assets/sfx/t_heart.wav",
+    "at": {
+     "seg": "blk2",
+     "edge": "start",
+     "offset": 0.3
+    },
+    "gain_db": -3
+   },
+   {
+    "path": "assets/sfx/t_epic.wav",
+    "at": {
+     "seg": "fin",
+     "edge": "start",
+     "offset": 0.0
+    },
+    "gain_db": -1,
+    "align": "peak"
+   },
+   {
+    "path": "assets/sfx/t_brass.wav",
+    "at": {
+     "seg": "fin",
+     "edge": "start",
+     "offset": 0.0
+    },
+    "gain_db": -4
+   }
+  ]
+ },
+ "cover": {
+  "title": "The first flight",
+  "kicker": "April 12, 1981",
+  "src": "assets/broll/nasa-sts-1-file-footage-for-40th-anniversary.mp4",
+  "time": 47.6,
+  "focus": {
+   "x": 0.5,
+   "y": 0.5
+  },
+  "size": 250,
+  "zoom": 1.06,
+  "align": "top",
+  "textAlign": "center",
+  "uppercase": true,
+  "font": "Bebas Neue",
+  "weight": 400,
+  "tracking": 0.06,
+  "grade": {
+   "contrast": 1.25,
+   "saturation": 0.9,
+   "exposure": -0.1,
+   "temperature": -0.03
+  }
+ },
+ "post": {
+  "title": "The First Flight: Bob Crippen and the first Space Shuttle launch",
+  "description": "\"I think we might really do it.\" Bob Crippen, pilot of STS-1, on the first Space Shuttle flight: April 12, 1981. Interview and footage: NASA. This is an independent edit, not made or endorsed by NASA.",
+  "hashtags": [
+   "#spaceshuttle",
+   "#STS1",
+   "#spacehistory",
+   "#trailer"
+  ]
+ }
+}

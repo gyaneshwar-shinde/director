@@ -61,7 +61,12 @@ Defects found and fixed along the way (by the automated checks, the sync test pa
 | Beat-aligned music editing (lift on a chosen moment, bar-line splice into the real ending) | Verified by measurement | on 5 tracks: beat spacing across the splice within 12 ms of normal, level step under 1.5 dB, note match 0.88 to 0.98. Not judged by ear |
 | Recorded sound effects (Mixkit), trimmed and level-matched | Verified | 22 effects held after discarding 3 poor matches; 7 used in the test reel |
 | Pixabay / YouTube Audio Library via the inbox folder | Mechanism verified | `library scan` tested with a self-made file only; no real Pixabay or YouTube file has been through it. No automatic download exists for either |
-| Mix for recorded tracks: loudness matching, speech-band ducking, fader riding | Verified by measurement | test reel: music 16 dB under speech throughout, WER unchanged at 2.0% |
+| Mix for recorded tracks: loudness matching, speech-band ducking, fader riding | Verified by measurement | three balances. Default on the documentary reel: music 10.6 dB under speech, WER 2.0%. Trailer: 6.2 dB, WER 1.0%. `subtle` not rendered since the change |
+| Cinematic trailer (title cards, camera shake, opening frame, music stops and drops) | Verified on one video | 48.9 s trailer from the same interview; QA passes apart from a softness warning for the enlarged webcam picture. Not judged by ear |
+| Lucide icons: search by meaning, `Icon`, `IconRow`, `List` icons, name checking | Verified | rendered in 9:16 and 16:9 and viewed; a misspelled name is rejected with suggestions |
+| Lottie playback, recolouring, looping, speed | Verified by measurement | a 60 fps test animation in a 30 fps video: position within 0.5 of 1000 units of the expected place at 10 moments |
+| Lottie import (.json, .lottie), embedded code and outside links removed | Verified on a self-made file | an invalid file is refused. No real LottieFiles download has been through it |
+| Google animated emoji: search, fetch, credit | Verified | 2 fetched and rendered; the required credit appears in the credits text |
 | Music-free export for in-app trending audio | Ran | file produced and plays; not posted to any platform |
 | Beat anchors and `snap: beat` | Verified in the planner | a b-roll cut-in moved 200 ms onto the beat (5 ms off), one left alone because the nearest beat was beyond the limit, a layer placed on beat 6. No full render has used them |
 | Vocal detection on music | Ran | all 5 instrumental tracks correctly passed; no vocal track has been tested |

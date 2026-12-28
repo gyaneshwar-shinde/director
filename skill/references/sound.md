@@ -64,12 +64,19 @@ Snap b-roll cut-ins and graphic entrances. Do not snap anything that must stay o
 
 ## The mix (automatic for library tracks)
 
-- The track is brought to the dialogue's loudness, then `music_bed_db` (−9) and, while someone is speaking, `duck_db` (−7) apply. In gaps the music comes back up by itself.
-- While speech is present an extra `carve_db` (−5) comes out of 250 Hz to 4 kHz only: the track keeps its bass and air, the words stay clear.
-- `ride_db` (9): quiet passages of the track are lifted part of the way toward its usual level, so a soft intro does not vanish.
+- Choose how present the music is with `audio.mix.balance`:
+
+| balance | speech over music while talking | use |
+|---|---|---|
+| `subtle` | 14 to 30 dB | interviews and tutorials where music is only felt |
+| `balanced` (default) | 9 to 18 dB | everything else: clearly audible, comes forward in the gaps |
+| `trailer` | 6 to 14 dB | trailers, hype edits: music leads and just makes room for words |
+
+- Each balance sets `music_bed_db`, `duck_db`, `carve_db` (extra cut in 250 Hz to 4 kHz while someone speaks, so words stay clear) and `ride_db` (lifting the track's quiet passages).
+- The renderer measures the encoded file and re-limits it if AAC pushed peaks over the ceiling.
 - Change any of these under `audio.mix` in the storyboard, or per track.
 
-QA checks the result: `speech_over_music` (14 to 30 dB), `music_presence` (no stretch where it sinks away, nothing near-silent when no one speaks), `music_ending` (not chopped), `audio_provenance` (recordings, not synthesis), `speech_intelligible`.
+QA checks the result: `speech_over_music` (range depends on the balance), `music_presence` (no stretch where it sinks away, nothing near-silent when no one speaks), `music_ending` (not chopped), `audio_provenance` (recordings, not synthesis), `speech_intelligible`.
 
 ## Sound-only revisions
 

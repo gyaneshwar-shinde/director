@@ -18,8 +18,8 @@ import requests
 from .common import CACHE, HOME, die, ff, info, media_info, now_iso, project_path, read_json, write_json
 
 UA = {"User-Agent": "DIRECTOR-video-pipeline/0.1 (local production tool; python-requests)"}
-KIND_DIR = {"video": "assets/broll", "image": "assets/images", "audio": "assets/music"}
-ALLOWED = {"PD", "CC0", "CC-BY", "PEXELS", "PIXABAY", "MIXKIT", "YTAL", "ORIGINAL", "OWNED", "OFL"}
+KIND_DIR = {"video": "assets/broll", "image": "assets/images", "audio": "assets/music", "lottie": "assets/lottie"}
+ALLOWED = {"PD", "CC0", "CC-BY", "PEXELS", "PIXABAY", "MIXKIT", "YTAL", "ORIGINAL", "OWNED", "OFL", "LOTTIE"}
 NEEDS_OPT_IN = {"CC-BY-SA"}
 
 
@@ -32,6 +32,7 @@ def classify(name: str = "", url: str = "") -> str:
     if re.search(r"by-sa|sharealike|share-alike", s): return "CC-BY-SA"
     if re.search(r"creativecommons.org/licenses/by/|\bcc[ -]by\b|attribution \d|cc-by-\d", s): return "CC-BY"
     if re.search(r"public ?domain|publicdomain|\bpdm\b|pd-|no known copyright|us government work|usgov", s): return "PD"
+    if "lottie simple license" in s: return "LOTTIE"
     if "pexels" in s: return "PEXELS"
     if "pixabay" in s: return "PIXABAY"
     return "UNKNOWN"
@@ -198,11 +199,18 @@ def ccmixter(q, kind, limit, **_):
     return out
 
 
-PROVIDERS = {"nasa": nasa, "wikimedia": wikimedia, "archive": archive, "openverse": openverse, "ccmixter": ccmixter,
+def notoemoji(q, kind, limit, **_):
+    """Google's animated emoji as Lottie files (CC BY 4.0)."""
+    from .lottie import emoji_search
+    return [_cand("notoemoji", "lottie", e["pid"], e["title"], "https://googlefonts.github.io/noto-emoji-animation/", e["preview"], {"type": "url", "url": e["url"]},
+                  "CC BY 4.0", "https://creativecommons.org/licenses/by/4.0/", "Google (Animated Noto Emoji)", 1024, 1024) for e in emoji_search(q, limit, _get)]
+
+
+PROVIDERS = {"notoemoji": notoemoji, "nasa": nasa, "wikimedia": wikimedia, "archive": archive, "openverse": openverse, "ccmixter": ccmixter,
              "pexels": pexels, "pixabay": pixabay, "freesound": freesound}
 KEYED = {"pexels": "PEXELS_API_KEY", "pixabay": "PIXABAY_API_KEY", "freesound": "FREESOUND_API_KEY"}
 DEFAULT_ORDER = {"video": ["pexels", "pixabay", "nasa", "wikimedia", "archive"], "image": ["pexels", "pixabay", "wikimedia", "nasa", "openverse"],
-                 "audio": ["freesound", "ccmixter", "wikimedia", "openverse"]}
+                 "audio": ["freesound", "ccmixter", "wikimedia", "openverse"], "lottie": ["notoemoji"]}
 
 
 def available() -> dict:
@@ -311,6 +319,34 @@ def register_local(project: Path, file: Path, code: str, title: str = "", author
     return e
 
 
+def _file_lottie(project: Path, final: Path, mi: dict, who: dict, url: str = "", notes: list[str] | None = None) -> dict:
+    code = who["licence"]["code"]
+    relp = final.resolve().relative_to(project.resolve()).as_posix()
+    e = {"file": relp, "kind": "lottie", **who, "download_url": url, "attribution_required": code in ("CC-BY", "CC-BY-SA"), "commercial_ok": True,
+         "retrieved": now_iso(), "sha256": hashlib.sha256(final.read_bytes()).hexdigest(), **mi, "notes": (notes or []) + mi["notes"]}
+    e["attribution"] = attribution(e)
+    ledger_add(project, e)
+    info(f"[assets] {relp}  [{code}] {mi['width']}x{mi['height']} {mi['duration']}s at {mi['fps']} fps, colours {' '.join(mi['colors']) or 'none (gradients or images)'}" + "".join(f"\n[assets]   note: {n}" for n in mi["notes"]))
+    return e
+
+
+def add_lottie(project: Path, file: Path, code: str, title: str = "", author: str = "", source: str = "") -> dict:
+    """File a downloaded .json / .lottie animation: cleaned copy in the project, licence on record."""
+    from .lottie import install
+    if not file.exists():
+        die(f"file not found: {file}")
+    if code not in ALLOWED:
+        die(f"licence {code} is not allowed by policy")
+    lic = {"LOTTIE": ("Lottie Simple License (FL 9.13.21)", "https://lottiefiles.com/page/license"), "ORIGINAL": ("Original work", ""), "OWNED": ("Owned / supplied by the creator", "")}.get(code, (code, ""))
+    if code == "LOTTIE" and not source:
+        info("[assets] no --source given: add the animation's LottieFiles page so its licence can be checked later")
+    final = project / KIND_DIR["lottie"] / (re.sub(r"[^a-z0-9]+", "-", (title or file.stem).lower()).strip("-")[:56] + ".json")
+    mi = install(file, final)
+    notes = ["Free LottieFiles animation: the licence keeps modified copies of the animation file under the same terms"] if code == "LOTTIE" else []
+    return _file_lottie(project, final, mi, {"id": f"local:{final.name}", "provider": "lottiefiles" if code == "LOTTIE" else "local", "title": title or file.stem, "author": author, "source_url": source,
+                                             "licence": {"code": code, "name": lic[0], "url": lic[1]}}, "", notes)
+
+
 def fetch(project: Path, ids: list[str], max_height: int = 1080, allow_sa: bool = False) -> list[dict]:
     cands = read_json(project / "assets" / "candidates.json", default={})
     out = []
@@ -322,6 +358,13 @@ def fetch(project: Path, ids: list[str], max_height: int = 1080, allow_sa: bool 
         if not (code in ALLOWED or (allow_sa and code in NEEDS_OPT_IN)):
             die(f"{cid}: licence {code} ({c['licence']['name']}) is not allowed by policy" + (" (share-alike: pass --allow-sa only if the user accepts CC BY-SA terms for the video)" if code in NEEDS_OPT_IN else ""))
         url = _resolve_download(c, max_height)
+        if c["kind"] == "lottie":
+            from .lottie import install
+            slug = re.sub(r"[^a-z0-9]+", "-", f"{c['provider']}-{c['title']}".lower()).strip("-")[:56]
+            final = project / KIND_DIR["lottie"] / f"{slug}.json"
+            mi = install(_download(url, CACHE / "lottie" / f"{slug}.json"), final)
+            out.append(_file_lottie(project, final, mi, {k: c[k] for k in ("id", "provider", "title", "author", "source_url", "licence")}, url, c["notes"]))
+            continue
         ext = Path(url.split("?")[0]).suffix.lower() or {"video": ".mp4", "image": ".jpg", "audio": ".mp3"}[c["kind"]]
         slug = re.sub(r"[^a-z0-9]+", "-", f"{c['provider']}-{c['title']}".lower()).strip("-")[:56]
         d = project / KIND_DIR[c["kind"]]
@@ -458,7 +501,10 @@ def cli(a):
         fetch(project, a.id or [], a.max_height, a.allow_sa)
     elif a.action == "add":
         if not a.file or not a.licence:
-            die("--file and --licence (ORIGINAL|OWNED|PD|CC0|CC-BY|PEXELS|PIXABAY) required")
+            die("--file and --licence (ORIGINAL|OWNED|PD|CC0|CC-BY|PEXELS|PIXABAY|LOTTIE) required")
+        if a.licence == "LOTTIE" or a.kind == "lottie" or Path(a.file).suffix.lower() == ".lottie":
+            add_lottie(project, Path(a.file).expanduser(), a.licence, a.title or "", a.author or "", a.source or "")
+            return
         print(json.dumps(register_local(project, Path(a.file), a.licence, a.title or "", a.author or "", a.source or "")))
     elif a.action == "ledger":
         led = read_json(ledger_path(project), default={"assets": []})["assets"]

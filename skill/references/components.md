@@ -11,8 +11,12 @@ These are building blocks. Combine them, restyle them through the theme and prop
 | `Title` | `text`, `kicker`, `sub`, `mode` (rise, slam, type, blur), `align`, `pos`, `bg` (none, solid, dim, gradient, blur, or a colour), `size`, `highlight[]`, `rule` | hook title, chapter card, dated context |
 | `KineticText` | `text` or `lines[]`, `mode`, `size`, `color`, `highlight[]`, `pos`, `bg`, `stagger`, `font`, `weight`, `stroke` | punctuate one spoken phrase with big type |
 | `LowerThird` | `name`, `role`, `align`, `style` (bar, card), `pos` | introduce the speaker or a quoted person |
+| `TrailerCard` | `lines[]`, `kicker`, `sub`, `size`, `font`, `tracking`, `bg`, `y`, `highlight[]`, `sweep` | film-trailer title card, 2 to 4 words, on a music hit |
 | `Quote` | `text`, `author`, `role`, `pos`, `bg`, `size`, `serif` | verbatim quotations only, backed by a claim |
-| `List` | `title`, `items[]`, `numbered`, `pos`, `bg`, `interval`, `size`, `card` | steps, reasons, takeaways, revealed as spoken |
+| `List` | `title`, `items[]`, `icons[]` (Lucide, one per item), `numbered`, `pos`, `bg`, `interval`, `size`, `card` | steps, reasons, takeaways, revealed as spoken |
+| `Icon` | `name`, `label`, `sub`, `size`, `color`, `stroke`, `plate` (none, circle, rounded, glass), `plateColor`, `draw`, `drawDur`, `pulse`, `glow`, `pos`, `bg` | one idea as a line icon that draws itself on |
+| `IconRow` | `items[{icon,label,sub}]`, `layout` (row, column, grid), `columns`, `interval`, `size`, `plate`, `title`, `pos`, `bg` | 2 to 6 parallel things, each arriving on its word |
+| `Lottie` | `src`, `size` (fraction of the shorter side), `pos`, `loop`, `speed`, `startFrom`, `fit` (natural, stretch), `colors{from:to}`, `tint`, `label`, `bg` | a ready-made vector animation: a reaction, a celebration, an illustrated idea |
 | `SourceTag` | `text`, `corner`, `prefix` | on-screen citation for a researched fact |
 | `CTA` | `text`, `handle`, `sub`, `bg`, `pos` | end card |
 
@@ -36,7 +40,7 @@ Every data component must carry `claims: [...]` on its layer and normally a `sou
 
 | type | props | use |
 |------|-------|-----|
-| `Video` | `src`, `startFrom` (s), `playbackRate`, `frame` (full, card, card-low, pip, top-half, bottom-half, left-half, right-half, `{x,y,w,h}`), `fit`, `focus{x,y}`, `kenburns`, `grade{}`, `dim`, `credit` | b-roll. Set `covers: false` on the layer for card, pip and half frames |
+| `Video` | `src`, `startFrom` (s), `playbackRate`, `frame` (full, card, card-low, pip, top-half, bottom-half, left-half, right-half, `{x,y,w,h}`), `fit`, `focus{x,y}`, `kenburns`, `grade{}`, `dim`, `credit`, `shake`, `vignette`, `flashIn` | b-roll. Set `covers: false` on the layer for card, pip and half frames |
 | `Image` | `src`, `frame`, `fit`, `focus`, `kenburns{from{scale,x,y}, to{…}}`, `grade`, `dim`, `caption`, `credit`, `blurFill` | photographs, documents, archival stills, generated art |
 | `Backdrop` | `color` or `gradient[]`, `angle`, `radial`, `opacity`, `blur`, `pos` | plate under text, tint, full-colour beat |
 | `Particles` | `count`, `color`, `speed`, `size`, `direction`, `glow`, `seed`, `opacity`, `twinkle` | dust, stars, data atmosphere |
@@ -87,3 +91,20 @@ The cut-out is only drawn while such a layer is on screen. Edge quality depends 
 ## Stabilisation
 
 `$D stabilize <slug> [--src A] [--smoothing 12]` runs two-pass vid.stab and replaces the mezzanine (the original is kept). Re-run `$D faces <slug>` afterwards. Use for hand-held footage; do not use on a locked-off shot.
+
+## Icons and Lottie
+
+**Icons** are Lucide (2,212 line icons, ISC licence, no credit needed). Never guess a name; look it up by meaning:
+
+```bash
+$D icons --q "heartbeat" "money" "security"
+```
+
+If nothing fits, search a more concrete word for the idea. `resolve` rejects unknown names and suggests near ones. Keep one plate style and stroke per video.
+
+**Lottie** files live in `assets/lottie/` and play at their true speed whatever their own frame rate.
+
+- *Google animated emoji* (881, CC BY 4.0, automatic): `$D assets search <slug> --kind lottie --q "party" --sheet`, then `assets fetch`. The credit is required and lands in `deliverables/credits.txt`; it must go in the post description.
+- *LottieFiles*: the site's terms forbid automated access, so never script or scrape it. Ask the user to download a free animation (Lottie JSON or dotLottie), then `$D assets add <slug> --file ~/Downloads/x.lottie --licence LOTTIE --title "…" --author "…" --source <its page>`. If the user has connected LottieFiles' own MCP server, search there instead.
+- The importer removes embedded code and links to outside files, and prints size, length, colours and warnings. Use the printed colours with `colors` to match the brand. Gradients are not recoloured.
+- Emoji and cartoon animations set a playful tone. Leave them out of serious, documentary or trailer edits; an icon is usually the better choice.

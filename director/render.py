@@ -17,8 +17,8 @@ def _node() -> str:
 
 
 def _engine(args: list[str]) -> list[str]:
-    if not (ENGINE / "node_modules").exists():
-        die("render engine not installed. Run: director setup")
+    if not all((ENGINE / "node_modules" / p).exists() for p in ("remotion", "lottie-web", "lucide-static")):
+        die("render engine not installed or out of date. Run: director setup")
     p = run([_node(), str(ENGINE / "render.mjs"), *args], capture=True, check=False, cwd=str(ENGINE))
     for line in p.stderr.splitlines():
         if line.startswith("[render]"):
@@ -94,9 +94,21 @@ def render(project: Path, engine: str = "remotion", draft: bool = False, rng: st
 
     if mix:
         a_args = ["-ss", f"{f0 / fps:.5f}", "-t", f"{(f1 - f0 + 1) / fps:.5f}"] if rng else []
-        ff(["-i", silent, *a_args, "-i", mix["final"], "-map", "0:v:0", "-map", "1:a:0", "-c:v", "copy", "-c:a", "aac",
-            "-b:a", preset["audio_bitrate"], "-ar", "48000", "-shortest", "-movflags", "+faststart",
-            "-metadata", f"title={meta['title']}", final])
+        # AAC can overshoot the master's ceiling on hard transients (drums, impacts): measure the encoded file and,
+        # if it does, encode again through a limiter set lower by the overshoot
+        from .audio import measure
+        ceiling = preset["true_peak"]
+        limit = None
+        for _ in range(4):
+            af = ["-af", f"aresample=192000,alimiter=limit={10 ** (limit / 20):.5f}:attack=1:release=50:level=false,aresample=48000"] if limit is not None else []
+            ff(["-i", silent, *a_args, "-i", mix["final"], "-map", "0:v:0", "-map", "1:a:0", "-c:v", "copy", *af, "-c:a", "aac",
+                "-b:a", preset["audio_bitrate"], "-ar", "48000", "-shortest", "-movflags", "+faststart",
+                "-metadata", f"title={meta['title']}", final])
+            tp = measure(final).get("true_peak")
+            if tp is None or tp <= ceiling + 0.4:
+                break
+            limit = (ceiling if limit is None else limit) - (tp - ceiling) - 0.1
+            info(f"[render] encoded audio peaks at {tp} dBTP: re-encoding with a {limit:.1f} dB limiter")
         silent.unlink(missing_ok=True)
     else:
         silent.replace(final)

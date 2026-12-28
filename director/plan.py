@@ -366,6 +366,9 @@ def resolve(project: Path, plan_path: Path | None = None, write: bool = True) ->
             if isinstance(props.get(k), str) and not props[k].startswith(("http://", "https://", "data:")):
                 if not (project / props[k]).exists():
                     errors.append(f"{what}: file not found: {props[k]}")
+        if typ not in custom:
+            from . import icons
+            errors += [f"{what}: {m}" for m in map(icons.problem, icons.used(typ, props)) if m]
         layers.append({"id": L.get("id", f"L{li}"), "type": typ, "custom": typ in custom and typ not in known,
                        "from": f0, "frames": fr, "track": int(L.get("track", 10 + li)), "props": props,
                        "covers": bool(L.get("covers", catalogue.get("components", {}).get(typ, {}).get("covers", False))),

@@ -1,17 +1,9 @@
 import React from 'react';
-import {AbsoluteFill} from 'remotion';
+import {AbsoluteFill, interpolate} from 'remotion';
 import {easeOut, easeOutExpo, lerp, prog, spr} from '../lib/anim';
-import {body, flex, heading, region, useG} from '../lib/ctx';
+import {body, flex, heading, region, scrim, useG} from '../lib/ctx';
 import {fontStack} from '../lib/fonts';
-
-const scrim = (kind: any, theme: any): React.CSSProperties => {
-  if (!kind || kind === 'none') return {};
-  if (kind === 'solid') return {background: theme.bg};
-  if (kind === 'dim') return {background: 'rgba(0,0,0,0.55)'};
-  if (kind === 'gradient') return {background: `linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.78) 100%)`};
-  if (kind === 'blur') return {backdropFilter: 'blur(28px) brightness(0.55)', WebkitBackdropFilter: 'blur(28px) brightness(0.55)'};
-  return {background: kind};
-};
+import {Glyph} from './icons';
 
 /** Reveals words one by one from behind a mask. The workhorse of kinetic type. */
 const Words: React.FC<{text: string; delay?: number; stagger?: number; style?: React.CSSProperties; highlight?: string[]; color?: string; mode?: string}> = ({text, delay = 0, stagger = 3, style, highlight = [], color, mode = 'rise'}) => {
@@ -139,7 +131,7 @@ export const Quote: React.FC<any> = ({text = '', author, role, pos = 'center', b
 };
 
 /** Bulleted / numbered points revealed in sequence. props: title, items[], numbered, pos, bg, interval(sec) */
-export const List: React.FC<any> = ({title, items = [], numbered = false, pos = 'center', bg = 'none', interval, size = 50, card = true}) => {
+export const List: React.FC<any> = ({title, items = [], icons = [], numbered = false, pos = 'center', bg = 'none', interval, size = 50, card = true}) => {
   const g = useG();
   const {theme, u, frame, fps, dur} = g;
   const step = interval ? interval * fps : Math.min(18, (dur * 0.6) / Math.max(items.length, 1));
@@ -154,7 +146,7 @@ export const List: React.FC<any> = ({title, items = [], numbered = false, pos = 
             <div key={i} style={{display: 'flex', alignItems: 'center', gap: 22 * u, opacity: Math.min(1, Math.max(0, (frame - d) / 4)), transform: `translateX(${(1 - k) * -50 * u}px)`,
               ...(card ? {background: theme.surface, borderRadius: theme.radius * u, padding: `${18 * u}px ${26 * u}px`, backdropFilter: 'blur(16px)'} : {})}}>
               <div style={{minWidth: 56 * u, height: 56 * u, borderRadius: 28 * u, background: theme.accent, color: '#000', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: fontStack(theme.fontHeading), fontWeight: 800, fontSize: 30 * u}}>
-                {numbered ? i + 1 : '✓'}
+                {numbered ? i + 1 : <Glyph name={icons[i] ?? 'check'} size={32 * u} color="#000" stroke={icons[i] ? 2.4 : 3.2} draw={Math.min(Math.max((frame - d) / 12, 0), 1)} />}
               </div>
               <div style={{...body(theme, u, size), fontWeight: 600}}>{it}</div>
             </div>
@@ -196,6 +188,40 @@ export const CTA: React.FC<any> = ({text = 'Follow for more', handle, sub, bg = 
           <div style={{...heading(theme, u, 48), background: theme.accent, color: '#000', padding: `${16 * u}px ${40 * u}px`, borderRadius: 60 * u, transform: `scale(${s})`}}>{handle}</div>
         ) : null}
         {sub ? <div style={{...body(theme, u, 36), color: theme.muted, opacity: prog(frame, 18, 10)}}>{sub}</div> : null}
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+/** Film-trailer title card: tracked capitals that push slowly toward the viewer, a metallic fill and one light sweep.
+ *  props: lines[]|text, kicker, sub, size, font, tracking(em), bg, pos, highlight[], sweep, y(0..1) */
+export const TrailerCard: React.FC<any> = ({text, lines, kicker, sub, size = 150, font = 'Bebas Neue', tracking = 0.1, bg = '#000', y = 0.45, highlight = [], sweep = true, durationInFrames}) => {
+  const g = useG();
+  const {theme, u, frame, fps, W, H} = g;
+  const ls: string[] = lines ?? String(text ?? '').split('\n');
+  const k = Math.min(frame / Math.max(durationInFrames - 1, 1), 1);
+  const inn = prog(frame, 0, 7, easeOut);
+  const push = lerp(1, 1.07, k) * lerp(1.16, 1, prog(frame, 0, 9, easeOutExpo));
+  const hl = highlight.map((h: string) => h.toLowerCase());
+  const at = interpolate(frame, [fps * 0.15, fps * 1.3], [-40, 140], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+  const metal = (accent: boolean) => {
+    const [a, b, c] = accent ? ['#FFE9B8', theme.accent, '#9A6410'] : ['#FFFFFF', '#D5DAE0', '#8B949F'];
+    const base = `linear-gradient(180deg, ${a} 18%, ${b} 52%, ${c} 88%)`;
+    return sweep ? `linear-gradient(105deg, rgba(255,255,255,0) ${at - 16}%, rgba(255,255,255,0.95) ${at}%, rgba(255,255,255,0) ${at + 16}%), ${base}` : base;
+  };
+  return (
+    <AbsoluteFill style={{background: bg === 'none' ? undefined : bg}}>
+      <div style={{position: 'absolute', left: 0, width: W, top: y * H, transform: `translateY(-50%) scale(${push})`, opacity: inn, filter: `blur(${(1 - inn) * 10 * u}px)`,
+        display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 18 * u}}>
+        {kicker ? <div style={{fontFamily: fontStack(theme.fontBody), fontWeight: 600, fontSize: 32 * u, letterSpacing: '0.34em', marginRight: '-0.34em', textTransform: 'uppercase', color: theme.accent}}>{kicker}</div> : null}
+        <div style={{filter: `drop-shadow(0 ${6 * u}px ${26 * u}px rgba(0,0,0,0.85))`}}>
+          {ls.map((ln, i) => (
+            <div key={i} style={{textAlign: 'center', whiteSpace: 'nowrap', fontFamily: fontStack(font), fontSize: size * u, lineHeight: 1.02, textTransform: 'uppercase',
+              letterSpacing: `${tracking}em`, marginRight: `${-tracking}em`, color: 'transparent', backgroundImage: metal(hl.includes(ln.toLowerCase())), WebkitBackgroundClip: 'text', backgroundClip: 'text'}}>{ln}</div>
+          ))}
+        </div>
+        {sub ? <div style={{fontFamily: fontStack(theme.fontBody), fontWeight: 500, fontSize: 32 * u, letterSpacing: '0.16em', marginRight: '-0.16em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.78)', textAlign: 'center',
+          maxWidth: W * 0.84, lineHeight: 1.5, opacity: prog(frame, 12, 14)}}>{sub}</div> : null}
       </div>
     </AbsoluteFill>
   );

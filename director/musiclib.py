@@ -676,6 +676,41 @@ def use_music(project: Path, item_id: str, duration: float, hit: float | None = 
             "credit_required": it["attribution_required"], "title": it["title"], "author": it["author"]}
 
 
+def arrange(project: Path, item_id: str, parts: list[dict], duration: float, name: str = "arranged") -> dict:
+    """Lay chosen sections of one track at chosen moments, with silence between them: trailer stops, drops and a
+    final hit. parts: [{"from": track_s, "to": track_s, "at": video_s, "fade_in": s, "fade_out": s, "gain_db": 0}].
+    A section's `from` is normally a beat with a hit on it; everything it plays stays on the track's own grid."""
+    from .assets import ledger_add
+    it = get(item_id)
+    x = decode(LIB / it["path"], SR)
+    beats = np.array(it["features"].get("beats") or [])
+    y = np.zeros((int(round(duration * SR)), 2), dtype=np.float32)
+    out_beats, sections = [], []
+    for p in parts:
+        a, b, at = float(p["from"]), min(float(p.get("to", len(x) / SR)), len(x) / SR), float(p["at"])
+        pre = min(0.012, a, at)                                  # keep the attack of the hit whole
+        c = x[int((a - pre) * SR):int(b * SR)] * 10 ** (float(p.get("gain_db", 0)) / 20)
+        fi, fo = max(float(p.get("fade_in", 0)), pre, 0.004), max(float(p.get("fade_out", 0.03)), 0.004)
+        k = min(int(fi * SR), len(c)); c[:k] *= np.sin(np.linspace(0, np.pi / 2, k))[:, None]
+        k = min(int(fo * SR), len(c)); c[-k:] *= np.cos(np.linspace(0, np.pi / 2, k))[:, None]
+        i = int(round((at - pre) * SR))
+        c = c[:max(len(y) - i, 0)]
+        y[i:i + len(c)] += c
+        out_beats += [round(float(t - a + at), 4) for t in beats if a - 0.03 <= t < b]
+        sections.append({"track": [round(a, 3), round(b, 3)], "video": [round(at, 3), round(at + b - a, 3)]})
+    pk = float(np.abs(y).max())
+    if pk > 0.99:
+        y *= 0.99 / pk
+    out = project / "assets" / "music" / f"{name}.wav"
+    write_wav(out, y)
+    write_json(out.with_suffix(".json"), {"source": str(it["path"]), "duration": duration, "bpm": it["features"].get("bpm"), "strategy": "arranged sections",
+                                          "sections": sections, "beats": sorted(t for t in out_beats if 0 <= t <= duration)})
+    rel = str(out.relative_to(project))
+    ledger_add(project, _ledger_entry(it, rel, "sections of the recording arranged to picture"))
+    _mark_used(item_id, project.name)
+    return {"path": rel, "sections": sections, "title": it["title"], "author": it["author"]}
+
+
 def auto(project: Path, query: str, duration: float, hit: float | None = None, energy: float | None = None, n: int = 5,
          name: str = "bed", fetch: bool = True, vocals: bool = False) -> dict:
     """Choose the music for a video without being told which track: shortlist by brief, fetch more candidates if the

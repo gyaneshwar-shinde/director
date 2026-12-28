@@ -42,10 +42,14 @@ const move = (frame: number, dur: number, kb: any) => {
   return `scale(${lerp(a.scale, b.scale, k)}) translate(${lerp(a.x, b.x, k) * 100}%, ${lerp(a.y, b.y, k) * 100}%)`;
 };
 
-/** B-roll video. props: src, startFrom(sec), playbackRate, frame, fit, kenburns, credit, grade, dim, focus{x,y} */
-export const Video: React.FC<any> = ({src, startFrom = 0, playbackRate = 1, frame: frameKind = 'full', fit = 'cover', kenburns, credit, grade, dim = 0, focus, durationInFrames, layerId, loop}) => {
+/** B-roll video. props: src, startFrom(sec), playbackRate, frame, fit, kenburns, credit, grade, dim, focus{x,y}, shake(px), vignette(0..1), flashIn(0..1) */
+export const Video: React.FC<any> = ({src, startFrom = 0, playbackRate = 1, frame: frameKind = 'full', fit = 'cover', kenburns, credit, grade, dim = 0, focus, durationInFrames, layerId, loop, shake = 0, vignette = 0, flashIn = 0}) => {
   const g = useG();
   const {frame, fps, u, theme} = g;
+  // camera shake: a hit that settles in about half a second, over a faint constant rumble
+  const amp = shake * u * (Math.exp(-frame / (fps * 0.22)) + 0.14);
+  const sx = shake ? amp * (Math.sin(frame * 2.9) + 0.6 * Math.sin(frame * 5.3 + 1)) : 0;
+  const sy = shake ? amp * (Math.cos(frame * 3.7) + 0.6 * Math.sin(frame * 6.1 + 2)) : 0;
   const {outer, rounded} = frameBox(frameKind, g);
   const gid = `vg-${String(layerId).replace(/[^a-zA-Z0-9]/g, '_')}`;
   const card = rounded ? spr(frame, fps, 0, {damping: 16, stiffness: 130}) : 1;
@@ -57,9 +61,11 @@ export const Video: React.FC<any> = ({src, startFrom = 0, playbackRate = 1, fram
         <OffthreadVideo
           src={url(src)} trimBefore={Math.round(startFrom * fps)} playbackRate={playbackRate} muted
           style={{width: '100%', height: '100%', objectFit: fit, objectPosition: focus ? `${focus.x * 100}% ${focus.y * 100}%` : undefined,
-            transform: move(frame, durationInFrames, kenburns ?? {from: {scale: 1.0}, to: {scale: 1.06}}), filter: !isNeutral(grade) ? `url(#${gid})` : undefined}}
+            transform: `${shake ? `translate(${sx}px, ${sy}px) scale(${1 + shake * 0.0035}) ` : ''}${move(frame, durationInFrames, kenburns ?? {from: {scale: 1.0}, to: {scale: 1.06}})}`.replace(/ none$/, ''), filter: !isNeutral(grade) ? `url(#${gid})` : undefined}}
         />
         {dim ? <AbsoluteFill style={{background: `rgba(0,0,0,${dim})`}} /> : null}
+        {vignette ? <AbsoluteFill style={{background: `radial-gradient(ellipse at center, rgba(0,0,0,0) 38%, rgba(0,0,0,${vignette}) 112%)`}} /> : null}
+        {flashIn ? <AbsoluteFill style={{background: '#FFF3DC', mixBlendMode: 'screen', opacity: interpolate(frame, [0, 1, 9], [flashIn, flashIn * 0.75, 0], clamp)}} /> : null}
       </div>
       <Credit text={credit} />
     </AbsoluteFill>

@@ -76,7 +76,7 @@ Use the reference's measured cuts per minute if one was given. Without one: 12 t
 
 ## Sound
 
-- Dialogue first: clean (high-pass, gentle denoise, EQ, compression, de-ess, limit) and at least 14 dB over music while the speaker talks.
+- Dialogue first: clean (high-pass, gentle denoise, EQ, compression, de-ess, limit) and clear of the music by the margin of the chosen balance (`sound.md`) while the speaker talks.
 - Music supports the emotional arc; lower energy under dense information, a lift into the payoff, out or down for the close. Loop points and endings should not be audible; fade out under the end card.
 - Sound effects: quiet and motivated. A soft whoosh on a transition, a pop on a graphic entrance, a riser into a reveal, a sub drop on the end card. If you notice the effect, it is too loud (start around −12 dB).
 - Cut on or just before a beat when the music has a clear pulse (`$D beats file.wav` gives the grid).

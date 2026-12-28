@@ -32,6 +32,8 @@ def capabilities() -> list[tuple[str, list[tuple[str, bool, str]]]]:
         ("person matte / background removal", [("Apple Vision (swift)", bool(shutil.which("swiftc")), "compiled on first use")]),
         ("compositing / motion graphics", [("Remotion engine", (ENGINE / "node_modules" / "remotion").exists(), "primary renderer"),
                                            ("ffmpeg lite renderer", bool(ffm) and hasf("ass"), "fallback: cuts + captions + audio")]),
+        ("icons / vector animation", [("Lucide icons", (ENGINE / "node_modules" / "lucide-static").exists(), "ISC licence, built in"), ("Lottie player", (ENGINE / "node_modules" / "lottie-web").exists(), "plays .json / .lottie files"),
+                                      ("Google animated emoji", True, "CC BY 4.0, credit required"), ("LottieFiles", True, "you download, `assets add` files it")]),
         ("stabilisation", [("vid.stab", hasf("vidstabdetect"), ""), ("deshake", hasf("deshake"), "fallback")]),
         ("denoise", [("afftdn", hasf("afftdn"), "default"), ("arnndn", hasf("arnndn"), "needs an .rnnn model file")]),
         ("loudness / mastering", [("loudnorm + ebur128", hasf("loudnorm") and hasf("ebur128"), "")]),
@@ -64,7 +66,7 @@ def setup():
     if not _find_bin("ffmpeg") or not Path("/opt/homebrew/opt/ffmpeg-full").exists():
         info("[setup] brew install ffmpeg-full")
         subprocess.run(["brew", "install", "ffmpeg-full"], check=False)
-    if not (ENGINE / "node_modules" / "remotion").exists():
+    if not all((ENGINE / "node_modules" / p).exists() for p in ("remotion", "lottie-web", "lucide-static")):
         info("[setup] npm install (render engine)")
         subprocess.run(["npm", "install", "--no-audit", "--no-fund"], cwd=str(ENGINE), check=False)
     from huggingface_hub import snapshot_download

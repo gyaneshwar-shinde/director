@@ -6,7 +6,7 @@ An autonomous video production studio for Claude: raw talking-head footage in, a
 - **What actually works**, with evidence: [docs/CAPABILITIES.md](docs/CAPABILITIES.md)
 - **How it is built**: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
 - **What comes next**: [docs/ROADMAP.md](docs/ROADMAP.md)
-- **A finished example**: [examples/crippen/](examples/crippen/)
+- **Finished examples**: a [documentary reel](examples/crippen/) and a [cinematic trailer](examples/crippen/trailer/) from the same interview
 
 ## Install
 
@@ -55,6 +55,10 @@ macOS on Apple Silicon (as tested), Homebrew `ffmpeg-full`, Node 18+, Python 3.1
 ## Music and sound effects
 
 DIRECTOR uses recorded audio, not synthesised: it searches Mixkit and fetches a few candidates per video, analyses them, cuts the best one to the edit on its own beat grid, and mixes it under the voice. Pixabay and YouTube Audio Library tracks are used from a folder you download into (neither allows automated download). Details and licence rules: [skill/references/sound.md](skill/references/sound.md). Downloaded audio stays in `library/`, which is not part of this repository.
+
+## Icons and animations
+
+Lucide icons are built in and found by meaning (`bin/director icons --q "heartbeat"`). Lottie animations play at their true speed: Google's animated emoji are searched and fetched automatically (credit required), and free LottieFiles animations are imported after you download them, since the site does not allow automated access. Details: [skill/references/components.md](skill/references/components.md).
 
 ## Licence
 

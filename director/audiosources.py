@@ -112,12 +112,15 @@ def _paths(kind: str, want: dict[str, float], max_pages: int) -> list[str]:
     return paths
 
 
-def find(kind: str, query: str, n: int = 4, min_dur: float | None = None, max_dur: float | None = None, max_pages: int = 4) -> list[dict]:
+def find(kind: str, query: str, n: int = 4, min_dur: float | None = None, max_dur: float | None = None, max_pages: int = 4,
+         pids: list[str] | None = None) -> list[dict]:
     """Search Mixkit for a brief, fetch the best `n` candidates that are not in the library yet, and file them
     (analysed, licence recorded). Returns the library records. Already-held matches are not fetched again."""
     if kind not in ROOT:
         die("--kind music|sfx")
     n = min(n, MAX_PER_CALL)
+    if pids:                                       # exact items chosen from `browse`
+        n = min(len(pids), MAX_PER_CALL)
     want = ml._expand(query) if kind == "music" else {t: 1.0 for t in ml._words(query)}
     if kind == "sfx":
         for t in list(want):
@@ -134,6 +137,8 @@ def find(kind: str, query: str, n: int = 4, min_dur: float | None = None, max_du
             if c["pid"] in seen:
                 continue
             seen.add(c["pid"])
+            if pids and c["pid"] in pids:
+                min_dur = max_dur = None
             if min_dur and c["duration"] and c["duration"] < min_dur:
                 continue
             if max_dur and c["duration"] and c["duration"] > max_dur:
@@ -141,10 +146,12 @@ def find(kind: str, query: str, n: int = 4, min_dur: float | None = None, max_du
             hay = set(c["tags"]) | set(ml._words(c["title"]))
             hay |= {h[:-1] for h in hay if h.endswith("s")}
             direct = [t for t, w in want.items() if w == 1.0]
-            if kind == "sfx" and not all(t in hay or t.rstrip("s") in hay for t in direct):
+            if kind == "sfx" and not pids and not all(t in hay or t.rstrip("s") in hay for t in direct):
                 continue                                       # an effect must be what was asked for, not a near word
             c["score"] = sum(w for t, w in want.items() if t in hay) + 0.5 * max(0, 1 - c["rank"] / 36) - 0.15 * pi
             c["page"] = path
+            if pids and c["pid"] not in pids:
+                continue
             cands.append(c)
     cands.sort(key=lambda c: -c["score"])
     have = {i.get("source_id"): i for i in ml.load()["items"] if i["source"] == "mixkit"}
@@ -155,7 +162,7 @@ def find(kind: str, query: str, n: int = 4, min_dur: float | None = None, max_du
         sid = f"{kind}:{c['pid']}"
         if sid in have:
             continue
-        if kind == "music" and authors.get(c["author"], 0) >= 2:      # variety: at most two tracks per composer per call
+        if kind == "music" and not pids and authors.get(c["author"], 0) >= 2:      # variety: at most two tracks per composer per call
             continue
         data = _get(c["download"], binary=True)
         if data is None and c["modal"]:
@@ -183,4 +190,16 @@ def find(kind: str, query: str, n: int = 4, min_dur: float | None = None, max_du
         out.append(it)
     if not out:
         info(f"[mixkit] nothing new for '{query}' ({len(cands)} candidates seen, the best are already in the library)" if cands else f"[mixkit] no results for '{query}'")
+    return out
+
+
+def browse(kind: str, query: str, max_pages: int = 4) -> list[dict]:
+    """What Mixkit has for a brief, by title, without downloading anything."""
+    want = ml._expand(query) if kind == "music" else {t: 1.0 for t in ml._words(query)}
+    seen, out = set(), []
+    for path in _paths(kind, want, max_pages):
+        for c in parse_cards(_page(path) or "", kind):
+            if c["pid"] not in seen:
+                seen.add(c["pid"])
+                out.append(c)
     return out

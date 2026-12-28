@@ -1,0 +1,125 @@
+{
+ "claims": [
+  {
+   "id": "c1",
+   "text": "STS-1 launched on April 12, 1981 with John Young (commander) and Bob Crippen (pilot)",
+   "type": "historical",
+   "status": "verified",
+   "sources": [
+    {
+     "title": "STS-1: Astronaut Bob Crippen Remembers the Ride of His Life",
+     "publisher": "NASA History (Linda Herridge, Kennedy Space Center)",
+     "url": "https://www.nasa.gov/history/sts-1-astronaut-bob-crippen-remembers-the-ride-of-his-life/",
+     "accessed": "2026-12-28",
+     "quote": "The STS-1 mission roared off Launch Pad 39A, on April 12, 1981, at 7 a.m. [...] carrying Commander John Young and Pilot Robert Crippen into an Earth-orbital mission"
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "text": "STS-1 was a pure test mission to prove the system would work",
+   "type": "historical",
+   "src": "A",
+   "words": [
+    1,
+    22
+   ],
+   "status": "verified",
+   "sources": [
+    {
+     "title": "STS-1: Astronaut Bob Crippen Remembers the Ride of His Life",
+     "publisher": "NASA History",
+     "url": "https://www.nasa.gov/history/sts-1-astronaut-bob-crippen-remembers-the-ride-of-his-life/",
+     "accessed": "2026-12-28",
+     "quote": "STS-1 was a pure test mission to prove the shuttle system would work."
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "text": "Crippen's heart rate went up to about 130 at launch",
+   "type": "statistic",
+   "src": "A",
+   "words": [
+    126,
+    133
+   ],
+   "status": "verified",
+   "note": "First-person recollection, corroborated by a secondary source; NASA's own page gives no figure. Shown on screen as his words, not as a medical record.",
+   "sources": [
+    {
+     "title": "40 years since the first space shuttle mission, STS-1",
+     "publisher": "Astronomy magazine (Ben Evans)",
+     "date": "2021-04-12",
+     "url": "https://www.astronomy.com/space-exploration/40-years-since-the-first-space-shuttle-mission-sts-1/",
+     "accessed": "2026-12-28",
+     "quote": "Young’s heart rate climbed no higher than 90 beats per minute, while Crippen’s peaked at almost 130."
+    }
+   ]
+  },
+  {
+   "id": "c4",
+   "text": "'Six camping trips': six Apollo missions landed people on the Moon; the longest surface stay was 75 hours (Apollo 17)",
+   "type": "historical",
+   "src": "A",
+   "words": [
+    293,
+    305
+   ],
+   "status": "verified",
+   "sources": [
+    {
+     "title": "Apollo 17 Command and Service Module (CSM)",
+     "publisher": "NASA NSSDCA",
+     "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1972-096A",
+     "accessed": "2026-12-28",
+     "quote": "Apollo 17 was the sixth and last Apollo mission in which humans walked on the lunar surface."
+    },
+    {
+     "title": "Apollo 17: Mission Details",
+     "publisher": "NASA",
+     "url": "https://www.nasa.gov/missions/apollo/apollo-17-mission-details/",
+     "accessed": "2026-12-28",
+     "quote": "Lunar surface-stay time was 75 hours, and lunar orbit time 17 hours."
+    }
+   ]
+  },
+  {
+   "id": "c5",
+   "text": "STS-1 was the Space Shuttle's first flight",
+   "type": "historical",
+   "status": "verified",
+   "sources": [
+    {
+     "title": "40 years since the first space shuttle mission, STS-1",
+     "publisher": "Astronomy magazine (Ben Evans)",
+     "url": "https://www.astronomy.com/space-exploration/40-years-since-the-first-space-shuttle-mission-sts-1/",
+     "accessed": "2026-12-28",
+     "quote": "STS-1, the maiden voyage of space shuttle Columbia"
+    },
+    {
+     "title": "STS-1",
+     "publisher": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/STS-1",
+     "accessed": "2026-12-28",
+     "quote": "this the first launch of the Space Shuttle"
+    }
+   ]
+  },
+  {
+   "id": "c6",
+   "text": "The interview was recorded for the 40th anniversary of STS-1 (1981 to 2021)",
+   "type": "historical",
+   "status": "verified",
+   "sources": [
+    {
+     "title": "STS-1 File Footage for 40th Anniversary",
+     "publisher": "NASA Kennedy Space Center",
+     "url": "https://images.nasa.gov/details/KSC-20210325-MH-JRS01_0001-STS-1_File_Footage_for_40th_Anniversary",
+     "accessed": "2026-12-28",
+     "quote": "STS-1 File Footage for 40th Anniversary"
+    }
+   ]
+  }
+ ]
+}

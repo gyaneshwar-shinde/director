@@ -123,8 +123,11 @@ def qa(project: Path, render: str | None = None, transcribe_check: bool = True) 
             rd = 20 * np.log10(np.sqrt((ed[mask] ** 2).mean()) + 1e-9)
             rm = 20 * np.log10(np.sqrt((em[mask] ** 2).mean()) + 1e-9)
             gap = rd - rm
-            rep.add("speech_over_music", "PASS" if 14 <= gap <= 30 else ("WARN" if gap >= 9 else "FAIL"),
-                    f"speech sits {gap:.1f} dB above music while talking (want 14 to 30 dB" + ("; above 30 the music is barely there)" if gap > 30 else ")"),
+            from .audio import BALANCE, DEFAULT_BALANCE
+            bname = r["audio"].get("mix", {}).get("balance", DEFAULT_BALANCE)
+            lo_, hi_ = BALANCE[bname]["under"]
+            rep.add("speech_over_music", "PASS" if lo_ <= gap <= hi_ else ("WARN" if gap >= lo_ - 3 else "FAIL"),
+                    f"speech sits {gap:.1f} dB above music while talking ({bname} balance wants {lo_} to {hi_} dB" + ("; the music is too quiet for this balance)" if gap > hi_ else ")"),
                     speech_db=round(float(rd), 1), music_db=round(float(rm), 1))
         # how the music leaves: a track chopped mid-note is the clearest sign of a careless edit
         mono = np.abs(mu[:n]).mean(axis=1)
@@ -379,7 +382,7 @@ def qa(project: Path, render: str | None = None, transcribe_check: bool = True) 
     lines = [f"# QA {name}: {out['verdict']}", ""]
     for c in rep.checks:
         lines.append(f"- **{c['level']}** `{c['id']}`: {c['msg']}")
-    lines += ["", "Sheets to review:"] + [f"- {s}" for s in sheets]
+    lines += ["", "Sheets to review:"] + [f"- {Path(s).resolve().relative_to(project.resolve())}" for s in sheets]
     (outdir / "report.md").write_text("\n".join(lines))
     print("\n".join(lines))
     return out

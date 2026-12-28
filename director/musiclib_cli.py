@@ -38,9 +38,14 @@ def cli(a):
         it = ml.add(Path(a.file), a.kind, a.source, a.title, a.author, [t for t in a.tags.split(",") if t], a.url)
         print(json.dumps({k: it[k] for k in ("id", "path", "licence")}))
         return
+    if act == "browse":
+        from .audiosources import browse
+        for c in browse(a.kind or die("--kind music|sfx required"), a.q or die("--q required")):
+            print(f"{c['pid']:>5}  {c['title']}" + (f" - {c['author']}" if c["author"] else "") + f"  {c['duration']}s  {','.join(c['tags'][:8])}")
+        return
     if act == "find":
         from .audiosources import find
-        got = find(a.kind or die("--kind music|sfx required"), a.q, a.n, a.min_dur, a.max_dur)
+        got = find(a.kind or die("--kind music|sfx required"), a.q, a.n, a.min_dur, a.max_dur, pids=a.pick.split(",") if a.pick else None)
         print(f"added {len(got)} to the library: " + ", ".join(i["id"] for i in got))
         return
     if act == "music":
@@ -75,6 +80,12 @@ def cli(a):
         for r in res["ranking"]:
             print(f"{r['total']:.2f}  {r['id']:34} brief {r['brief_match']:.2f}  edit {r['edit']:.2f}  | {r['strategy']}")
         print(json.dumps({k: v for k, v in res.items() if k != "ranking"}, indent=1))
+        return
+    if act == "arrange":
+        project = project_path(a.project or die("project required"))
+        if not (a.id and a.parts and a.dur):
+            die("--id, --dur and --parts '[{\"from\":58.0,\"to\":88,\"at\":11.2}, ...]' required")
+        print(json.dumps(ml.arrange(project, a.id, json.loads(a.parts), a.dur, a.name or "arranged"), indent=1))
         return
     if act == "use":
         project = project_path(a.project or die("project required"))

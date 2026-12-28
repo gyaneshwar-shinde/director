@@ -151,6 +151,18 @@ def chain_latency(dry: np.ndarray, wet: np.ndarray, max_ms: float = 120.0) -> in
     return int(lags[int(np.argmax(vals))])
 
 
+# How present the music is. `under` = QA's accepted range for speech over music while someone is talking, in dB.
+#   subtle    music is felt more than heard (interviews, tutorials)
+#   balanced  the default: clearly audible under the voice, comes forward in every gap
+#   trailer   music leads; it matches the voice in the gaps and only just makes room for words
+BALANCE = {
+    "subtle": {"mix": {"music_bed_db": -9.0, "duck_db": -7.0, "carve_db": -5.0, "ride_db": 9.0}, "under": (14, 30)},
+    "balanced": {"mix": {"music_bed_db": -4.5, "duck_db": -6.0, "carve_db": -5.0, "ride_db": 7.0}, "under": (9, 18)},
+    "trailer": {"mix": {"music_bed_db": 1.0, "duck_db": -9.0, "carve_db": -5.0, "ride_db": 0.0}, "under": (6, 14)},
+}
+DEFAULT_BALANCE = "balanced"
+
+
 def _lufs(x: np.ndarray) -> float | None:
     """Integrated loudness of an array (EBU R128 via ffmpeg)."""
     import tempfile
@@ -212,8 +224,10 @@ def build(project: Path, resolved: dict) -> dict:
     meta = resolved["meta"]
     n = int(round(meta["durationInFrames"] / meta["fps"] * SR))
     aud = resolved["audio"]
-    mixo = {"dialogue_lufs": -16.0, "music_gain_db": -19.0, "music_bed_db": -9.0, "ride_db": 9.0, "sfx_gain_db": -8.0, "duck_db": -7.0 if any(
-        Path(str(project / m["path"])).with_suffix(".json").exists() for m in aud.get("music", [])) else -10.0, "carve_db": -5.0, **aud.get("mix", {})}
+    fitted_any = any((project / m["path"]).with_suffix(".json").exists() for m in aud.get("music", []))
+    bal = BALANCE[aud.get("mix", {}).get("balance", DEFAULT_BALANCE)]
+    mixo = {"dialogue_lufs": -16.0, "music_gain_db": -19.0, "sfx_gain_db": -8.0, **bal["mix"],
+            **({} if fitted_any else {"duck_db": -10.0}), **aud.get("mix", {})}
     from .common import platforms
     preset = platforms()[meta["platform"]]
     target, tp = float(mixo.get("lufs", preset["lufs"])), float(mixo.get("true_peak", preset["true_peak"]))
@@ -263,7 +277,9 @@ def build(project: Path, resolved: dict) -> dict:
                 outc[-xf:] = outc[-xf:] * (1 - ramp) + p_[:xf] * ramp
                 outc = np.concatenate([outc, p_[xf:]])
             clip = outc
-        clip = clip[:need].copy()
+        clip = clip[:max(min(need, n - int(round(m["at"] * SR))), 0)].copy()          # never past the last video sample
+        if not len(clip):
+            continue
         side = Path(str(project / m["path"])).with_suffix(".json")
         fitted = side.exists() and "strategy" in read_json(side, default={})
         if m.get("normalise", fitted):

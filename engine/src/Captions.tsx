@@ -65,7 +65,7 @@ export const Captions: React.FC<{captions: any}> = ({captions}) => {
     const k = prog(lf, 0, 7, easeOut);
     anim = {transform: `translateY(${(1 - k) * 26 * u}px)`, opacity: k};
   } else if (st.animation === 'fade') {
-    anim = {opacity: prog(lf, 0, 5)};
+    anim = {opacity: prog(lf, -2, 5)};
   }
 
   return wrap(

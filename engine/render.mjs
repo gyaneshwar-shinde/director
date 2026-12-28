@@ -18,7 +18,7 @@ const outDir = path.join(here, '..', 'cache', 'bundles', path.basename(project))
 // per-project custom components -> engine/src/_custom
 const customSrc = path.join(project, 'custom');
 const customDst = path.join(here, 'src', '_custom');
-for (const f of fs.readdirSync(customDst)) if (f !== 'index.ts') fs.rmSync(path.join(customDst, f), {recursive: true, force: true});
+for (const f of fs.readdirSync(customDst)) if (f !== 'index.ts' && f !== '.gitkeep') fs.rmSync(path.join(customDst, f), {recursive: true, force: true});
 const names = fs.existsSync(customSrc) ? fs.readdirSync(customSrc).filter((f) => f.endsWith('.tsx')).map((f) => f.replace(/\.tsx$/, '')) : [];
 if (fs.existsSync(customSrc)) for (const f of fs.readdirSync(customSrc)) if (/\.(tsx|ts|json|css)$/.test(f)) fs.copyFileSync(path.join(customSrc, f), path.join(customDst, f));
 fs.writeFileSync(path.join(customDst, 'index.ts'),

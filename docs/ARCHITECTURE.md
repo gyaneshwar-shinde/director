@@ -61,6 +61,7 @@ Each of these has a selection order reported by `director doctor`, so no single 
 | person matte | Apple Vision | any matting model that writes a matte video |
 | denoise | afftdn | arnndn with a model file |
 | music | generative bed | ccMixter (CC BY), user-supplied licensed tracks, AI generation |
+| icons, vector animation | Lucide, lottie-web (light build, cannot run code), Google animated emoji | LottieFiles downloads via `assets add` |
 | stock media | NASA, Wikimedia, Internet Archive, Openverse | Pexels, Pixabay, Freesound with free keys |
 | research | agent web search | OpenAlex, Crossref, World Bank, Wikipedia (leads) |
 

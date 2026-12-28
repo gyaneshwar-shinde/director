@@ -13,6 +13,12 @@ The first full production made with DIRECTOR: a raw 2 min 23 s NASA interview wi
 
 Interview and archival footage: NASA (public domain). Music: "Forest Mist Whispers" by Alejandro Magaña, chosen and cut automatically; sound effects: Mixkit recordings (Mixkit free licences, used here inside the video only). The raw footage, working files, audio stems and editor timelines are not in this repository; they are recreated by running the pipeline.
 
+### trailer
+
+`crippen/trailer/` is a second cut of the same interview: a 49 s cinematic trailer, "The First Flight", with title cards, camera shake and music that leads. It has its own storyboard, heart-rate graphic (`HeartMonitor.tsx`), facts, credits and QA report. Music: "Epical Drums 02" by Grigoriy Nuzhny (Mixkit). An independent edit, not made or endorsed by NASA.
+
 ## selftest
 
 Storyboards for the two engine self-tests described in `docs/ARCHITECTURE.md`: a flash-and-beep A/V sync and component gallery (`synctest`), and Hindi captions (`hinditest`). See `tests/README.md` for how to make their input clips.
+
+`graphics.storyboard.json` exercises the icon and Lottie components in the `synctest` project. It needs `timing-square.json` (a made-for-testing animation whose square moves at a known speed) in the project's `assets/lottie/`, plus two emoji: `director assets search synctest --kind lottie --q "rocket fire"`, then `assets fetch synctest --id notoemoji:1f680 notoemoji:1f525`.

@@ -84,22 +84,25 @@ def main(argv=None):
     sp = sub.add_parser("beats", help="tempo and beat grid of a music file"); sp.add_argument("file")
 
     sp = sub.add_parser("library", help="recorded music and sound effects: stock, analyse, choose, fit to a video")
-    sp.add_argument("action", choices=["status", "scan", "reanalyse", "add", "find", "music", "sfx", "auto", "use", "show", "remove"])
+    sp.add_argument("action", choices=["status", "scan", "reanalyse", "add", "browse", "find", "music", "sfx", "auto", "arrange", "use", "show", "remove"])
     sp.add_argument("project", nargs="?")
     sp.add_argument("--q", default=""); sp.add_argument("--kind"); sp.add_argument("--id"); sp.add_argument("--n", type=int, default=5)
     sp.add_argument("--energy", type=float); sp.add_argument("--bpm"); sp.add_argument("--dur", type=float); sp.add_argument("--hit", type=float)
     sp.add_argument("--vocals", action="store_true"); sp.add_argument("--max-dur", type=float); sp.add_argument("--name")
     sp.add_argument("--file"); sp.add_argument("--source"); sp.add_argument("--title", default=""); sp.add_argument("--author", default="")
     sp.add_argument("--tags", default=""); sp.add_argument("--url", default=""); sp.add_argument("--per", type=int, default=4)
-    sp.add_argument("--no-trim", action="store_true"); sp.add_argument("--min-dur", type=float)
+    sp.add_argument("--no-trim", action="store_true"); sp.add_argument("--min-dur", type=float); sp.add_argument("--parts", help="JSON list of sections for arrange"); sp.add_argument("--pick", help="exact Mixkit item numbers from `library browse`, comma separated")
 
     sp = sub.add_parser("assets", help="search / preview / fetch licensed media; manage the licence ledger")
     sp.add_argument("action", choices=["search", "fetch", "ledger", "providers", "add"])
-    sp.add_argument("project", nargs="?"); sp.add_argument("--q"); sp.add_argument("--kind", default="video", choices=["video", "image", "audio"])
+    sp.add_argument("project", nargs="?"); sp.add_argument("--q"); sp.add_argument("--kind", default="video", choices=["video", "image", "audio", "lottie"])
     sp.add_argument("--providers"); sp.add_argument("--limit", type=int, default=8); sp.add_argument("--orientation")
     sp.add_argument("--id", nargs="+"); sp.add_argument("--allow-sa", action="store_true"); sp.add_argument("--sheet", action="store_true")
     sp.add_argument("--file"); sp.add_argument("--licence"); sp.add_argument("--source"); sp.add_argument("--author"); sp.add_argument("--title")
     sp.add_argument("--max-height", type=int, default=1080)
+
+    sp = sub.add_parser("icons", help="find a Lucide icon by meaning")
+    sp.add_argument("--q", nargs="+", required=True); sp.add_argument("--limit", type=int, default=10)
 
     sp = sub.add_parser("research", help="scholarly / reference lookups and the claims ledger")
     sp.add_argument("action", choices=["papers", "wiki", "worldbank", "doi", "check", "cite"])
@@ -159,6 +162,9 @@ def main(argv=None):
     if cmd == "assets":
         from .assets import cli as assets_cli
         assets_cli(a); return
+    if cmd == "icons":
+        from .icons import cli as icons_cli
+        icons_cli(a); return
     if cmd == "research":
         from .research import cli as research_cli
         research_cli(a); return

@@ -1,0 +1,187 @@
+{
+ "meta": {
+  "title": "Icons and Lottie self-test",
+  "platform": "reels"
+ },
+ "theme": {
+  "fontHeading": "Poppins",
+  "accent": "#5CC8FF",
+  "bg": "#0E1420"
+ },
+ "framing": {
+  "mode": "fill"
+ },
+ "captions": {
+  "enabled": false
+ },
+ "aroll": [
+  {
+   "id": "e1",
+   "in": 0.6,
+   "out": 2.6
+  },
+  {
+   "id": "g",
+   "gap": 14
+  }
+ ],
+ "layers": [
+  {
+   "id": "i1",
+   "type": "Icon",
+   "at": 0,
+   "dur": 2,
+   "props": {
+    "name": "heart-pulse",
+    "plate": "glass",
+    "label": "Over footage",
+    "pos": "lower"
+   }
+  },
+  {
+   "id": "bd",
+   "type": "Backdrop",
+   "at": 2,
+   "dur": 14,
+   "props": {
+    "color": "#0E1420"
+   },
+   "track": 1
+  },
+  {
+   "id": "i2",
+   "type": "Icon",
+   "at": 2,
+   "dur": 2,
+   "props": {
+    "name": "rocket",
+    "size": 360,
+    "label": "Launch",
+    "sub": "draws itself on",
+    "glow": true
+   }
+  },
+  {
+   "id": "r1",
+   "type": "IconRow",
+   "at": 4,
+   "dur": 2.4,
+   "props": {
+    "title": "How it works",
+    "items": [
+     {
+      "icon": "mic",
+      "label": "Record",
+      "sub": "One take is fine"
+     },
+     {
+      "icon": "scissors",
+      "label": "Edit",
+      "sub": "Pauses removed"
+     },
+     {
+      "icon": "share-2",
+      "label": "Post",
+      "sub": "Ready for Reels"
+     }
+    ]
+   }
+  },
+  {
+   "id": "r2",
+   "type": "IconRow",
+   "at": 6.4,
+   "dur": 2,
+   "props": {
+    "plate": "circle",
+    "items": [
+     {
+      "icon": "lightbulb",
+      "label": "Idea"
+     },
+     {
+      "icon": "shield-check",
+      "label": "Security"
+     },
+     {
+      "icon": "trending-up",
+      "label": "Growth"
+     },
+     {
+      "icon": "clock",
+      "label": "Time"
+     }
+    ]
+   }
+  },
+  {
+   "id": "l1",
+   "type": "List",
+   "at": 8.4,
+   "dur": 1.6,
+   "props": {
+    "title": "Checklist",
+    "items": [
+     "Plan it",
+     "Shoot it",
+     "Ship it"
+    ],
+    "icons": [
+     "pencil",
+     "camera",
+     "send"
+    ]
+   }
+  },
+  {
+   "id": "e1l",
+   "type": "Lottie",
+   "at": 10,
+   "dur": 2,
+   "props": {
+    "src": "assets/lottie/notoemoji-rocket.json",
+    "size": 0.5,
+    "label": "Google emoji"
+   }
+  },
+  {
+   "id": "e2l",
+   "type": "Lottie",
+   "at": 10,
+   "dur": 2,
+   "props": {
+    "src": "assets/lottie/notoemoji-fire-burn-lit.json",
+    "size": 0.25,
+    "pos": "top"
+   }
+  },
+  {
+   "id": "tm",
+   "type": "Lottie",
+   "at": 12,
+   "dur": 2,
+   "props": {
+    "src": "assets/lottie/timing-square.json",
+    "size": 1.0,
+    "pos": "full",
+    "loop": false,
+    "colors": {
+     "#0000FF": "#FF0000"
+    }
+   }
+  },
+  {
+   "id": "tm2",
+   "type": "Lottie",
+   "at": 14,
+   "dur": 2,
+   "props": {
+    "src": "assets/lottie/timing-square.json",
+    "size": 1.0,
+    "pos": "full",
+    "loop": true,
+    "speed": 2
+   }
+  }
+ ]
+}

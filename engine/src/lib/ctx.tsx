@@ -66,3 +66,13 @@ export const flex = (align: string = 'center', justify: string = 'center'): Reac
   justifyContent: justify === 'top' ? 'flex-start' : justify === 'bottom' ? 'flex-end' : 'center',
   textAlign: align as any,
 });
+
+/** What sits between a graphic and the footage under it. */
+export const scrim = (kind: any, theme: any): React.CSSProperties => {
+  if (!kind || kind === 'none') return {};
+  if (kind === 'solid') return {background: theme.bg};
+  if (kind === 'dim') return {background: 'rgba(0,0,0,0.55)'};
+  if (kind === 'gradient') return {background: `linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.78) 100%)`};
+  if (kind === 'blur') return {backdropFilter: 'blur(28px) brightness(0.55)', WebkitBackdropFilter: 'blur(28px) brightness(0.55)'};
+  return {background: kind};
+};

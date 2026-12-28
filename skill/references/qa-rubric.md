@@ -13,7 +13,7 @@ QA is a loop, not a stamp. On the first real production with this system it took
 | `target_duration` | against `meta.target_duration` | more than about 5 to 10% off | cut or restore an idea in the spine |
 | `platform_limit` | upload limits | too long for the platform | shorten |
 | `loudness`, `true_peak` | integrated LUFS, dBTP of the final file | off target by more than 1 LU, or peaks over the ceiling | should be automatic; check `audio.mix` overrides |
-| `speech_over_music` | dialogue stem against music stem while speaking | under 14 dB (WARN), under 9 dB (FAIL) | lower `music_gain_db`, raise `duck_db` depth |
+| `speech_over_music` | dialogue stem against music stem while speaking | outside the range of the chosen `mix.balance` (WARN), more than 3 dB under it (FAIL) | lower `music_gain_db`, raise `duck_db` depth |
 | `dead_air` | unplanned silence of 1 s or more | a gap with no speech, music or effect | add music, trim, or mark the gap as intended |
 | `black_frames` | black picture outside planned gaps | a missing or black clip | check the layer's `src` and `startFrom` |
 | `frozen_picture` | frames not changing for 1.5 s or more | stalled video or an over-long still | add motion (`kenburns`), shorten |

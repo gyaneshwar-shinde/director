@@ -57,6 +57,7 @@ def main(argv=None):
     sp.add_argument("--draft", action="store_true", help="half-resolution fast preview render")
     sp.add_argument("--range", help="render only seconds A-B (preview a section)")
     sp.add_argument("--name"); sp.add_argument("--no-audio", action="store_true"); sp.add_argument("--concurrency", type=int)
+    sp.add_argument("--picture-from", help="sound-only revision: reuse the picture of this earlier render (e.g. v6) and mux the new mix")
 
     sp = _p(sub, "frames", "render still frames of the plan at given seconds (fast visual check, no full render)")
     sp.add_argument("--at", nargs="+", type=float, required=True); sp.add_argument("--scale", type=float, default=0.5)
@@ -81,6 +82,16 @@ def main(argv=None):
     sp.add_argument("--out")
 
     sp = sub.add_parser("beats", help="tempo and beat grid of a music file"); sp.add_argument("file")
+
+    sp = sub.add_parser("library", help="recorded music and sound effects: stock, analyse, choose, fit to a video")
+    sp.add_argument("action", choices=["status", "scan", "reanalyse", "add", "find", "music", "sfx", "auto", "use", "show", "remove"])
+    sp.add_argument("project", nargs="?")
+    sp.add_argument("--q", default=""); sp.add_argument("--kind"); sp.add_argument("--id"); sp.add_argument("--n", type=int, default=5)
+    sp.add_argument("--energy", type=float); sp.add_argument("--bpm"); sp.add_argument("--dur", type=float); sp.add_argument("--hit", type=float)
+    sp.add_argument("--vocals", action="store_true"); sp.add_argument("--max-dur", type=float); sp.add_argument("--name")
+    sp.add_argument("--file"); sp.add_argument("--source"); sp.add_argument("--title", default=""); sp.add_argument("--author", default="")
+    sp.add_argument("--tags", default=""); sp.add_argument("--url", default=""); sp.add_argument("--per", type=int, default=4)
+    sp.add_argument("--no-trim", action="store_true"); sp.add_argument("--min-dur", type=float)
 
     sp = sub.add_parser("assets", help="search / preview / fetch licensed media; manage the licence ledger")
     sp.add_argument("action", choices=["search", "fetch", "ledger", "providers", "add"])
@@ -142,6 +153,9 @@ def main(argv=None):
     if cmd == "beats":
         from .sound import beats
         print(json.dumps(beats(Path(a.file)))); return
+    if cmd == "library":
+        from .musiclib_cli import cli as library_cli
+        library_cli(a); return
     if cmd == "assets":
         from .assets import cli as assets_cli
         assets_cli(a); return
@@ -202,7 +216,7 @@ def main(argv=None):
         print(json.dumps(build(project, r), indent=2))
     elif cmd == "render":
         from .render import render
-        print(render(project, engine=a.engine, draft=a.draft, rng=a.range, name=a.name, with_audio=not a.no_audio, concurrency=a.concurrency))
+        print(render(project, engine=a.engine, draft=a.draft, rng=a.range, name=a.name, with_audio=not a.no_audio, concurrency=a.concurrency, picture_from=a.picture_from))
     elif cmd == "frames":
         from .render import stills
         for p in stills(project, a.at, a.scale):

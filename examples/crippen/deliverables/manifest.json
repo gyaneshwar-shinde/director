@@ -1,8 +1,8 @@
 {
-  "created": "2026-12-28T15:59:44+0530",
+  "created": "2026-12-28T16:40:41+0530",
   "title": "The first Space Shuttle flight, in the pilot's words",
   "video": "crippen_reels_1080x1920.mp4",
-  "source_render": "v6.mp4",
+  "source_render": "v9.mp4",
   "duration": 44.8,
   "subtitles": [
     "crippen_reels_1080x1920.srt",
@@ -21,16 +21,17 @@
     "music.wav",
     "sfx.wav"
   ],
+  "video_no_music": "crippen_reels_1080x1920_no_music.mp4",
   "assets_used": [
     "assets/broll/nasa-sts-1-file-footage-for-40th-anniversary.mp4",
-    "assets/music/bed_documentary.wav",
-    "assets/sfx/impact.wav",
-    "assets/sfx/pop.wav",
+    "assets/music/bed.wav",
+    "assets/sfx/glitter.wav",
     "assets/sfx/riser.wav",
-    "assets/sfx/shimmer.wav",
-    "assets/sfx/sub_drop.wav",
-    "assets/sfx/swell.wav",
-    "assets/sfx/whoosh.wav"
+    "assets/sfx/rocket.wav",
+    "assets/sfx/sweep.wav",
+    "assets/sfx/sweep_small.wav",
+    "assets/sfx/thud.wav",
+    "assets/sfx/whoosh_fast.wav"
   ],
   "cover": "cover.jpg",
   "qa": {

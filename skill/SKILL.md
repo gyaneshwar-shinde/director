@@ -30,7 +30,7 @@ Nine phases. Each ends in a file you can inspect; do not skip the gates.
 | 3 | Reference (if given) | `$D reference <url-or-file> --project <slug>` | View the sheets, fill in the style brief, translate technique into plan values |
 | 4 | Research | `$D research papers/wiki/worldbank/doi`, web search, then `$D research check <slug>` | `research/claims.json`: every factual claim spoken or shown, with status and verbatim evidence |
 | 5 | Story | write `plan/storyboard.json` (a-roll first) → `$D resolve <slug>` | Hook in the first 2 s, target length hit, meaning preserved |
-| 6 | Assets | `$D assets search/fetch`, `$D sheet`, `$D music`, `$D sfx` | Only ledgered, licence-cleared media. Pick b-roll in-points from exact-frame sheets |
+| 6 | Assets | `$D assets search/fetch`, `$D sheet`, `$D library auto/find/use` | Only ledgered, licence-cleared media. Recorded music and effects, never synthesised (see `references/sound.md`). Pick b-roll in-points from exact-frame sheets |
 | 7 | Design | add layers, captions, audio, grade to the storyboard → `$D frames <slug> --at t1 t2 …` | Look at stills of every graphic and every layout before rendering video |
 | 8 | Render + QA | `$D render <slug> --draft` → `$D qa <slug>` → fix → repeat; then `$D render <slug>` + `$D qa <slug>` | QA verdict PASS (or every WARN consciously accepted), sheets viewed with your own eyes |
 | 9 | Deliver | `$D cover <slug>`, `$D export <slug>`, `$D profile learn …` | `deliverables/`: mp4, subtitles, timeline, stems, cover, citations, licence ledger, QA report |
@@ -69,7 +69,7 @@ Details of every phase, with decision rules: `references/workflow.md`.
      "props": {"value": 130, "suffix": " bpm", "label": "heart rate at liftoff"}, "claims": ["c3"]}
   ],
   "captions": {"enabled": true, "style": {"font": "Montserrat", "weight": 800, "size": 70, "maxWords": 4, "position": 0.72}},
-  "audio": {"music": [{"path": "assets/music/bed.wav", "gain_db": -19}],
+  "audio": {"music": [{"path": "assets/music/bed.wav"}],
             "sfx":   [{"path": "assets/sfx/whoosh.wav", "at": {"seg": "body"}, "align": "peak"}]},
   "grade": {"exposure": 0.2, "contrast": 1.1, "saturation": 1.08},
   "cover": {"title": "My heart rate hit 130", "src": "assets/broll/x.mp4", "time": 31.0},
@@ -89,7 +89,7 @@ Components (`references/components.md`): Title, KineticText, LowerThird, Quote, 
 - **Captions:** 2 to 4 words per page, highlight on the spoken word, never over the face, inside the platform safe zone. Every spoken word must be captioned or carried by a graphic.
 - **B-roll:** shows what is being said at that moment. One continuous shot per clip; choose in-points from `$D sheet`, never by guessing.
 - **Graphics:** one idea per card, on screen long enough to read twice, backed by a claim id when it states a fact.
-- **Sound:** dialogue is king (speech 14 dB or more over music). SFX mark cuts and reveals quietly. Master to the platform target (−14 LUFS, −1 dBTP by default).
+- **Sound:** recorded music chosen and cut by `$D library auto` (lift on the key moment, real ending), recorded effects that arrive on the cut. Dialogue is king (speech 14 dB or more over music). Read `references/sound.md` before any audio work. Master to the platform target (−14 LUFS, −1 dBTP by default).
 - **Low-resolution source:** do not blow a 720p face up to fill 1080×1920. Put the speaker in a card with a blurred backdrop.
 
 More, with reasons: `references/editing-craft.md`.
@@ -107,6 +107,7 @@ Tell the user once, when relevant: Remotion (the render engine) is free for indi
 - `references/components.md`: props for every built-in component, writing custom components, behind-the-subject compositing
 - `references/editing-craft.md`: hook, structure, pacing, captions, b-roll, graphics, sound, colour, per-platform notes, Hindi/Hinglish
 - `references/research-and-facts.md`: claims ledger, evidence standard, source quality, handling false or unverifiable claims
+- `references/sound.md`: music and effects sources, automatic track choice, beat-aligned editing, mix, trending audio
 - `references/licensing.md`: licence policy, providers, attribution, music and platform rules
 - `references/qa-rubric.md`: every automated check, how to read the sheets, what must be fixed versus accepted
 - `references/reference-analysis.md`: turning a reference video or a written style description into plan values

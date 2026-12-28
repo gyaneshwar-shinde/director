@@ -1,6 +1,6 @@
 # Research citations
 
-Generated 2026-12-28T15:59:46+0530. Each claim lists the evidence it rests on.
+Generated 2026-12-28T16:40:46+0530. Each claim lists the evidence it rests on.
 
 ## c1: STS-1 launched on April 12, 1981 with John Young (commander) and Bob Crippen (pilot)
 Status: **verified**

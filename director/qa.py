@@ -123,8 +123,55 @@ def qa(project: Path, render: str | None = None, transcribe_check: bool = True) 
             rd = 20 * np.log10(np.sqrt((ed[mask] ** 2).mean()) + 1e-9)
             rm = 20 * np.log10(np.sqrt((em[mask] ** 2).mean()) + 1e-9)
             gap = rd - rm
-            rep.add("speech_over_music", "PASS" if gap >= 14 else ("WARN" if gap >= 9 else "FAIL"),
-                    f"speech sits {gap:.1f} dB above music while talking (want >= 14 dB)", speech_db=round(float(rd), 1), music_db=round(float(rm), 1))
+            rep.add("speech_over_music", "PASS" if 14 <= gap <= 30 else ("WARN" if gap >= 9 else "FAIL"),
+                    f"speech sits {gap:.1f} dB above music while talking (want 14 to 30 dB" + ("; above 30 the music is barely there)" if gap > 30 else ")"),
+                    speech_db=round(float(rd), 1), music_db=round(float(rm), 1))
+        # how the music leaves: a track chopped mid-note is the clearest sign of a careless edit
+        mono = np.abs(mu[:n]).mean(axis=1)
+        win = int(0.05 * SR)
+        if len(mono) > 4 * SR:
+            e = np.sqrt((mono[: len(mono) // win * win].reshape(-1, win) ** 2).mean(axis=1) + 1e-12)
+            edb = 20 * np.log10(e + 1e-9)
+            body = float(np.percentile(edb[edb > edb.max() - 35], 50))
+            last, before = float(edb[-2:].mean()), float(edb[-12:-6].mean())
+            if last > body - 14 and before > body - 10:
+                rep.add("music_ending", "WARN", f"music is still at full level ({last - body:+.0f} dB vs its usual level) in the last 100 ms: it stops abruptly. Fit it with `director library use` so it ends on its own last note, or fade it")
+            else:
+                rep.add("music_ending", "PASS", f"music is {body - last:.0f} dB down by the last frame (ends or fades rather than being cut off)")
+        # is the music actually there the whole way, or does it sink out of hearing for a stretch?
+        if len(mono) > 8 * SR:
+            sec = np.sqrt((mono[: len(mono) // SR * SR].reshape(-1, SR) ** 2).mean(axis=1) + 1e-12)
+            sdb = 20 * np.log10(sec + 1e-9)
+            dsec = np.sqrt((np.abs(d[:n]).mean(axis=1)[: len(sec) * SR].reshape(-1, SR) ** 2).mean(axis=1) + 1e-12)
+            ref = float(np.median(sdb))
+            low = sdb < ref - 12
+            runs, a0 = [], None
+            for i, v in enumerate(list(low) + [False]):
+                if v and a0 is None:
+                    a0 = i
+                elif not v and a0 is not None:
+                    if i - a0 >= 4:
+                        runs.append((a0, i))
+                    a0 = None
+            talk_free = [i for i in range(len(sec)) if 20 * np.log10(dsec[i] + 1e-9) < -45]
+            weak_gap = [i for i in talk_free if sdb[i] < -40]
+            msg = []
+            if runs:
+                msg.append("music sinks more than 12 dB below its usual level for " + ", ".join(f"{fmt_time(a)}-{fmt_time(b)}" for a, b in runs))
+            if weak_gap:
+                msg.append(f"with no one speaking at {', '.join(fmt_time(i) for i in weak_gap[:4])} the music is below -40 dB: those moments are near silent")
+            rep.add("music_presence", "WARN" if msg else "PASS", "; ".join(msg) + (". Try another edit or track (`director library auto`)" if msg else "") if msg
+                    else f"music holds within 12 dB of its usual level throughout, and carries the moments without speech")
+    # where the sound came from: synthesised beds and effects are a fallback, not a finish
+    led = {x["file"]: x for x in read_json(project / "assets" / "ledger.json", default={"assets": []})["assets"]}
+    synth = [m["path"] for m in r["audio"]["music"] + r["audio"]["sfx"]
+             if led.get(m["path"], {}).get("licence", {}).get("code") == "ORIGINAL" and led.get(m["path"], {}).get("provider") == "local"]
+    used_audio = len(r["audio"]["music"]) + len(r["audio"]["sfx"])
+    if used_audio:
+        rep.add("audio_provenance", "WARN" if synth else "PASS",
+                (f"{len(synth)} of {used_audio} music/effect files are synthesised by DIRECTOR ({', '.join(Path(x).name for x in synth[:4])}{'...' if len(synth) > 4 else ''}). "
+                 "They read as artificial; use recorded audio from the library (`director library music` / `sfx`)") if synth
+                else f"all {used_audio} music/effect files are recordings from a licensed source")
 
     # 4. dead air / black / frozen picture
     gaps = [(s["from"] / fps, (s["from"] + s["frames"]) / fps) for s in r["spine"] if s["kind"] == "gap"]

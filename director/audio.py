@@ -9,6 +9,7 @@ from pathlib import Path
 
 import numpy as np
 import soundfile as sf
+from scipy import signal
 
 from .common import ff, ffmpeg, info, read_json, run, write_json
 
@@ -150,6 +151,18 @@ def chain_latency(dry: np.ndarray, wet: np.ndarray, max_ms: float = 120.0) -> in
     return int(lags[int(np.argmax(vals))])
 
 
+def _lufs(x: np.ndarray) -> float | None:
+    """Integrated loudness of an array (EBU R128 via ffmpeg)."""
+    import tempfile
+    with tempfile.NamedTemporaryFile(suffix=".wav", delete=False) as tf:
+        tmp = Path(tf.name)
+    try:
+        write_wav(tmp, x)
+        return measure(tmp).get("lufs")
+    finally:
+        tmp.unlink(missing_ok=True)
+
+
 def duck_gain(dialogue: np.ndarray, n: int, depth_db: float = -11.0, thresh_db: float = -38.0, attack: float = 0.12,
               release: float = 0.55, lookahead: float = 0.10, win: float = 0.03) -> np.ndarray:
     """Per-sample music gain that drops while speech is present and recovers in the gaps."""
@@ -199,7 +212,8 @@ def build(project: Path, resolved: dict) -> dict:
     meta = resolved["meta"]
     n = int(round(meta["durationInFrames"] / meta["fps"] * SR))
     aud = resolved["audio"]
-    mixo = {"dialogue_lufs": -16.0, "music_gain_db": -19.0, "sfx_gain_db": -8.0, "duck_db": -10.0, **aud.get("mix", {})}
+    mixo = {"dialogue_lufs": -16.0, "music_gain_db": -19.0, "music_bed_db": -9.0, "ride_db": 9.0, "sfx_gain_db": -8.0, "duck_db": -7.0 if any(
+        Path(str(project / m["path"])).with_suffix(".json").exists() for m in aud.get("music", [])) else -10.0, "carve_db": -5.0, **aud.get("mix", {})}
     from .common import platforms
     preset = platforms()[meta["platform"]]
     target, tp = float(mixo.get("lufs", preset["lufs"])), float(mixo.get("true_peak", preset["true_peak"]))
@@ -250,12 +264,49 @@ def build(project: Path, resolved: dict) -> dict:
                 outc = np.concatenate([outc, p_[xf:]])
             clip = outc
         clip = clip[:need].copy()
-        clip *= db(float(m.get("gain_db", mixo["music_gain_db"])))
-        clip = _fades(clip, float(m.get("fade_in", 0.6)), float(m.get("fade_out", 1.8)))
+        side = Path(str(project / m["path"])).with_suffix(".json")
+        fitted = side.exists() and "strategy" in read_json(side, default={})
+        if m.get("normalise", fitted):
+            # recorded tracks arrive mastered anywhere from -7 to -22 LUFS: bring each to the dialogue level first,
+            # so gain_db always means "this far under the voice"
+            cur = _lufs(clip)
+            if cur is not None:
+                clip *= db(float(mixo["dialogue_lufs"]) - cur)
+            gain = float(m.get("gain_db", mixo["music_bed_db"]))
+            ride = float(m.get("ride_db", mixo["ride_db"]))
+            if ride > 0 and len(clip) > 6 * SR:
+                # ride the fader like a mixer would: lift quiet passages towards the track's usual level (slowly, and
+                # only part of the way) so a soft intro or outro does not disappear under the voice
+                hop = SR // 4
+                mono = clip.mean(axis=1)
+                k = len(mono) // hop
+                e = (mono[: k * hop].reshape(k, hop) ** 2).mean(axis=1)
+                e = np.convolve(np.pad(e, 4, mode="edge"), np.ones(9) / 9, mode="valid")          # ~2 s, centred
+                edb = 10 * np.log10(e + 1e-12)
+                ref = float(np.percentile(edb, 70))
+                gdb = np.clip(0.65 * (ref - edb), -2.0, ride)
+                gdb = np.convolve(np.pad(gdb, 3, mode="edge"), np.hanning(9)[1:-1] / np.hanning(9)[1:-1].sum(), mode="valid")
+                clip *= (10 ** (np.interp(np.arange(len(clip)), (np.arange(k) + 0.5) * hop, gdb) / 20))[:, None].astype(np.float32)
+        else:
+            gain = float(m.get("gain_db", mixo["music_gain_db"]))
+        clip *= db(gain)
+        # a fitted track already starts and ends where it should; only guard against clicks
+        clip = _fades(clip, float(m.get("fade_in", 0.02 if fitted else 0.6)), float(m.get("fade_out", 0.03 if fitted else 1.8)))
         if m.get("duck", True) and has_dialogue:
             o0 = int(round(m["at"] * SR))
-            g = duck_gain(dialogue, n, depth_db=float(m.get("duck_db", mixo["duck_db"])))
-            clip *= g[o0:o0 + len(clip)]
+            depth = float(m.get("duck_db", mixo["duck_db"]))
+            carve = float(m.get("carve_db", mixo["carve_db"] if fitted else 0.0))
+            g = duck_gain(dialogue, n, depth_db=depth)[o0:o0 + len(clip)]
+            if carve < 0 and len(clip) > SR:
+                # while the voice is present, take extra out of the band the voice lives in (250 Hz - 4 kHz) and less
+                # from the rest: the track keeps its bass and air, the words stay clear
+                sos = signal.butter(2, [250, 4000], btype="bandpass", fs=SR, output="sos")
+                mid = signal.sosfiltfilt(sos, clip, axis=0).astype(np.float32)
+                rest = clip - mid
+                gm = duck_gain(dialogue, n, depth_db=depth + carve)[o0:o0 + len(clip)]
+                clip = rest * g + mid * gm
+            else:
+                clip *= g
         _place(music, clip, m["at"])
 
     # 3. sound effects

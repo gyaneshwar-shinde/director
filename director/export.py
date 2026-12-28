@@ -122,6 +122,21 @@ def export(project: Path, render: str | None = None) -> Path:
         if src.exists():
             shutil.copy2(src, stems / f"{k}.wav")
     manifest["audio_stems"] = sorted(p.name for p in stems.glob("*.wav"))
+    # A second master with no music: for posting with a trending sound added inside the Instagram / TikTok app.
+    # Those songs are licensed only inside the apps, so they can never be mixed into the file here.
+    mixd = project / "work" / "mix"
+    if r["audio"]["music"] and (mixd / "dialogue.wav").exists() and (mixd / "sfx.wav").exists():
+        from .audio import loudnorm
+        from .common import ff, platforms
+        preset = platforms()[r["meta"]["platform"]]
+        pre, nm = mixd / "no_music_pre.wav", mixd / "no_music.wav"
+        ff(["-i", mixd / "dialogue.wav", "-i", mixd / "sfx.wav", "-filter_complex", "[0:a][1:a]amix=inputs=2:normalize=0[a]", "-map", "[a]", "-c:a", "pcm_s24le", pre])
+        loudnorm(pre, nm, preset["lufs"], preset["true_peak"])
+        alt = out / f"{slug}_no_music.mp4"
+        ff(["-i", video, "-i", nm, "-map", "0:v:0", "-map", "1:a:0", "-c:v", "copy", "-c:a", "aac", "-b:a", preset["audio_bitrate"], "-ar", "48000",
+            "-shortest", "-movflags", "+faststart", alt])
+        pre.unlink(missing_ok=True)
+        manifest["video_no_music"] = alt.name
     (out / "credits.txt").write_text(credits(project, r))
     if ledger_path(project).exists():
         shutil.copy2(ledger_path(project), out / "licence_ledger.json")
@@ -140,6 +155,13 @@ def export(project: Path, render: str | None = None) -> Path:
     post = r.get("post") or read_json(project / "plan" / "storyboard.json", default={}).get("post")
     if post:
         txt = [post.get("title", ""), "", post.get("description", ""), "", " ".join(post.get("hashtags", [])), "", (out / "credits.txt").read_text()]
+        if manifest.get("video_no_music"):
+            beats_file = (project / r["audio"]["music"][0]["path"]).with_suffix(".json")
+            bpm = read_json(beats_file, default={}).get("bpm") if beats_file.exists() else None
+            txt += ["", "TO POST WITH A TRENDING SOUND", f"Upload {manifest['video_no_music']} (voice and effects, no music), then add the sound in the app's own audio picker.",
+                    "Set the app's sound volume to about 10-20% and the original audio to 100% so the voice stays on top."
+                    + (f" The edit was cut to music at {bpm:.0f} bpm; a sound near that tempo (or half/double) will sit best." if bpm else ""),
+                    "Business and branded accounts: use only sounds the app marks as cleared for commercial use."]
         (out / "post.txt").write_text("\n".join(txt))
     cov = out / "cover.jpg"
     manifest["cover"] = cov.name if cov.exists() else None

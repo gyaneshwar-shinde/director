@@ -15,6 +15,9 @@ projects/
 tests/footage/*.mp4
 !tests/footage/sync_pattern.mp4
 
+# downloaded music and sound effects: their licences forbid redistributing the files
+library/
+
 # generated at render time
 engine/src/_custom/*
 !engine/src/_custom/.gitkeep

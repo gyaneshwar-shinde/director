@@ -5,7 +5,7 @@ Ordered by how much each item would improve real output. Status as of 2026-12-28
 ## Next: prove it on the creator's own footage
 
 1. **A real job.** Run the full loop on the user's own talking-head footage, with their reference links and their taste. Everything so far was proven on NASA public-domain material.
-2. **A human listen.** Have a person judge the dialogue processing, music beds and effect levels once, and tune the defaults.
+2. **A human listen.** Everything about sound is verified by measurement only. Have a person judge the dialogue processing, the chosen track, the splice, and effect levels once, and tune the defaults (`music_bed_db`, `duck_db`, `carve_db`, `ride_db`, effect gains).
 3. **Stock keys.** Add free Pexels, Pixabay and Freesound keys to `.env`, then verify search and fetch for each.
 4. **Hindi and Hinglish on real speech.** Test on a real recording; install and measure the Hinglish fine-tuned model; decide the default script per creator.
 5. **Open an exported timeline** in Premiere, Resolve or Final Cut and fix whatever does not relink.

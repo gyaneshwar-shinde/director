@@ -274,7 +274,27 @@ def resolve(project: Path, plan_path: Path | None = None, write: bool = True) ->
     for w in tl.wordmap:
         wm_by_src.setdefault(w["src"], {})[w["i"]] = w
 
+    # beat grid of the (first) fitted music track, in output time: lets anything be placed or nudged onto the beat
+    beat_grid: list[float] = []
+    _m0 = (plan.get("audio", {}).get("music") or [None])[0]
+    if _m0 and (project / _m0["path"]).with_suffix(".json").exists():
+        _side = read_json((project / _m0["path"]).with_suffix(".json"), default={})
+        _at = _m0.get("at", 0)
+        _at = float(_at) if isinstance(_at, (int, float)) else float(_at.get("t", 0)) if isinstance(_at, dict) else 0.0
+        beat_grid = [b + _at - float(_m0.get("offset", 0)) for b in _side.get("beats", [])]
+
     def anchor(a, what: str) -> float:
+        t = _anchor(a, what)
+        if isinstance(a, dict) and a.get("snap") == "beat":
+            if not beat_grid:
+                warnings.append(f"{what}: snap=beat but the music has no beat grid (use `director library use` to fit a track)")
+            else:
+                near = min(beat_grid, key=lambda b: abs(b - t))
+                if abs(near - t) <= float(a.get("snap_max", 0.22)):
+                    return near
+        return t
+
+    def _anchor(a, what: str) -> float:
         if a is None:
             return 0.0
         if isinstance(a, (int, float)):
@@ -309,6 +329,11 @@ def resolve(project: Path, plan_path: Path | None = None, write: bool = True) ->
                     errors.append(f"{what}: cannot map source time {a['time']}")
                     return 0.0
                 return t + off
+            if "beat" in a:
+                if not beat_grid:
+                    errors.append(f"{what}: beat anchor but the music has no beat grid")
+                    return 0.0
+                return beat_grid[max(min(int(a["beat"]), len(beat_grid) - 1), 0)] + off
             if "t" in a:
                 return float(a["t"]) + off
         errors.append(f"{what}: bad anchor {a!r}")

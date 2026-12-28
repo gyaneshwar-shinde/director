@@ -46,7 +46,7 @@ def _prepare(project: Path) -> dict:
 
 
 def render(project: Path, engine: str = "remotion", draft: bool = False, rng: str | None = None, name: str | None = None,
-           with_audio: bool = True, concurrency: int | None = None) -> Path:
+           with_audio: bool = True, concurrency: int | None = None, picture_from: str | None = None) -> Path:
     r = _prepare(project)
     meta = r["meta"]
     fps = meta["fps"]
@@ -69,7 +69,18 @@ def render(project: Path, engine: str = "remotion", draft: bool = False, rng: st
         a, b = [float(x) for x in rng.split("-")]
         f0, f1 = max(int(a * fps), 0), min(int(b * fps), meta["durationInFrames"] - 1)
 
-    if engine == "lite":
+    if picture_from:
+        # sound-only revision: reuse the picture of an earlier render when nothing visible has changed
+        prev = out_dir / f"{picture_from}.mp4"
+        old = read_json(out_dir / f"{picture_from}.resolved.json", default=None)
+        if not prev.exists() or old is None:
+            die(f"no earlier render named {picture_from}")
+        diff = [k for k in ("meta", "theme", "grade", "spine", "layers", "captions", "cover") if old.get(k) != r.get(k)]
+        if diff:
+            die(f"the picture has changed since {picture_from} ({', '.join(diff)}): render normally")
+        ff(["-i", prev, "-map", "0:v:0", "-c:v", "copy", "-an", silent])
+        engine = f"picture from {picture_from}"
+    elif engine == "lite":
         _lite(project, r, silent, f0, f1, draft)
     else:
         args = [f"--project={project}", f"--props={project / 'plan' / 'resolved.json'}", f"--out={silent}"]

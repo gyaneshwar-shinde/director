@@ -16,7 +16,9 @@ DIRECTOR_HOME/
     plan.py              storyboard → resolved.json (frame-exact, quiet-point cut snapping)
     captions.py          caption pages, SRT / VTT / ASS
     audio.py             dialogue assembly, processing chain, ducking, mix, loudness
-    sound.py             procedural SFX, generative music beds, beat detection
+    sound.py             fallback synthesiser (SFX, music beds)
+    musiclib.py          audio library: analysis, track choice, beat-aligned editing
+    audiosources.py      Mixkit search and fetch (capped), inbox sources
     render.py            Remotion render, stills, cover, lite (ffmpeg-only) render
     matte.py             Apple Vision person matte, vid.stab stabilisation
     assets.py            licensed media providers, ledger, credits

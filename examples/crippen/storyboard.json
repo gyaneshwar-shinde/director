@@ -141,7 +141,7 @@
    "dur": 3.2,
    "props": {
     "name": "Bob Crippen",
-    "role": "Pilot, STS-1 \u00b7 Space Shuttle Columbia",
+    "role": "Pilot, STS-1 · Space Shuttle Columbia",
     "pos": {
      "x": 0.1,
      "y": 0.49,
@@ -458,11 +458,8 @@
  "audio": {
   "music": [
    {
-    "path": "assets/music/bed_documentary.wav",
-    "at": 0,
-    "gain_db": -19,
-    "fade_in": 0.8,
-    "fade_out": 2.0
+    "path": "assets/music/bed.wav",
+    "at": 0
    }
   ],
   "sfx": [
@@ -472,25 +469,27 @@
      "word": 114
     },
     "align": "end",
-    "gain_db": -13
+    "gain_db": -12
    },
    {
-    "path": "assets/sfx/impact.wav",
+    "path": "assets/sfx/rocket.wav",
     "at": {
      "word": 114
     },
+    "align": "peak",
     "gain_db": -9
    },
    {
-    "path": "assets/sfx/pop.wav",
+    "path": "assets/sfx/sweep_small.wav",
     "at": {
      "word": 133,
      "offset": -0.15
     },
-    "gain_db": -12
+    "align": "peak",
+    "gain_db": -14
    },
    {
-    "path": "assets/sfx/whoosh.wav",
+    "path": "assets/sfx/sweep.wav",
     "at": {
      "seg": "context"
     },
@@ -498,33 +497,35 @@
     "gain_db": -12
    },
    {
-    "path": "assets/sfx/pop.wav",
+    "path": "assets/sfx/sweep_small.wav",
     "at": {
      "word": 298,
      "offset": -0.12
     },
-    "gain_db": -12
+    "align": "peak",
+    "gain_db": -14
    },
    {
-    "path": "assets/sfx/shimmer.wav",
+    "path": "assets/sfx/glitter.wav",
     "at": {
      "word": 312
     },
     "gain_db": -16
    },
    {
-    "path": "assets/sfx/swell.wav",
+    "path": "assets/sfx/whoosh_fast.wav",
     "at": {
      "seg": "close"
     },
-    "gain_db": -14
+    "align": "peak",
+    "gain_db": -13
    },
    {
-    "path": "assets/sfx/sub_drop.wav",
+    "path": "assets/sfx/thud.wav",
     "at": {
      "seg": "end"
     },
-    "gain_db": -12
+    "gain_db": -9
    }
   ],
   "dialogue": {

@@ -13,7 +13,7 @@ Nobody has listened to any audio this system produced. Every audio claim below r
 
 ## End-to-end production
 
-**Verified.** `examples/crippen`: a raw 2 min 23 s NASA interview (1280×720, 59.94 fps, pillarboxed webcam picture) became a 44.8 s 1080×1920 reel with a reordered hook, 7 spine segments, 5 licensed b-roll inserts, a lower third, two count-up stats, a dated title, a custom animated Earth to Moon to Mars diagram, word-highlight captions, a generated music bed, 8 sound effects, a grade, an end card and a cover. Four on-screen facts are backed by verbatim quotes from NASA and Astronomy magazine. Six renders; final QA verdict PASS. Full-resolution render time about 40 s.
+**Verified.** `examples/crippen`: a raw 2 min 23 s NASA interview (1280×720, 59.94 fps, pillarboxed webcam picture) became a 44.8 s 1080×1920 reel with a reordered hook, 7 spine segments, 5 licensed b-roll inserts, a lower third, two count-up stats, a dated title, a custom animated Earth to Moon to Mars diagram, word-highlight captions, a recorded music track chosen and cut automatically, 8 recorded sound effects, a grade, an end card and a cover. Four on-screen facts are backed by verbatim quotes from NASA and Astronomy magazine. Six renders; final QA verdict PASS. Full-resolution render time about 40 s.
 
 Defects found and fixed along the way (by the automated checks, the sync test pattern, or viewing the sheets): wrong b-roll in-point (0.7 s of black), two b-roll clips crossing a shot change, captions hidden under a graphic, cuts landing 40 ms inside words, a 29 ms audio delay from filter latency, an over-enlarged speaker (2.7x), a broken cover frame.
 
@@ -57,8 +57,16 @@ Defects found and fixed along the way (by the automated checks, the sync test pa
 | Music ducking and mix | Verified by measurement | speech 25 dB over music while talking |
 | Loudness mastering | Verified | −14.0 LUFS, −1.0 dBTP on every render |
 | Procedural sound effects (13 kinds) | Ran | 8 used in the reel; character not judged by ear |
-| Generative music beds (7 moods) | Ran | one mood used; functional, not memorable |
-| Beat detection | Verified on the generated bed | not tested on commercial music |
+| Recorded music: search and fetch from Mixkit, analysis, automatic choice (`library auto`) | Verified | 5 tracks fetched and analysed; all five cut to the test reel; ranking and reasons printed. Nobody has listened to the result |
+| Beat-aligned music editing (lift on a chosen moment, bar-line splice into the real ending) | Verified by measurement | on 5 tracks: beat spacing across the splice within 12 ms of normal, level step under 1.5 dB, note match 0.88 to 0.98. Not judged by ear |
+| Recorded sound effects (Mixkit), trimmed and level-matched | Verified | 22 effects held after discarding 3 poor matches; 7 used in the test reel |
+| Pixabay / YouTube Audio Library via the inbox folder | Mechanism verified | `library scan` tested with a self-made file only; no real Pixabay or YouTube file has been through it. No automatic download exists for either |
+| Mix for recorded tracks: loudness matching, speech-band ducking, fader riding | Verified by measurement | test reel: music 16 dB under speech throughout, WER unchanged at 2.0% |
+| Music-free export for in-app trending audio | Ran | file produced and plays; not posted to any platform |
+| Beat anchors and `snap: beat` | Verified in the planner | a b-roll cut-in moved 200 ms onto the beat (5 ms off), one left alone because the nearest beat was beyond the limit, a layer placed on beat 6. No full render has used them |
+| Vocal detection on music | Ran | all 5 instrumental tracks correctly passed; no vocal track has been tested |
+| Generative music beds (7 moods) | Fallback only | synthetic-sounding; QA warns when used |
+| Beat detection | Verified | click tracks at 9 tempos: within 8 ms after calibration (tempo may read as half or double); 5 recorded tracks re-tracked after editing |
 | Colour grade | Verified | highlight roll-off fixed after first test; no LUT support |
 | Person matte (Apple Vision), text behind subject, background replacement | Verified | 16 s of the interview, viewed in stills; soft edges on low-resolution source; macOS only |
 | Rotoscoping of arbitrary objects, object tracking | Not built | |

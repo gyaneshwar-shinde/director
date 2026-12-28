@@ -52,7 +52,8 @@ Without the free keys, general-purpose stock footage is thin: say so in the repo
 
 ## Music
 
-- Safest: generated beds (`$D music`), which are original and cannot be claimed, or music the user has licensed (register as `OWNED` with the licence reference in `--source`).
+- Default: recorded tracks from the audio library (Mixkit fetched on demand; Pixabay and YouTube Audio Library via the inbox), each with its licence in the ledger. See `sound.md` for what each licence allows. YouTube Audio Library tracks are for YouTube output only unless the user has confirmed otherwise.
+- Cannot be claimed at all: generated beds (`$D music`, synthetic-sounding, fallback only), or music the user has licensed (register as `OWNED` with the licence reference in `--source`).
 - CC BY music is legal with credit but can still be claimed by automated systems; the ledger entry is the evidence for a dispute.
 - Popular commercial music from a platform's in-app library is licensed only for use inside that platform's own editor, usually for personal accounts. Do not bake it into an exported file. TikTok business accounts must use the Commercial Music Library.
 - Never rip music from a reference video.

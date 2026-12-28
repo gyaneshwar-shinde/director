@@ -1,4 +1,4 @@
-# QA v6: PASS
+# QA v9: PASS
 
 - **PASS** `resolution`: 1080x1920
 - **PASS** `fps`: 30.0 fps (expected 30)
@@ -7,7 +7,10 @@
 - **PASS** `target_duration`: 44.8s vs requested 45s (-0.2s)
 - **PASS** `loudness`: integrated -14.0 LUFS (target -14), LRA 1.7 LU
 - **PASS** `true_peak`: true peak -1.0 dBTP (ceiling -1.0)
-- **PASS** `speech_over_music`: speech sits 25.4 dB above music while talking (want >= 14 dB)
+- **PASS** `speech_over_music`: speech sits 16.1 dB above music while talking (want 14 to 30 dB)
+- **PASS** `music_ending`: music is 26 dB down by the last frame (ends or fades rather than being cut off)
+- **PASS** `music_presence`: music holds within 12 dB of its usual level throughout, and carries the moments without speech
+- **PASS** `audio_provenance`: all 9 music/effect files are recordings from a licensed source
 - **PASS** `dead_air`: no unplanned silence >= 1s
 - **PASS** `black_frames`: no unplanned black frames
 - **PASS** `frozen_picture`: no frozen stretches
@@ -22,7 +25,7 @@
 - **PASS** `visual_pacing`: longest stretch with no visual change: 5.4s at 00:33.50
 
 Sheets to review:
-- projects/crippen/qa/v6/sheet_01.jpg
-- projects/crippen/qa/v6/sheet_02.jpg
-- projects/crippen/qa/v6/layers.jpg
-- projects/crippen/qa/v6/cuts.jpg
+- projects/crippen/qa/v9/sheet_01.jpg
+- projects/crippen/qa/v9/sheet_02.jpg
+- projects/crippen/qa/v9/layers.jpg
+- projects/crippen/qa/v9/cuts.jpg

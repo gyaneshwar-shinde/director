@@ -52,6 +52,10 @@ FREESOUND_API_KEY=
 
 macOS on Apple Silicon (as tested), Homebrew `ffmpeg-full`, Node 18+, Python 3.11+ with the packages in `.venv`. The render engine is Remotion, which is free for individuals and for companies of up to 3 people and needs a company licence beyond that.
 
+## Music and sound effects
+
+DIRECTOR uses recorded audio, not synthesised: it searches Mixkit and fetches a few candidates per video, analyses them, cuts the best one to the edit on its own beat grid, and mixes it under the voice. Pixabay and YouTube Audio Library tracks are used from a folder you download into (neither allows automated download). Details and licence rules: [skill/references/sound.md](skill/references/sound.md). Downloaded audio stays in `library/`, which is not part of this repository.
+
 ## Licence
 
 DIRECTOR's own code and documentation are released under the [MIT licence](LICENSE).

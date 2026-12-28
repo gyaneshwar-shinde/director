@@ -73,7 +73,7 @@ $D sheet projects/<slug>/assets/broll/x.mp4 --start 28 --end 40 --every 0.3   # 
 
 Always sheet a clip before using it and choose `startFrom` so the used range is one continuous shot (QA checks this and will flag a shot change or black inside a clip). If the shot is shorter than the gap, use `playbackRate` below 1 or shorten the layer.
 
-Nothing suitable and licensable? Generate it: a custom animated component, a chart, a map, generative music (`$D music out.wav --mood documentary --dur 50`), procedural effects (`$D sfx whoosh out.wav`). Register generated files with `$D assets add <slug> --file … --licence ORIGINAL`.
+Nothing suitable and licensable? Generate it: a custom animated component, a chart, a map, recorded music and effects from the audio library (`$D library auto`, see `sound.md`; `$D music` only if nothing can be fetched), procedural effects (`$D sfx whoosh out.wav`). Register generated files with `$D assets add <slug> --file … --licence ORIGINAL`.
 
 ## 7. Design
 

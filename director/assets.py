@@ -19,7 +19,7 @@ from .common import CACHE, HOME, die, ff, info, media_info, now_iso, project_pat
 
 UA = {"User-Agent": "DIRECTOR-video-pipeline/0.1 (local production tool; python-requests)"}
 KIND_DIR = {"video": "assets/broll", "image": "assets/images", "audio": "assets/music"}
-ALLOWED = {"PD", "CC0", "CC-BY", "PEXELS", "PIXABAY", "ORIGINAL", "OWNED", "OFL"}
+ALLOWED = {"PD", "CC0", "CC-BY", "PEXELS", "PIXABAY", "MIXKIT", "YTAL", "ORIGINAL", "OWNED", "OFL"}
 NEEDS_OPT_IN = {"CC-BY-SA"}
 
 
@@ -285,7 +285,8 @@ def attribution(e: dict) -> str:
     if lic["code"] in ("ORIGINAL", "OWNED"):
         return ""
     base = f"\"{e.get('title') or Path(e['file']).name}\" by {who}" if who else f"\"{e.get('title')}\""
-    tail = {"PD": "public domain", "CC0": "CC0", "PEXELS": "Pexels License", "PIXABAY": "Pixabay Content License"}.get(lic["code"], lic["name"])
+    tail = {"PD": "public domain", "CC0": "CC0", "PEXELS": "Pexels License", "PIXABAY": "Pixabay Content License", "MIXKIT": lic.get("name") or "Mixkit License",
+            "YTAL": "YouTube Audio Library License"}.get(lic["code"], lic["name"])
     return f"{base} ({tail}) via {e.get('provider')}: {e.get('source_url')}"
 
 
@@ -376,6 +377,9 @@ def ledger_check(project: Path, resolved: dict) -> list[tuple[str, str]]:
             res.append(("FAIL", f"{f} is used but has no licence record in assets/ledger.json"))
         elif a["licence"]["code"] not in ALLOWED | NEEDS_OPT_IN:
             res.append(("FAIL", f"{f}: licence {a['licence']['code']} not permitted for commercial edited use"))
+        elif a["licence"]["code"] == "YTAL" and resolved["meta"].get("platform", "") not in ("youtube", "shorts", "youtube_shorts") and not a.get("reviewed"):
+            res.append(("WARN", f"{f}: YouTube Audio Library track in a video for {resolved['meta'].get('platform')}. YouTube's help page grants its use on YouTube only; "
+                                "use a Mixkit or Pixabay track for other platforms, or mark the ledger entry reviewed if you have confirmed the licence text in Studio"))
         elif any(n.startswith("REVIEW") for n in a.get("notes", [])) and not a.get("reviewed"):
             res.append(("WARN", f"{f}: {next(n for n in a['notes'] if n.startswith('REVIEW'))}"))
     need = [led[f] for f in used if f in led and led[f].get("attribution_required")]

@@ -82,7 +82,7 @@ Use the reference's measured cuts per minute if one was given. Without one: 12 t
 - Cut on or just before a beat when the music has a clear pulse (`$D beats file.wav` gives the grid).
 - Master to the platform target: −14 LUFS integrated, −1 dBTP for all current social platforms.
 
-The generated music beds are functional, royalty-free and safe from copyright claims, but simple. For a signature track, the user should supply licensed music; register it with `$D assets add --licence OWNED`.
+Use recorded music from the library (`sound.md`). The generated beds (`$D music`) are a fallback only: they are safe from claims but sound synthetic, and QA flags them. For a signature track, the user should supply licensed music; register it with `$D assets add --licence OWNED`.
 
 ## Colour
 

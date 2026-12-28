@@ -148,7 +148,7 @@ def resolve(project: Path, plan_path: Path | None = None, write: bool = True) ->
 
     tl = Timeline(fps)
     louds: dict[str, _Loudness | None] = {}
-    default_src = next(iter(pj["sources"]))
+    default_src = next(iter(pj["sources"]), None)   # None: a film made only of layers (no a-roll footage)
     seg_n = 0
     for ei, entry in enumerate(plan.get("aroll", [])):
         eid = entry.get("id", f"e{ei}")

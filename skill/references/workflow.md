@@ -17,6 +17,7 @@ deliverables/
 ## 1. Intake
 
 1. `$D doctor`. Note anything missing that this job needs.
+   **Style.** Unless the request already settles it, ask which named style the user wants before editing: see "Ask for the style first" in `SKILL.md`.
 2. `$D profile show`. Stated preferences (fonts, colours, caption style, dos and don'ts) override your defaults. Empty sections mean no preference: decide from the brief, do not invent a house style.
 3. Infer platform and length from the request ("reel" → reels 9:16, 30 to 60 s; "YouTube video" → youtube 16:9). `registry/platforms.json` lists every preset with size, fps, safe zones, loudness target and upload limits.
 4. `$D init <slug> --footage a.mp4 b.mp4 --platform reels --duration 45 --language en|hi --title "..." --brief "..."`. Several files become sources A, B, C.

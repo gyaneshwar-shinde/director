@@ -46,6 +46,12 @@ Defects found and fixed along the way (by the automated checks, the sync test pa
 | Components: Title, KineticText, LowerThird, Stat, Video, Image, Particles, Backdrop, CTA, Quote, List, BarChart, LineChart, Timeline, Comparison, Diagram, Map, ProgressBar, Callout, SourceTag | Verified | each rendered and viewed at least once |
 | Components: LightLeak, Letterbox | Ran | rendered; not clearly visible in the frames sampled |
 | Component: Flash (as a layer) | Untested | |
+| Named styles: Magazine, Cinema, Blockbuster | Verified | each used for a finished video |
+| Named styles: Red Studio, Dark Stage, Paper Collage, Beat Flash, Outline | Ran | rendered as sections of one finished video, never alone |
+| Named style: Quiet Explainer | Ran | test stills only |
+| Asking for the style before editing | Untested | written into the skill; no new footage has been through it yet |
+| Film with no footage of its own (stock clips and text only) | Verified | one 60 s vertical film, QA passed |
+| Person cut-out for styles (`skill/styles/cutout.py`) | Ran | one 3 s clip of one person; objects touching the body can come along |
 | Custom per-project components | Verified | `examples/crippen/custom/MoonToMars.tsx` |
 | True 3D (three.js / Blender) | Not built | 2D, SVG and CSS-perspective motion only |
 | Captions: page mode with active-word highlight, emphasis, clause-aware breaks, safe zones | Verified | sync against re-transcribed audio: median 0 ms, 90% within 27 ms |

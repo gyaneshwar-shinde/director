@@ -48,6 +48,24 @@ PIXABAY_API_KEY=
 FREESOUND_API_KEY=
 ```
 
+### Editing styles
+
+Give it footage and it first asks which look you want, then edits. Name one up front to skip the question ("edit this in Red Studio"), or mix them.
+
+| Style | Look | Best for |
+|---|---|---|
+| Red Studio | Red sets, polaroids, typewriter and handwriting | Stories about people |
+| Dark Stage | Black set, one glowing red word per sentence | Podcasts, strong opinions |
+| Paper Collage | Kraft paper, black-and-white cutouts, torn labels | History, explainers |
+| Quiet Explainer | Calm headline, small captions, thin-line diagrams | Teaching, talking to camera |
+| Beat Flash | White silhouette flashes, cuts on the beat | Travel, recaps |
+| Outline | Outlined person on black, giant word behind the head | One powerful quote |
+| Magazine | The bold styles mixed | High-energy promos |
+| Cinema | Slow motion, words in the picture, silence before the drop | Mood films, landscapes |
+| Blockbuster | Title cards, drums, big hits | Real stories as a trailer |
+
+Magazine, Cinema and Blockbuster have carried whole videos; the others have been rendered as sections or, for Quiet Explainer, test stills. Recipes: [skill/references/styles.md](skill/references/styles.md). Cutting people out of footage needs macOS.
+
 ## Requirements
 
 macOS on Apple Silicon (as tested), Homebrew `ffmpeg-full`, Node 18+, Python 3.11+ with the packages in `.venv`. The render engine is Remotion, which is free for individuals and for companies of up to 3 people and needs a company licence beyond that.

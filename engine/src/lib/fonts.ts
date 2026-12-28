@@ -23,6 +23,7 @@ import '@fontsource/playfair-display/700.css';
 import '@fontsource/playfair-display/900.css';
 import '@fontsource/playfair-display/500-italic.css';
 import '@fontsource/playfair-display/700-italic.css';
+import '@fontsource/reenie-beanie/400.css';
 import '@fontsource/jetbrains-mono/500.css';
 import '@fontsource/jetbrains-mono/700.css';
 import '@fontsource/noto-sans-devanagari/400.css';
